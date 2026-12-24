@@ -1,0 +1,49 @@
+# ${PORT} is filled in by the nginx image at container start (see Dockerfile).
+server {
+    listen ${PORT};
+    ${LISTEN_V6}
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Behind Railway / Coolify's proxy: keep redirects relative so the public
+    # scheme and host are preserved (e.g. /quality -> /quality/).
+    absolute_redirect off;
+    server_tokens off;
+
+    gzip on;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok";
+    }
+
+    # Images, fonts and vendored libraries rarely change.
+    location ~ ^/assets/(img|fonts|vendor|data)/ {
+        add_header Cache-Control "public, max-age=2592000";
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    # Site CSS/JS: short cache so edits show up quickly.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=3600, must-revalidate";
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+    location = /404.html { internal; }
+}
