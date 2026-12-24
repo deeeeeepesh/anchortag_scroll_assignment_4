@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Manufacturing - Progressive Industries</title>
+  <meta name="description" content="Contract manufacturing of customer specific parts: enclosures, housings, filter body, switch body, brackets, panels, heatsinks. CNC 4 &amp; 5 axes machining, surface treatments, plating, marking.">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Progressive Industries">
+  <meta property="og:title" content="Manufacturing - Progressive Industries">
+  <meta property="og:description" content="Contract manufacturing of customer specific parts: enclosures, housings, filter body, switch body, brackets, panels, heatsinks. CNC 4 &amp; 5 axes machining, surface treatments, plating, marking.">
+  <meta property="og:image" content="assets/img/stock/cnc-dark.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="modulepreload" href="assets/vendor/three/three.module.js">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+</head>
+<body data-scene="manufacturing">
+
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img src="assets/img/logo-light.svg" alt="">
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-count">000 %</div>
+    </div>
+  </div>
+
+  <!-- WebGL stage (fixed, behind everything) -->
+  <div id="stage" aria-hidden="true"><div class="stage-fallback" style="background-image:url('assets/img/heatsinks.png')"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span>View</span></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Progressive Industries — home">
+      <img src="assets/img/logo-light.svg" alt="Progressive Industries" width="80" height="34">
+      <span class="brand-text"><b>Progressive Industries</b><span>Precision machined components</span></span>
+    </a>
+    <div class="header-right">
+      <nav class="header-meta" aria-label="Contact">
+        <a href="mailto:info@progindmfg.com">info@progindmfg.com</a>
+        <a href="tel:+914422623999">+91-44-2262 3999</a>
+      </nav>
+      <a class="btn" href="contact.html"><span class="dot"></span>Get a Quote</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">
+        <span class="label-open">Menu</span><span class="label-close">Close</span>
+        <span class="lines"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen menu -->
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Main">
+    <div class="menu-inner">
+      <ul class="menu-list">
+        <li><a href="index.html"><span class="mono">01</span>Home</a></li>
+        <li><a href="about.html"><span class="mono">02</span>About Us</a></li>
+        <li><a href="manufacturing.html" aria-current="page"><span class="mono">03</span>Manufacturing</a></li>
+        <li><a href="parts.html"><span class="mono">04</span>Parts Gallery</a></li>
+        <li><a href="quality.html"><span class="mono">05</span>Quality</a></li>
+        <li><a href="contact.html"><span class="mono">06</span>Contact Us</a></li>
+      </ul>
+      <div class="menu-aside">
+        <div><p class="mono">Reach us</p><p>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p></div>
+        <div><p class="mono">Contact</p><p><a href="mailto:info@progindmfg.com">info@progindmfg.com</a><br><a href="tel:+914422623999">+91-44-2262 3999</a></p></div>
+        <div><p class="mono">Quality</p><p>ISO 9001:2015 certified by TÜV SÜD<br>Manufacture of machined metal and plastic components</p></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><span class="mono" data-pct>000</span><div class="track"><i></i></div></div>
+
+  <main class="page">
+
+    <section class="page-hero wrap" data-hero data-stage="hero">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Manufacturing</span></nav>
+      <p class="mono eyebrow"><span class="idx">02</span>Manufacturing</p>
+      <h1 class="display display-xl split-words">We contract manufacture customer specific parts — Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, <em>Heatsinks.</em></h1>
+      <p class="lede" style="margin-top:28px" data-reveal data-reveal-delay="2">To support development and supply, prototype to production runs.</p>
+    </section>
+
+    <section class="section" data-stage="process">
+      <div class="wrap process">
+        <div class="process-head">
+          <p class="mono eyebrow" data-reveal>Manufacturing Capabilities</p>
+          <h2 class="display display-m split-words">From raw extrusion to marked, plated, finished part.</h2>
+          <p class="body" style="margin-top:24px" data-reveal>Scroll through the five stages. The part on the stage changes with each step: raw stock, machined, surface treated, plated, and marked.</p>
+        </div>
+        <div class="steps" data-track>
+          <article class="step" data-reveal>
+            <span class="idx">01</span>
+            <div>
+              <h3><img src="assets/img/icon-raw-material.svg" alt="">Raw Material</h3>
+              <p>Extrusions & Rolled sections in Brass, Aluminum, Copper.</p>
+              <div class="tags"><span class="tag">Aluminum & Brass profiles</span><span class="tag">Aluminum, Brass & Copper Sections</span><span class="tag">Extrusion Development</span><span class="tag">Rolled Section Development</span></div>
+            </div>
+          </article>
+          <article class="step" data-reveal>
+            <span class="idx">02</span>
+            <div>
+              <h3><img src="assets/img/icon-machining.svg" alt="">Machining</h3>
+              <p>CNC 4 & 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.</p>
+              <div class="tags"><span class="tag">CNC Machining</span><span class="tag">Abrasive grinding</span><span class="tag">Sheet metal</span><span class="tag">Riveting inserts</span></div>
+            </div>
+          </article>
+          <article class="step" data-reveal>
+            <span class="idx">03</span>
+            <div>
+              <h3><img src="assets/img/icon-surface-treatments.svg" alt="">Surface Treatments</h3>
+              <p>Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.</p>
+              <div class="tags"><span class="tag">Powder Coating</span><span class="tag">Clear Conversion Coating</span><span class="tag">Bead Blasting</span><span class="tag">Hair Brush finish</span></div>
+            </div>
+          </article>
+          <article class="step" data-reveal>
+            <span class="idx">04</span>
+            <div>
+              <h3><img src="assets/img/icon-surface-coatings.svg" alt="">Surface Coatings</h3>
+              <p>Gold, Silver, Tri-metal, Nickel, Anodizing</p>
+              <div class="tags"><span class="tag">Gold Plating</span><span class="tag">Silver Plating</span><span class="tag">Nickel Plating</span><span class="tag">Tri-Alloy Plating</span><span class="tag">Anodizing</span></div>
+            </div>
+          </article>
+          <article class="step" data-reveal>
+            <span class="idx">05</span>
+            <div>
+              <h3><img src="assets/img/icon-surface-marking.svg" alt="">Surface Marking</h3>
+              <p>Silk Screen Printing, Laser Marking, Adhesive Marking.</p>
+              <div class="tags"><span class="tag">Ink Screen printing</span><span class="tag">Laser Marking</span><span class="tag">Adhesive Marking</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-line" data-stage="parts">
+      <div class="wrap split">
+        <div class="sticky">
+          <p class="mono eyebrow" data-reveal>Process list</p>
+          <h2 class="display display-m split-words">Every operation under one roof.</h2>
+          <figure class="frame frame-std" style="margin-top:32px"><img src="assets/img/stock/cnc-spindle.jpg" alt="CNC spindle close-up" loading="lazy"><figcaption class="mono cap">CNC machining</figcaption></figure>
+        </div>
+        <div>
+          <ul class="spec" data-reveal>
+            <li><b>Parts Machining</b><span>CNC Machining · Abrasive grinding</span></li>
+            <li><b>Extrusion Development</b><span>Aluminum &amp; Brass profiles</span></li>
+            <li><b>Rolled Section Development</b><span>Aluminum, Brass &amp; Copper Sections</span></li>
+            <li><b>Surface Coatings</b><span>Powder Coating · Clear Conversion Coating</span></li>
+            <li><b>Electro Plating</b><span>Gold Plating · Silver Plating · Nickel Plating · Tri-Alloy Plating · Anodizing</span></li>
+            <li><b>Markings</b><span>Ink Screen printing · Laser Marking</span></li>
+          </ul>
+          <ul class="pill-grid" data-reveal>
+            <li><b>Enclosures</b><span>Pocketed housings</span></li>
+            <li><b>Housings</b><span>Machined bodies</span></li>
+            <li><b>Filter Body</b><span>RF / MF</span></li>
+            <li><b>Switch Body</b><span>Precision bores</span></li>
+            <li><b>Brackets</b><span>Angles &amp; clamps</span></li>
+            <li><b>Panels</b><span>Printed &amp; marked</span></li>
+            <li><b>Heatsinks</b><span>Extruded aluminium</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" data-stage="cta">
+      <div class="wrap">
+        <p class="mono eyebrow" data-reveal>Get in Touch</p>
+        <h2 class="display display-xl split-words">We are always here to serve&nbsp;you!</h2>
+        <div class="cta-actions" data-reveal data-reveal-delay="2">
+          <a class="btn btn-lg btn-accent" href="mailto:info@progindmfg.com">Email Us</a>
+          <a class="btn btn-lg" href="tel:+914422623999">Call Us · +91-44-2262 3999</a>
+          <a class="btn btn-lg" href="contact.html">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand"><img src="assets/img/logo-light.svg" alt="Progressive Industries"></div>
+            <p>Manufacturer of precision machined components and products. Precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
+          </div>
+          <div>
+            <h4>Information</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="manufacturing.html">Manufacturing</a></li>
+              <li><a href="parts.html">Parts Gallery</a></li>
+              <li><a href="quality.html">Quality</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Reach Us</h4>
+            <address>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</address>
+          </div>
+          <div>
+            <h4>Contact Info</h4>
+            <ul>
+              <li><a href="mailto:info@progindmfg.com">info@progindmfg.com</a></li>
+              <li><a href="tel:+914422623999">+91-44-2262 3999</a></li>
+            </ul>
+            <h4 style="margin-top:28px">Follow Us</h4>
+            <ul><li><a href="https://www.progressiveindustries.in" target="_blank" rel="noopener">www.progressiveindustries.in</a></li></ul>
+            <h4 style="margin-top:28px">Certification</h4>
+            <ul><li><img src="assets/img/iso-badge.png" alt="TÜV SÜD ISO 9001" width="64" height="61"></li></ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="mono">© <span data-year>2024</span> Progressive Industries. All rights reserved.</span>
+          <span class="mono">MEPZ-SEZ · Tambaram · Chennai</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/gl/main.js"></script>
+</body>
+</html>

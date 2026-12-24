@@ -1,0 +1,28 @@
+server {
+    listen       ${PORT};
+    server_name  _;
+    root   /usr/share/nginx/html;
+    index  index.html;
+
+    # Clean URLs: /about -> about.html
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+    error_page 404 /404.html;
+
+    # Long cache for fingerprint-free static assets (bump by changing file names)
+    location ~* \.(?:js|css|png|jpg|jpeg|svg|webp|woff2?)$ {
+        add_header Cache-Control "public, max-age=2592000";
+        try_files $uri =404;
+    }
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache";
+    }
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1024;
+
+    add_header X-Content-Type-Options nosniff;
+    add_header Referrer-Policy strict-origin-when-cross-origin;
+}

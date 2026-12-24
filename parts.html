@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Parts Gallery - Progressive Industries</title>
+  <meta name="description" content="Brackets &amp; clamps, RF/MF enclosures &amp; covers, aluminium extruded heat sinks, high precision electroplated parts, powder coated enclosures and printed panels for electronics, telecom, aerospace, defense and engineering.">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Progressive Industries">
+  <meta property="og:title" content="Parts Gallery - Progressive Industries">
+  <meta property="og:description" content="Brackets &amp; clamps, RF/MF enclosures &amp; covers, aluminium extruded heat sinks, high precision electroplated parts, powder coated enclosures and printed panels for electronics, telecom, aerospace, defense and engineering.">
+  <meta property="og:image" content="assets/img/stock/cnc-dark.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="modulepreload" href="assets/vendor/three/three.module.js">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+</head>
+<body data-scene="parts">
+
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img src="assets/img/logo-light.svg" alt="">
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-count">000 %</div>
+    </div>
+  </div>
+
+  <!-- WebGL stage (fixed, behind everything) -->
+  <div id="stage" aria-hidden="true"><div class="stage-fallback" style="background-image:url('assets/img/heatsinks.png')"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span>View</span></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Progressive Industries — home">
+      <img src="assets/img/logo-light.svg" alt="Progressive Industries" width="80" height="34">
+      <span class="brand-text"><b>Progressive Industries</b><span>Precision machined components</span></span>
+    </a>
+    <div class="header-right">
+      <nav class="header-meta" aria-label="Contact">
+        <a href="mailto:info@progindmfg.com">info@progindmfg.com</a>
+        <a href="tel:+914422623999">+91-44-2262 3999</a>
+      </nav>
+      <a class="btn" href="contact.html"><span class="dot"></span>Get a Quote</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">
+        <span class="label-open">Menu</span><span class="label-close">Close</span>
+        <span class="lines"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen menu -->
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Main">
+    <div class="menu-inner">
+      <ul class="menu-list">
+        <li><a href="index.html"><span class="mono">01</span>Home</a></li>
+        <li><a href="about.html"><span class="mono">02</span>About Us</a></li>
+        <li><a href="manufacturing.html"><span class="mono">03</span>Manufacturing</a></li>
+        <li><a href="parts.html" aria-current="page"><span class="mono">04</span>Parts Gallery</a></li>
+        <li><a href="quality.html"><span class="mono">05</span>Quality</a></li>
+        <li><a href="contact.html"><span class="mono">06</span>Contact Us</a></li>
+      </ul>
+      <div class="menu-aside">
+        <div><p class="mono">Reach us</p><p>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p></div>
+        <div><p class="mono">Contact</p><p><a href="mailto:info@progindmfg.com">info@progindmfg.com</a><br><a href="tel:+914422623999">+91-44-2262 3999</a></p></div>
+        <div><p class="mono">Quality</p><p>ISO 9001:2015 certified by TÜV SÜD<br>Manufacture of machined metal and plastic components</p></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><span class="mono" data-pct>000</span><div class="track"><i></i></div></div>
+
+  <main class="page">
+
+    <section class="page-hero wrap" data-hero data-stage="hero">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Parts Gallery</span></nav>
+      <p class="mono eyebrow"><span class="idx">03</span>Parts Gallery</p>
+      <h1 class="display display-xl split-words">Précised machined parts for electronics, telecom, aerospace, defense <em>and engineering.</em></h1>
+      <p class="lede" style="margin-top:28px" data-reveal data-reveal-delay="2">Our long lasting experience in supply of précised machined parts made us to supply for the following industries.</p>
+    </section>
+
+    <section class="section-tight" data-stage="industries">
+      <div class="wrap">
+        <div class="rows">
+          <a class="row" href="parts.html" data-reveal>
+            <span class="mono">01</span>
+            <h3>Electronics</h3>
+            <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <img class="row-img" src="assets/img/stock/ind-electronics.jpg" alt="" loading="lazy">
+          </a>
+          <a class="row" href="parts.html" data-reveal>
+            <span class="mono">02</span>
+            <h3>Tele-Communication</h3>
+            <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <img class="row-img" src="assets/img/stock/ind-telecom.jpg" alt="" loading="lazy">
+          </a>
+          <a class="row" href="parts.html" data-reveal>
+            <span class="mono">03</span>
+            <h3>Aerospace</h3>
+            <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <img class="row-img" src="assets/img/stock/ind-aerospace.jpg" alt="" loading="lazy">
+          </a>
+          <a class="row" href="parts.html" data-reveal>
+            <span class="mono">04</span>
+            <h3>Defense</h3>
+            <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <img class="row-img" src="assets/img/stock/ind-defense.jpg" alt="" loading="lazy">
+          </a>
+          <a class="row" href="parts.html" data-reveal>
+            <span class="mono">05</span>
+            <h3>Engineering</h3>
+            <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <img class="row-img" src="assets/img/stock/ind-engineering.jpg" alt="" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-stage="parts">
+      <div class="wrap">
+        <p class="mono eyebrow" data-reveal>Product families</p>
+        <h2 class="display display-l split-words">Six families. One quality system.</h2>
+        <div class="cards">
+          <a class="card" href="contact.html?part=Brackets &amp; Clamps" data-tilt data-reveal data-reveal-delay="1" data-cursor-view="Enquire">
+            <div class="card-media"><img src="assets/img/brackets.png" alt="Brackets & Clamps" loading="lazy"></div>
+            <div class="card-body">
+              <span class="mono"><span>01</span><span>Send Enquiry</span></span>
+              <h3>Brackets & Clamps</h3>
+              <p>Machined and formed angles, clamps and brackets in aluminium and brass, drilled, tapped and de-burred to drawing.</p>
+            </div>
+            <span class="shine"></span>
+          </a>
+          <a class="card" href="contact.html?part=RF/MF Enclosures &amp; Covers" data-tilt data-reveal data-reveal-delay="2" data-cursor-view="Enquire">
+            <div class="card-media"><img src="assets/img/enclosures.png" alt="RF/MF Enclosures & Covers" loading="lazy"></div>
+            <div class="card-body">
+              <span class="mono"><span>02</span><span>Send Enquiry</span></span>
+              <h3>RF/MF Enclosures & Covers</h3>
+              <p>Pocketed housings, filter bodies, switch bodies and covers with EMI-ready surfaces and plated finishes.</p>
+            </div>
+            <span class="shine"></span>
+          </a>
+          <a class="card" href="contact.html?part=Aluminium Extruded Heat Sinks" data-tilt data-reveal data-reveal-delay="3" data-cursor-view="Enquire">
+            <div class="card-media"><img src="assets/img/heatsinks.png" alt="Aluminium Extruded Heat Sinks" loading="lazy"></div>
+            <div class="card-body">
+              <span class="mono"><span>03</span><span>Send Enquiry</span></span>
+              <h3>Aluminium Extruded Heat Sinks</h3>
+              <p>Extrusion development through profile machining, from prototype to production quantities.</p>
+            </div>
+            <span class="shine"></span>
+          </a>
+          <a class="card" href="contact.html?part=High Precision Electroplated Parts" data-tilt data-reveal data-reveal-delay="1" data-cursor-view="Enquire">
+            <div class="card-media"><img src="assets/img/plated.png" alt="High Precision Electroplated Parts" loading="lazy"></div>
+            <div class="card-body">
+              <span class="mono"><span>04</span><span>Send Enquiry</span></span>
+              <h3>High Precision Electroplated Parts</h3>
+              <p>Gold, silver, tri-metal and nickel plated components for wireless communication and automation.</p>
+            </div>
+            <span class="shine"></span>
+          </a>
+          <a class="card" href="contact.html?part=Powder Coated Enclosures" data-tilt data-reveal data-reveal-delay="2" data-cursor-view="Enquire">
+            <div class="card-media"><img src="assets/img/powdercoat.png" alt="Powder Coated Enclosures" loading="lazy"></div>
+            <div class="card-body">
+              <span class="mono"><span>05</span><span>Send Enquiry</span></span>
+              <h3>Powder Coated Enclosures</h3>
+              <p>Conversion coated and powder coat painted enclosures with bead-blast or hair-brush finishes.</p>
+            </div>
+            <span class="shine"></span>
+          </a>
+          <a class="card" href="contact.html?part=Printed Panels" data-tilt data-reveal data-reveal-delay="3" data-cursor-view="Enquire">
+            <div class="card-media"><img src="assets/img/panels.png" alt="Printed Panels" loading="lazy"></div>
+            <div class="card-body">
+              <span class="mono"><span>06</span><span>Send Enquiry</span></span>
+              <h3>Printed Panels</h3>
+              <p>Printed Panel Parts: silk screen printed, laser marked and adhesive marked panels.</p>
+            </div>
+            <span class="shine"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-line" data-stage="quality">
+      <div class="wrap split">
+        <div>
+          <p class="mono eyebrow" data-reveal>What we supply</p>
+          <ul class="checklist" data-reveal>
+            <li>Aluminium Extruded Heat sinks</li>
+            <li>High Précised Electroplated parts</li>
+            <li>Powder Coated Enclosures/Covers</li>
+            <li>Printed Panels Parts</li>
+            <li>Brackets &amp; Clamps</li>
+            <li>RF/MF Enclosures &amp; Covers</li>
+          </ul>
+        </div>
+        <figure class="frame frame-std"><img src="assets/img/stock/precision-gears.jpg" alt="Precision machined parts" loading="lazy"><figcaption class="mono cap">Précised machined parts</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" data-stage="cta">
+      <div class="wrap">
+        <p class="mono eyebrow" data-reveal>Get in Touch</p>
+        <h2 class="display display-xl split-words">We are always here to serve&nbsp;you!</h2>
+        <div class="cta-actions" data-reveal data-reveal-delay="2">
+          <a class="btn btn-lg btn-accent" href="mailto:info@progindmfg.com">Email Us</a>
+          <a class="btn btn-lg" href="tel:+914422623999">Call Us · +91-44-2262 3999</a>
+          <a class="btn btn-lg" href="contact.html">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand"><img src="assets/img/logo-light.svg" alt="Progressive Industries"></div>
+            <p>Manufacturer of precision machined components and products. Precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
+          </div>
+          <div>
+            <h4>Information</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="manufacturing.html">Manufacturing</a></li>
+              <li><a href="parts.html">Parts Gallery</a></li>
+              <li><a href="quality.html">Quality</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Reach Us</h4>
+            <address>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</address>
+          </div>
+          <div>
+            <h4>Contact Info</h4>
+            <ul>
+              <li><a href="mailto:info@progindmfg.com">info@progindmfg.com</a></li>
+              <li><a href="tel:+914422623999">+91-44-2262 3999</a></li>
+            </ul>
+            <h4 style="margin-top:28px">Follow Us</h4>
+            <ul><li><a href="https://www.progressiveindustries.in" target="_blank" rel="noopener">www.progressiveindustries.in</a></li></ul>
+            <h4 style="margin-top:28px">Certification</h4>
+            <ul><li><img src="assets/img/iso-badge.png" alt="TÜV SÜD ISO 9001" width="64" height="61"></li></ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="mono">© <span data-year>2024</span> Progressive Industries. All rights reserved.</span>
+          <span class="mono">MEPZ-SEZ · Tambaram · Chennai</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/gl/main.js"></script>
+</body>
+</html>

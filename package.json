@@ -1,0 +1,10 @@
+{
+  "name": "progressive-industries-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Progressive Industries — static multipage WebGL website",
+  "scripts": {
+    "start": "npx --yes serve -l ${PORT:-8080} -s . --no-clipboard",
+    "dev": "python3 -m http.server 8080"
+  }
+}

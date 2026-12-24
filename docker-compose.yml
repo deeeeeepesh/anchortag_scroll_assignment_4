@@ -1,0 +1,10 @@
+# Hostinger VPS / Coolify (Docker Compose) / any Docker host:
+#   docker compose up -d --build
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      - PORT=8080
+    ports:
+      - "8080:8080"
