@@ -19,6 +19,5 @@ Source IDs are listed so each image can be traced or replaced.
 
 ## Software and data
 - three.js r170 — MIT (`assets/vendor/three/LICENSE`)
-- Barlow and Barlow Condensed typefaces — SIL Open Font License 1.1 (`assets/fonts/Barlow-OFL.txt`)
-- osifont (ISO 3098 lettering), Latin subset — GPL/LGPL with font exception (`assets/fonts/osifont-LICENSE.txt`)
+- Geist and Geist Mono typefaces — SIL Open Font License 1.1 (`assets/fonts/Geist-OFL.txt`)
 - Globe land mask derived from Natural Earth (public domain) via the `world-atlas` package (ISC)

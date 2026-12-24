@@ -9,8 +9,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-export const PAPER = new THREE.Color(0xe9ebe8);
-export const BLUE = new THREE.Color(0x0c2a5a);
+export const PAPER = new THREE.Color(0xdcdcda);
+export const BLUE = new THREE.Color(0x1c1d1f);       // dark sections
 export const INK = new THREE.Color(0x131a23);
 export const WHITE = new THREE.Color(0xeaf1ff);
 export const MACHINE_GREY = 0x9aa2a3;       // RAL 7035-like light grey used on machine enclosures
@@ -90,7 +90,7 @@ export class Stage {
     const w = innerWidth; const h = innerHeight;
     this.w = w; this.h = h; this.aspect = w / h;
     this.mobile = this.aspect < 0.95 || w < 860;
-    const dpr = Math.min(devicePixelRatio || 1, this.mobile ? 1.5 : 2) * (this.quality < 1 ? 0.7 : 1);
+    const dpr = Math.min(devicePixelRatio || 1, this.mobile ? 1.5 : 1.75) * (this.quality < 1 ? 0.7 : 1);
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = this.aspect;
@@ -101,13 +101,14 @@ export class Stage {
 
   // 0 = drawing paper, 1 = blueprint. Scenes call this every frame.
   setBlue(k) {
-    k = Math.min(1, Math.max(0, k));
+    // ramp quickly, so light text on a dark section is readable as soon as it scrolls into view
+    k = smooth(Math.min(1, Math.max(0, k) * 4));
     this.blue = k;
     this.bg.copy(PAPER).lerp(BLUE, k);
     this.scene.fog.color.copy(this.bg);
     this.key.intensity = 2.3 * (1 - k * 0.6);
     const on = k > 0.5;
-    if (on !== this._onBlue) { this._onBlue = on; document.documentElement.classList.toggle('on-blue', on); }
+    if (on !== this._onBlue) { this._onBlue = on; document.documentElement.classList.toggle('on-dark', on); }
   }
 
   // A plane that shows nothing but the shadows falling on it.
@@ -131,7 +132,7 @@ export class Stage {
     const vh = innerHeight; const sy = scrollY;
     this.marks = [...document.querySelectorAll('[data-gl]')].map((el) => {
       const r = el.getBoundingClientRect(); const top = r.top + sy; const half = Math.min(r.height, vh) / 2;
-      return { name: el.dataset.gl, a: top + half, b: top + r.height - half };
+      return { name: el.dataset.gl, a: top + half, b: top + r.height - half, top, h: r.height };
     });
     // the last section must be fully reached at the end of the page, even when a footer follows it
     const last = this.marks[this.marks.length - 1];
@@ -148,6 +149,13 @@ export class Stage {
       if (!next || c <= cur.b) { mix.a = mix.b = cur.name; mix.t = 0; return; }
       if (c < next.a) { mix.a = cur.name; mix.b = next.name; mix.t = smooth((c - cur.b) / Math.max(1, next.a - cur.b)); return; }
     }
+  }
+
+  // 0..1: how far the page has scrolled through a pinned section (0 before it, 1 after it)
+  progress(name) {
+    const m = this.marks.find((k) => k.name === name);
+    if (!m) return 0;
+    return Math.min(1, Math.max(0, (scrollY - m.top) / Math.max(1, m.h - innerHeight)));
   }
 
   weight(name) { const m = this.mix; return (m.a === name ? 1 - m.t : 0) + (m.b === name ? m.t : 0); }
@@ -173,8 +181,10 @@ export class Stage {
         this.time += dt;
         this.pointer.lerp(this._ptr, 1 - Math.exp(-4 * raw));
         this._track();
-        impl.update(this, dt, this.time);
-        this.renderer.render(this.scene, this.camera);
+        // sections marked "rest" cover the canvas completely: nothing to draw
+        const covered = this.mix.a === 'rest' && this.mix.b === 'rest' && !first;
+        if (!covered) { impl.update(this, dt, this.time); this.renderer.render(this.scene, this.camera); this._asleep = false; }
+        else if (!this._asleep) { this._asleep = true; impl.sleep?.(this); }
         if (first) { first = false; resolve(); }
         // If the device cannot hold ~35 fps, drop shadows and resolution once.
         if (this.quality === 1 && this.time > 2) {

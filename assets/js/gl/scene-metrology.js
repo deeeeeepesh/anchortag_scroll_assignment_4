@@ -58,7 +58,7 @@ function drawScreen(m, index, k) {
   g.strokeStyle = '#c8371b'; g.lineWidth = 1.5;
   g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
   g.beginPath(); g.arc(w / 2, h / 2, 66, 0, 7); g.stroke();
-  g.fillStyle = '#eaf1ff'; g.font = '22px osifont, "Barlow Condensed", sans-serif';
+  g.fillStyle = '#eaf1ff'; g.font = '500 20px "Geist Mono", monospace';
   g.fillText(`FEATURE ${index + 1} OF ${FEATURES.length}`, 14, 28);
   g.fillText(k > 0.98 ? 'EDGE DETECT' : 'STAGE MOVING', 14, h - 14);
   m.tex.needsUpdate = true;

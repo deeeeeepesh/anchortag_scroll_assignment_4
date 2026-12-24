@@ -1,28 +1,29 @@
-// Manufacturing page: one part followed through the five operations, each at
-// a work station modelled on the real equipment.
-//   OP 10 raw       bar rack: extrusion, rolled flat, brass and copper bar; sawn blanks
-//   OP 20 machining vertical machining centre: the table carries the vise and part
-//                   under the spindle, which roughs each pocket in step-downs
-//   OP 30 treat     finishing line: part on a conveyor hook in front of a spray gun
-//   OP 40 coat      plating line: a hoist moves the rack through clean, plate, rinse tanks
-//   OP 50 mark      laser marking station: fixed galvo head, beam scans the cover
+// Manufacturing page: every process has its own work station, modelled on the
+// real equipment, and the page scroll drives the work: scroll forward and the
+// saw cuts, the end mill roughs the pockets, the drill makes the screw holes,
+// the press brake bends the sheet. Scroll back and it runs in reverse.
+// Stations are built the first time they are needed.
 
 import * as THREE from 'three';
 import { damp, smooth, lerp, metal, paint, box, cyl, mesh, particles, MACHINE_GREY } from './core.js';
-import { buildPart, L, W, H, TOP, CAV_X, CAV_Z, POCKET } from './part.js';
+import { buildPart, L, W, H, TOP, CAV_X, CAV_Z, SCREW_X, SCREW_Z, POCKET } from './part.js';
 
 const S = (x, y, s, yaw) => ({ x, y, s, yaw });
+// where the active station sits: always on the right, beside the text panel
 const DESK = {
-  intro:     S(2.9, -1.7, 0.8, -0.5),
-  raw:       S(2.7, -1.7, 0.8, -0.5),
-  machining: S(-2.7, -1.9, 0.72, 0.55),
-  treat:     S(2.3, -1.9, 0.64, -0.4),
-  coat:      S(-2.3, -1.7, 0.56, 0.3),
-  mark:      S(2.4, -1.7, 0.7, -0.45),
-  outro:     S(2.7, -0.6, 1, -0.5),
-  cta:       S(2.7, -0.6, 1, -0.5),
+  intro: S(2.5, -1.5, 0.62, -0.5),
+  raw:   S(2.6, -1.7, 0.66, -0.55),
+  mill:  S(2.4, -1.9, 0.6, -0.6),
+  drill: S(2.4, -1.9, 0.6, -0.6),
+  vibro: S(2.6, -1.5, 0.95, -0.4),
+  bend:  S(2.5, -1.9, 0.78, -0.42),
+  treat: S(2.4, -1.9, 0.62, -0.4),
+  coat:  S(2.5, -1.7, 0.55, -0.3),
+  mark:  S(2.5, -1.7, 0.7, -0.45),
+  rest:  S(2.5, -1.2, 0.7, -0.5),
+  cta:   S(2.6, -1.2, 0.7, -0.5),
 };
-const MOB = Object.fromEntries(Object.entries(DESK).map(([k, v]) => [k, { ...v, x: 0, y: 0.75, s: v.s * 0.5 }]));
+const MOB = Object.fromEntries(Object.entries(DESK).map(([k, v]) => [k, { ...v, x: 0, y: 1.0, s: v.s * 0.52 }]));
 
 const F = (hex, m, r) => ({ c: new THREE.Color(hex), m, r });
 const ALU = F(0xdde1e6, 1, 0.38);
@@ -66,10 +67,6 @@ function buildRaw() {
   for (const [z, x] of [[-0.3, 0.1], [0.02, -0.1], [0.34, 0.05]]) cyl(g, brass, 0.15, 0.15, len, x, 1.75, z, 6).rotation.z = Math.PI / 2;
   // level 3: copper round bar
   for (const [z, x] of [[-0.28, 0], [0.0, 0.15], [0.28, -0.1]]) cyl(g, copper, 0.13, 0.13, len, x, 2.575, z, 32).rotation.z = Math.PI / 2;
-  // sawn blanks on a pallet, ready for machining
-  const wood = paint(0xb89b6e, 0.8);
-  box(g, wood, 1.7, 0.1, 1.2, 0.2, 0.05, 1.55);
-  for (const [x, y, z] of [[-0.2, 0.3, 1.35], [0.62, 0.3, 1.35], [-0.2, 0.3, 1.82], [0.2, 0.7, 1.4]]) box(g, alu, 0.74, 0.4, 0.42, x, y, z);
   return g;
 }
 
@@ -166,9 +163,9 @@ function buildMarking() {
   const g = full.getContext('2d');
   g.strokeStyle = g.fillStyle = '#eef1f4'; g.lineWidth = 3; g.textBaseline = 'middle';
   g.strokeRect(34, 34, w - 68, h - 68);
-  g.font = '700 64px "Barlow Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'left';
+  g.font = '600 56px Geist, Arial, sans-serif'; g.textAlign = 'left';
   g.fillText('PROGRESSIVE INDUSTRIES', 70, 122);
-  g.font = '400 30px osifont, "Barlow Condensed", sans-serif';
+  g.font = '500 26px "Geist Mono", monospace';
   g.fillText('PRECISION MACHINED COMPONENTS', 72, 180);
   g.fillText('CHENNAI - INDIA', 72, h - 80);
   g.textAlign = 'right'; g.fillText('ISO 9001:2015', w - 70, h - 80);
@@ -187,14 +184,91 @@ function buildMarking() {
   return { mesh: m, mat, draw(p) { const px = Math.round(p * w); if (px === last) return; last = px; ctx.clearRect(0, 0, w, h); if (px > 0) ctx.drawImage(full, 0, 0, px, h, 0, 0, px, h); tex.needsUpdate = true; } };
 }
 
+/* ---------- band saw: cuts the bar into blanks ---------- */
+function buildSaw() {
+  const g = new THREE.Group();
+  const grey = paint(MACHINE_GREY, 0.5); const body = paint(0x2c4f7a, 0.45); const dark = metal(0x23272d, 0.45); const steel = metal(0xb4bcc5, 0.25); const alu = metal(0xdde1e6, 0.36);
+  box(g, grey, 3.6, 0.7, 1.3, 0, 0.35, 0);                          // base
+  box(g, dark, 3.6, 0.06, 1.0, 0, 0.73, 0);                         // bed
+  box(g, body, 0.5, 0.5, 0.16, -0.3, 1.0, -0.33); box(g, body, 0.5, 0.5, 0.16, -0.3, 1.0, 0.33);   // vise jaws
+  const bar = box(g, alu, 2.4, 0.4, 0.42, -1.1, 0.96, 0);           // stock
+  const blank = box(g, alu, 0.74, 0.4, 0.42, 0.49, 0.96, 0);        // the piece being cut off
+  // saw bow hinged at the back
+  const bow = new THREE.Group(); bow.position.set(0.1, 0.95, -0.75); g.add(bow);
+  box(bow, body, 0.3, 0.34, 2.3, 0, 0.75, 0.95);
+  box(bow, body, 0.3, 0.75, 0.3, 0, 0.4, 0.0); box(bow, body, 0.3, 0.75, 0.3, 0, 0.4, 1.9);
+  cyl(bow, dark, 0.3, 0.3, 0.12, 0.2, 0.75, 0.05, 24).rotation.z = Math.PI / 2;
+  cyl(bow, dark, 0.3, 0.3, 0.12, 0.2, 0.75, 1.85, 24).rotation.z = Math.PI / 2;
+  const blade = box(bow, steel, 0.012, 0.09, 1.7, 0.02, 0.2, 0.95);
+  // finished blanks stacked on the out-feed side
+  for (const [x, y, z] of [[1.45, 0.96, -0.2], [1.45, 0.96, 0.26], [1.5, 1.36, 0.02]]) box(g, alu, 0.42, 0.4, 0.74, x, y, z).rotation.y = Math.PI / 2;
+  return { g, bow, blade, blank, bar };
+}
+
+/* ---------- vibratory finishing bowl: de-burring and polishing ---------- */
+function buildVibro() {
+  const g = new THREE.Group();
+  const grey = paint(MACHINE_GREY, 0.5); const pu = paint(0x2f6f8f, 0.6); const steel = metal(0xb4bcc5, 0.3);
+  cyl(g, grey, 1.2, 1.35, 0.7, 0, 0.35, 0, 40);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; cyl(g, steel, 0.09, 0.09, 0.3, Math.cos(a) * 1.25, 0.85, Math.sin(a) * 1.25, 10); }   // springs
+  const bowl = new THREE.Group(); bowl.position.y = 1.0; g.add(bowl);
+  const prof = [[0.3, 0.95], [0.62, 0.2], [0.8, 0.08], [1.45, 0.08], [1.7, 0.25], [1.82, 0.95], [1.9, 0.95], [1.9, 0], [0.3, 0]].map(([x, y]) => new THREE.Vector2(x, y));
+  const shell = mesh(bowl, new THREE.LatheGeometry(prof, 56), pu); shell.material.side = THREE.DoubleSide;
+  cyl(bowl, grey, 0.32, 0.32, 0.12, 0, 1.0, 0, 28);
+  const N = 320;
+  const media = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.085), paint(0xb9a98c, 0.85), N); media.castShadow = true; media.frustumCulled = false; bowl.add(media);
+  const seeds = []; for (let i = 0; i < N; i++) seeds.push([Math.random() * 6.283, Math.random() * 6.283, 0.35 + Math.random() * 0.65, Math.random() * 6.283]);
+  const partMat = metal(0xc9ced4, 0.8);
+  const parts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.07, 0.22), partMat, 9); parts.castShadow = true; parts.frustumCulled = false; bowl.add(parts);
+  const d = new THREE.Object3D();
+  const place = (inst, i, th, ph, rr, spin) => {
+    const r = 1.13 + 0.36 * rr * Math.cos(ph); const y = 0.52 + 0.3 * rr * Math.sin(ph);
+    d.position.set(Math.cos(th) * r, y, Math.sin(th) * r); d.rotation.set(spin + ph, th, spin * 0.7); d.updateMatrix(); inst.setMatrixAt(i, d.matrix);
+  };
+  return {
+    g, bowl, partMat,
+    update(t, p) {
+      const A = t * 0.25 + p * 5; const B = t * 0.9 + p * 16;        // travel round the bowl + rolling of the mass
+      for (let i = 0; i < N; i++) { const s = seeds[i]; place(media, i, s[0] + A, s[1] + B, s[2], s[3] + B); }
+      for (let i = 0; i < 9; i++) place(parts, i, i * 0.7 + A, i * 1.3 + B, 0.9, i + B * 0.5);
+      media.instanceMatrix.needsUpdate = true; parts.instanceMatrix.needsUpdate = true;
+      bowl.position.x = Math.sin(t * 70) * 0.006; bowl.position.z = Math.cos(t * 63) * 0.006;
+      partMat.roughness = lerp(0.8, 0.22, p);                          // dull → bright as it polishes
+    },
+  };
+}
+
+/* ---------- press brake: bends sheet metal ---------- */
+function buildBrake() {
+  const g = new THREE.Group();
+  const grey = paint(MACHINE_GREY, 0.5); const body = paint(0x2c4f7a, 0.45); const dark = metal(0x23272d, 0.45); const steel = metal(0xb4bcc5, 0.25); const alu = metal(0xdde1e6, 0.34);
+  const LEN = 3.0; const dieTop = 1.5;
+  box(g, body, 1.5, 3.3, 0.25, 0, 1.65, -LEN / 2 - 0.13);          // rear frame (the near one is left out so the bend can be seen)
+  box(g, grey, 0.5, 1.2, LEN, 0, 0.6, 0);                           // bed
+  // V-die: two sloped faces
+  for (const s of [-1, 1]) { const m = box(g, dark, 0.3, 0.3, LEN, s * 0.24, dieTop - 0.17, 0); m.rotation.z = s * 0.5; }
+  box(g, dark, 0.6, 0.12, LEN, 0, 1.2, 0);
+  const ram = new THREE.Group(); g.add(ram);
+  box(ram, grey, 0.22, 1.1, LEN, 0, 0.95, 0);
+  const tip = mesh(ram, new THREE.CylinderGeometry(0.16, 0.16, LEN, 3), steel, 0, 0.16, 0); tip.rotation.x = Math.PI / 2; tip.rotation.y = Math.PI;   // punch nose, pointing down
+  box(ram, steel, 0.2, 0.3, LEN, 0, 0.38, 0);
+  // the sheet: two halves hinged on the bend line
+  const sheet = new THREE.Group(); g.add(sheet);
+  const halves = [-1, 1].map((s) => { const h = new THREE.Group(); sheet.add(h); box(h, alu, 1.0, 0.035, 1.9, s * 0.5, 0, 0); return h; });
+  return { g, ram, sheet, halves, dieTop };
+}
+
+/* ------------------------------------------------------------------------ */
 export function create(stage) {
   const rig = new THREE.Group(); stage.scene.add(rig);
   const ground = stage.addGround(0);
   const part = buildPart(); rig.add(part.object);
-  const raw = buildRaw(); const mc = buildMachine(); const fin = buildFinishing(); const pl = buildPlating(); const lz = buildLaser();
-  rig.add(raw, mc.g, fin.g, pl.g, lz.g);
   const finish = part.mats.alu;                 // body, cover and heat sink share it: retint = refinish
   const target = { c: new THREE.Color(), m: 1, r: 0.4 };
+
+  // stations are built the first time the page gets near them, so the first screen starts fast
+  const made = {};
+  const station = (key, build) => { if (!made[key]) { made[key] = build(); rig.add(made[key].g || made[key]); (made[key].g || made[key]).visible = false; } return made[key]; };
 
   // uncut material left in each pocket; lowered pass by pass
   const plugs = [];
@@ -202,125 +276,161 @@ export function create(stage) {
     const p = new THREE.Mesh(new THREE.BoxGeometry(POCKET.x, H, POCKET.z), finish); p.geometry.translate(0, H / 2, 0);
     p.position.set(cx, 0, -cz); p.castShadow = true; part.byName.body.obj.add(p); plugs.push(p);
   }
-  const chips = particles(rig, 150, new THREE.BoxGeometry(0.05, 0.014, 0.03), metal(0xdfe3e8, 0.3));
-  const media = particles(rig, 220, new THREE.SphereGeometry(0.022, 6, 5), paint(0x2a62e0, 0.6));
+  // tapped holes for the cover screws, drilled one by one
+  const holes = []; const holeMat = new THREE.MeshBasicMaterial({ color: 0x15171a });
+  for (const z of SCREW_Z) for (const x of SCREW_X) {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.036, 16), holeMat); m.rotation.x = -Math.PI / 2; m.position.set(x, TOP + 0.003, z); m.visible = false;
+    part.byName.body.obj.add(m); holes.push(m);
+  }
+  const chips = particles(rig, 140, new THREE.BoxGeometry(0.05, 0.014, 0.03), metal(0xdfe3e8, 0.3));
+  const media = particles(rig, 200, new THREE.SphereGeometry(0.022, 6, 5), paint(0x2a62e0, 0.6));
   const marking = buildMarking(); marking.mesh.position.y = part.lidTopY + 0.006; part.lid.add(marking.mesh);
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xe0260a, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1, 6), beamMat); rig.add(beam);
   const spot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd9c0, transparent: true, opacity: 0, toneMapped: false })); rig.add(spot);
 
-  const out = { treat: document.querySelector('[data-readout="treat"]'), coat: document.querySelector('[data-readout="coat"]') };
+  // option chips in the page: the scene marks the one currently shown
+  const optEls = { treat: [...document.querySelectorAll('[data-opt="treat"]')], coat: [...document.querySelectorAll('[data-opt="coat"]')] };
   const shown = { treat: -1, coat: -1 };
-  const label = (key, i, list) => { if (shown[key] !== i) { shown[key] = i; if (out[key]) out[key].textContent = list[i][0]; } };
+  const mark = (key, i) => { if (shown[key] !== i) { shown[key] = i; optEls[key].forEach((el, k) => el.classList.toggle('on', k === i)); } };
 
   const s = {}; const cur = {}; let first = true;
   const hidden = ['lid', 'screws', 'tuners', 'posts', 'connIn', 'connOut'];
   const P = {}; for (const k of Object.keys(DESK)) P[k] = { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1 };
   const qy = new THREE.Quaternion(); const v = new THREE.Vector3(); const a = new THREE.Vector3(); const b = new THREE.Vector3();
-  const toolOff = new THREE.Vector3(); let coatNow = ALU; let ctaSpin = 0;
+  const millOff = new THREE.Vector3(); const drillOff = new THREE.Vector3(); let spin = 0; let coatNow = ALU;
+  const tri = (x) => 1 - 4 * Math.abs(Math.round(x - 0.25) - (x - 0.25));   // triangle wave -1..1
+  const show = (g, k) => { g.visible = k > 0.01; if (g.visible) g.scale.setScalar(smooth(k)); };
 
   return {
     update(st, dt, t) {
       st.blend(st.mobile ? MOB : DESK, s);
       if (first) { Object.assign(cur, s); first = false; }
-      for (const k in s) cur[k] = damp(cur[k], s[k], 5, dt);
-      const w = (n) => st.weight(n);
-      const wRaw = w('raw') + w('intro'); const wMach = w('machining'); const wTreat = w('treat'); const wCoat = w('coat'); const wMark = w('mark');
-      const wCta = w('cta'); const wOut = w('outro');
+      for (const k in s) cur[k] = damp(cur[k], s[k], 6, dt);
+      const w = (n) => st.weight(n); const pr = (n) => st.progress(n);
+      const wIntro = w('intro'); const wRaw = w('raw'); const wMill = w('mill'); const wDrill = w('drill'); const wVibro = w('vibro'); const wBend = w('bend');
+      const wTreat = w('treat'); const wCoat = w('coat'); const wMark = w('mark'); const wCta = w('cta'); const wRest = w('rest');
+      const wMach = wMill + wDrill;
 
       st.setBlue(wCta);
       rig.position.set(cur.x, cur.y, 0); rig.scale.setScalar(cur.s);
-      rig.rotation.y = cur.yaw + st.pointer.x * 0.2;
-      ground.position.y = cur.y; ground.material.opacity = 0.22 * (1 - wCta) * (1 - wOut);
+      rig.rotation.y = cur.yaw + st.pointer.x * 0.15;
+      ground.position.y = cur.y; ground.material.opacity = 0.22 * (1 - wCta) * (1 - wRest);
 
-      const show = (g, k) => { g.visible = k > 0.01; if (g.visible) g.scale.setScalar(smooth(k)); };
-      show(raw, wRaw); show(mc.g, wMach); show(fin.g, wTreat); show(pl.g, wCoat); show(lz.g, wMark);
+      /* ---- raw material: rack and saw ---- */
+      if (wRaw > 0) {
+        const rack = station('rack', buildRaw); const saw = station('saw', buildSaw); const p = pr('raw');
+        show(rack, wRaw); show(saw.g, wRaw);
+        rack.position.set(-0.3, 0, -1.5); saw.g.position.set(0, 0, 1.1);
+        const cut = smooth(p / 0.8);
+        saw.bow.rotation.x = lerp(-0.42, 0.0, cut);
+        saw.blade.position.x = 0.02 + Math.sin(t * 40) * 0.004;
+        saw.blank.position.x = 0.49 + smooth((p - 0.82) / 0.18) * 0.5;
+        if (cut > 0.3 && cut < 1 && wRaw > 0.5) chips.emit(0.12, 1.15, 1.1 + (Math.random() - 0.5) * 0.3, 0.5 + Math.random(), 0.6 + Math.random(), (Math.random() - 0.5) * 1.2, 0.7);
+      } else { if (made.rack) made.rack.visible = false; if (made.saw) made.saw.g.visible = false; }
 
-      /* ---- OP 20: step-down pocket roughing ---- */
-      const per = 5.5; const cyc = t / per; const pocket = Math.floor(cyc) % 6; const u = cyc % 1;
+      /* ---- machining centre: milling, then drilling ---- */
+      const pm = pr('mill'); const pd = pr('drill');
+      const q = Math.min(5.999, pm * 6); const pocket = Math.floor(q); const u = q % 1;
       const PASSES = 4; const pass = Math.min(PASSES - 1, Math.floor(u * PASSES)); const f = (u * PASSES) % 1;
-      const cx = CAV_X[pocket % 3]; const cz = -CAV_Z[Math.floor(pocket / 3)];
-      const hx = POCKET.x / 2 - 0.085; const hz = POCKET.z / 2 - 0.085;
-      const tri = (x) => 1 - 4 * Math.abs(Math.round(x - 0.25) - (x - 0.25));   // triangle wave -1..1
-      const lift = smooth((0.06 - Math.min(u, 1 - u)) / 0.06);                   // retract while the table repositions
-      toolOff.set(cx + tri(f * 3) * hx, 0, cz + lerp(-hz, hz, f));
-      plugs.forEach((p, i) => { const h = i < pocket ? 0 : i > pocket ? 1 : 1 - pass / PASSES; p.scale.y = Math.max(0.001, h); p.visible = h > 0.002 && wMach + wRaw > 0.02; });
-      mc.table.position.set(-toolOff.x, 0, -toolOff.z);
-      const depth = TOP - (H * (pass + 1)) / PASSES;                             // tool tip height in part space
-      mc.head.position.y = mc.seatY - 0.05 + depth - mc.tipY + lift * 0.5 + (1 - smooth(wMach)) * 1.2;
-      mc.cutter.rotation.y = t * 55;
-      const cutting = wMach > 0.5 && lift < 0.2;
-      mc.coolant.visible = wMach > 0.5;
-      if (cutting) for (let k = 0; k < 2; k++) {
-        const ang = Math.random() * 6.28; const sp = 0.8 + Math.random() * 1.6;
-        v.set(0.06, mc.seatY + 0.5, 0.06);
-        chips.emit(v.x, v.y, v.z, Math.cos(ang) * sp, 1.2 + Math.random() * 1.6, Math.sin(ang) * sp, 1);
-      }
-      chips.inst.visible = wMach > 0.02; chips.update(dt, 7, 1.1, 1.22);
+      plugs.forEach((p, i) => { const h = pm >= 1 || i < pocket ? 0 : i > pocket ? 1 : 1 - pass / PASSES; p.scale.y = Math.max(0.001, h); p.visible = h > 0.002 && wIntro < 0.5; });
+      const qd = Math.min(11.999, pd * 12); const hole = Math.floor(qd); const ud = qd % 1;
+      holes.forEach((m, i) => { m.visible = pd >= 1 || i < hole || (i === hole && ud > 0.5 && pd > 0); });
+      if (wMach > 0) {
+        const mc = station('mc', buildMachine); show(mc.g, wMach);
+        const hx = POCKET.x / 2 - 0.085; const hz = POCKET.z / 2 - 0.085;
+        millOff.set(CAV_X[pocket % 3] + tri(f * 3) * hx, 0, -CAV_Z[Math.floor(pocket / 3)] + lerp(-hz, hz, f));
+        drillOff.set(SCREW_X[hole % 4], 0, SCREW_Z[Math.floor(hole / 4)]);
+        const kd = wDrill / wMach;                                   // 0 = milling, 1 = drilling
+        mc.table.position.set(-lerp(millOff.x, drillOff.x, kd), 0, -lerp(millOff.z, drillOff.z, kd));
+        const lift = smooth((0.06 - Math.min(u, 1 - u)) / 0.06);     // retract while the table repositions
+        const millTip = TOP - (H * (pass + 1)) / PASSES + lift * 0.5;
+        const drillTip = TOP + 0.28 - Math.sin(Math.PI * ud) * 0.6;
+        mc.head.position.y = mc.seatY - 0.05 + lerp(millTip, drillTip, kd) - mc.tipY + (1 - smooth(wMach)) * 1.2;
+        mc.cutter.rotation.y = t * 55; mc.cutter.scale.set(lerp(1, 0.45, kd), 1, lerp(1, 0.45, kd));
+        const cutting = wMach > 0.5 && ((kd < 0.5 && pm > 0 && pm < 1 && lift < 0.2) || (kd >= 0.5 && pd > 0 && pd < 1 && Math.sin(Math.PI * ud) > 0.5));
+        mc.coolant.visible = wMach > 0.5 && ((kd < 0.5 && pm < 1) || (kd >= 0.5 && pd > 0 && pd < 1));
+        if (cutting) { const ang = Math.random() * 6.28; const sp = 0.8 + Math.random() * 1.6; chips.emit(0.06, mc.seatY + 0.5, 0.06, Math.cos(ang) * sp, 1.2 + Math.random() * 1.6, Math.sin(ang) * sp, 1); }
+        P.mill.p.set(-millOff.x, mc.seatY, -millOff.z); P.drill.p.set(-drillOff.x, mc.seatY, -drillOff.z);
+      } else if (made.mc) made.mc.g.visible = false;
+      chips.inst.visible = wMach + wRaw > 0.02; if (chips.inst.visible) chips.update(dt, 7, 1.1, wRaw > 0.5 ? 0.76 : 1.22);
 
-      /* ---- OP 30 / 40: finishes ---- */
-      const ti = Math.floor(t / 3.2) % TREATS.length; label('treat', ti, TREATS);
-      const spray = TREATS[ti][2];
-      fin.gun.visible = true;
-      if (spray && wTreat > 0.5) {
-        media.inst.material.color.setHex(spray);
-        for (let k = 0; k < 4; k++) media.emit(1.7, 1.95, 0.78, -(3.2 + Math.random()), (Math.random() - 0.5) * 2.4, -1.4 + (Math.random() - 0.5) * 1.6, 0.55);
-      }
-      media.inst.visible = wTreat > 0.02; media.update(dt, 1.2, 1, 0);
+      /* ---- vibratory finishing ---- */
+      if (wVibro > 0) { const vb = station('vibro', buildVibro); show(vb.g, wVibro); vb.update(t, pr('vibro')); } else if (made.vibro) made.vibro.g.visible = false;
 
-      // plating hoist: over each tank, down, dwell, up, on to the next
-      const pc = (t / 11) % 1; const ci = Math.floor(t / 11) % COATS.length; label('coat', ci, COATS);
-      const seg = Math.min(2, Math.floor(pc * 3)); const sf = (pc * 3) % 1;
-      const down = smooth(sf / 0.25) * (1 - smooth((sf - 0.7) / 0.25));
-      const hxp = lerp(pl.xs[seg], pl.xs[Math.min(2, seg + 1)], seg < 2 ? smooth((sf - 0.93) / 0.07) : 0);
-      const hy = lerp(2.75, 0.68, down);
-      if (seg === 0 && sf < 0.3) coatNow = ALU;
-      if (seg === 1 && sf > 0.3) coatNow = COATS[ci][1];
-      pl.liquids[1].material.color.setHex(COATS[ci][2]);
-      pl.hoist.position.x = hxp;
-      const partTop = hy + 0.66; pl.bar.position.y = partTop + 0.12;
-      pl.cable.position.y = (4.1 + partTop + 0.12) / 2; pl.cable.scale.y = 4.1 - partTop - 0.12;
+      /* ---- press brake ---- */
+      if (wBend > 0) {
+        const br = station('brake', buildBrake); show(br.g, wBend); const p = pr('bend');
+        const th = smooth(p / 0.82) * (Math.PI / 2); const d = 0.2 * Math.tan(th / 2);       // air-bend depth for the die opening
+        const y = br.dieTop + 0.02 - d;
+        br.sheet.position.y = y; br.halves[0].rotation.z = -th / 2; br.halves[1].rotation.z = th / 2;
+        br.ram.position.y = y + 0.02 + smooth((p - 0.86) / 0.14) * 0.6 + (1 - smooth(p / 0.12)) * 0.35;
+      } else if (made.brake) made.brake.g.visible = false;
+
+      /* ---- surface treatments: the part on the conveyor hook ---- */
+      const pt = pr('treat'); const ti = Math.min(TREATS.length - 1, Math.floor(pt * TREATS.length)); mark('treat', ti);
+      if (wTreat > 0) {
+        const fin = station('fin', buildFinishing); show(fin.g, wTreat);
+        const spray = TREATS[ti][2];
+        if (spray && wTreat > 0.5) { media.inst.material.color.setHex(spray); for (let k = 0; k < 3; k++) media.emit(1.7, 1.95, 0.78, -(3.2 + Math.random()), (Math.random() - 0.5) * 2.4, -1.4 + (Math.random() - 0.5) * 1.6, 0.55); }
+        qy.setFromAxisAngle(UP, pt * Math.PI * 4 + t * 0.15); P.treat.p.set(0, fin.hangY - 1.36, 0); P.treat.q.copy(qy).multiply(QZ); P.treat.s = 0.85;
+      } else if (made.fin) made.fin.g.visible = false;
+      media.inst.visible = wTreat > 0.02; if (media.inst.visible) media.update(dt, 1.2, 1, 0);
+
+      /* ---- surface coatings: one dip in the plating tank per coating ---- */
+      const pc = pr('coat'); const qc = Math.min(COATS.length - 0.001, pc * COATS.length); const ci = Math.floor(qc); const uc = qc % 1; mark('coat', ci);
+      if (wCoat > 0) {
+        const pl = station('pl', buildPlating); show(pl.g, wCoat);
+        const down = smooth(uc / 0.4) * (1 - smooth((uc - 0.6) / 0.4));
+        const hy = lerp(2.75, 0.68, down);
+        coatNow = uc > 0.5 ? COATS[ci][1] : ci > 0 ? COATS[ci - 1][1] : ALU;
+        pl.liquids[1].material.color.setHex(COATS[ci][2]);
+        const top = hy + 0.66 + 0.12; pl.bar.position.y = top; pl.cable.position.y = (4.1 + top) / 2; pl.cable.scale.y = 4.1 - top;
+        qy.setFromAxisAngle(UP, 0.5); P.coat.p.set(0, hy, 0); P.coat.q.copy(qy).multiply(QZ); P.coat.s = 0.5;
+      } else if (made.pl) made.pl.g.visible = false;
+
+      /* ---- surface marking: laser ---- */
+      const pk = pr('mark');
+      if (wMark > 0) {
+        const lz = station('lz', buildLaser); show(lz.g, wMark);
+        P.mark.p.set(0, lz.tableY + BOTTOM, 0);
+        const writing = wMark > 0.6 && pk > 0.02 && pk < 0.98;
+        beam.visible = spot.visible = writing;
+        if (writing) {
+          a.set(0, lz.lensY, 0);
+          b.set(-L / 2 + 0.06 + pk * (L - 0.12), lz.tableY + BOTTOM - 0.05 + part.lidTopY + 0.02, Math.sin(t * 46) * (W / 2 - 0.08));
+          beam.position.copy(a).add(b).multiplyScalar(0.5); beam.scale.y = a.distanceTo(b);
+          beam.quaternion.setFromUnitVectors(UP, v.copy(a).sub(b).normalize());
+          spot.position.copy(b); beamMat.opacity = 0.85; spot.material.opacity = 1;
+        }
+      } else { beam.visible = spot.visible = false; if (made.lz) made.lz.g.visible = false; }
+      marking.draw(wIntro > 0.5 ? 1 : pk);
+      marking.mat.opacity = smooth((wMark + wCta + wIntro) * 1.4) * (1 - wCta);
 
       /* ---- where the part is ---- */
-      P.intro.p.set(0, 1.2, 0); P.intro.s = 0; P.raw.p.copy(P.intro.p); P.raw.s = 0;
-      P.machining.p.set(-toolOff.x, mc.seatY, -toolOff.z); P.machining.q.identity(); P.machining.s = 1;
-      qy.setFromAxisAngle(UP, t * 0.5); P.treat.p.set(0, fin.hangY - 1.36, 0); P.treat.q.copy(qy).multiply(QZ); P.treat.s = 0.85;
-      qy.setFromAxisAngle(UP, 0.5); P.coat.p.set(hxp, hy, 0); P.coat.q.copy(qy).multiply(QZ); P.coat.s = 0.5;
-      P.mark.p.set(0, lz.tableY + BOTTOM, 0); P.mark.q.identity(); P.mark.s = 1;
-      ctaSpin += dt * 0.12; qy.setFromAxisAngle(UP, ctaSpin);
-      P.cta.p.set(0, BOTTOM * 1.25, 0); P.cta.q.copy(qy); P.cta.s = 1.25;
-      P.outro.p.copy(P.cta.p); P.outro.q.copy(qy); P.outro.s = 0;
+      spin += dt * 0.18; qy.setFromAxisAngle(UP, spin);
+      P.intro.p.set(0, BOTTOM * 1.5, 0); P.intro.q.copy(qy); P.intro.s = 1.5;
+      P.cta.p.copy(P.intro.p); P.cta.q.copy(qy); P.cta.s = 1.5;
+      P.rest.p.copy(P.intro.p); P.rest.q.copy(qy); P.rest.s = 0;
+      for (const k of ['raw', 'vibro', 'bend']) { P[k].p.set(0, 1.3, 0); P[k].s = 0; }
       const A = P[st.mix.a] || P.intro; const B = P[st.mix.b] || A; const k = st.mix.t;
       part.object.position.lerpVectors(A.p, B.p, k); part.object.quaternion.slerpQuaternions(A.q, B.q, k);
       part.object.scale.setScalar(Math.max(0.0001, lerp(A.s, B.s, k)));
 
-      // loose pieces arrive for assembly between plating and marking
-      const asm = smooth(wMark + wCta + wOut);
+      // the loose pieces join for assembly before marking
+      const asm = smooth(wIntro + wMark + wCta + wRest);
       part.setExplode((1 - asm) * 0.8);
       for (const n of hidden) { const o = part.byName[n].obj; o.visible = asm > 0.02; o.scale.setScalar(Math.max(0.001, asm)); }
       part.setWire(wCta, 0.9, wCta);
 
       // surface finish = weighted mix of what each station has done so far
-      const others = Math.max(0, 1 - wTreat - wCoat - wMark - wCta - wOut);
+      const dark = wMark + wCta + wRest + wIntro;
+      const others = Math.max(0, 1 - wTreat - wCoat - dark);
       target.c.setRGB(0, 0, 0); target.m = 0; target.r = 0;
-      for (const [fn, wt] of [[ALU, others], [TREATS[ti][1], wTreat], [coatNow, wCoat], [BLACK, wMark + wCta + wOut]]) {
+      for (const [fn, wt] of [[ALU, others], [TREATS[ti][1], wTreat], [coatNow, wCoat], [BLACK, dark]]) {
         target.c.r += fn.c.r * wt; target.c.g += fn.c.g * wt; target.c.b += fn.c.b * wt; target.m += fn.m * wt; target.r += fn.r * wt;
       }
-      finish.color.lerp(target.c, 1 - Math.exp(-5 * dt)); finish.metalness = damp(finish.metalness, target.m, 5, dt); finish.roughness = damp(finish.roughness, target.r, 5, dt);
-
-      /* ---- OP 50: laser ---- */
-      const on = wMark > 0.6; const loop = (t % 12) / 12; const p = Math.min(1, loop / 0.7);
-      marking.draw(on ? p : wCta + wOut > 0.5 ? 1 : 0);
-      marking.mat.opacity = smooth((wMark + wCta + wOut) * 1.4) * (1 - wCta);
-      const writing = on && p < 1;
-      beam.visible = spot.visible = writing;
-      if (writing) {
-        a.set(0, lz.lensY, 0);
-        b.set(-L / 2 + 0.06 + p * (L - 0.12), lz.tableY + BOTTOM - 0.05 + part.lidTopY + 0.02, Math.sin(t * 46) * (W / 2 - 0.08));
-        beam.position.copy(a).add(b).multiplyScalar(0.5); beam.scale.y = a.distanceTo(b);
-        beam.quaternion.setFromUnitVectors(UP, v.copy(a).sub(b).normalize());
-        spot.position.copy(b); beamMat.opacity = 0.85; spot.material.opacity = 1;
-      }
+      finish.color.lerp(target.c, 1 - Math.exp(-6 * dt)); finish.metalness = damp(finish.metalness, target.m, 6, dt); finish.roughness = damp(finish.roughness, target.r, 6, dt);
 
       st.camera.position.set(st.pointer.x * 0.25, 4.3 + st.pointer.y * 0.2, 10.3);
       st.camera.lookAt(0, 0, 0);

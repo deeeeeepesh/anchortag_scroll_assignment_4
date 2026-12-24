@@ -1,5 +1,0 @@
-osifont — ISO 3098 technical drawing lettering
-https://github.com/hikikomori82/osifont
-Licensed under the GNU LGPL version 3 with the GPL font exception
-(embedding the font in a document or web page does not make that document subject to the licence).
-The file osifont-latin.woff2 is a Latin subset of osifont-lgpl3fe.ttf.

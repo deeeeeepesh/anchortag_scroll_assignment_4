@@ -1,6 +1,7 @@
 // Progressive Industries — interface layer.
 // Everything here is progressive enhancement: the pages are complete, readable
-// HTML without it. The WebGL layer is loaded separately (and lazily) below.
+// HTML without it. Nothing blocks the first paint: the text shows at once and
+// the 3D layer is fetched afterwards and fades in when it is ready.
 
 const doc = document.documentElement;
 const body = document.body;
@@ -11,36 +12,18 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Reveal on scroll ---------- */
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-const startReveals = () => $$('[data-reveal]').forEach((el, i) => io.observe(el));
+}, { rootMargin: '0px 0px -5% 0px', threshold: 0.05 });
+$$('[data-reveal]').forEach((el) => io.observe(el));
 
-/* ---------- Loader ---------- */
-let glReady = false;
-(function runLoader() {
-  const bar = $('.loader__bar');
-  if (!bar) { startReveals(); return; }
-  const t0 = performance.now(); let shown = 0; let prev = t0; let done = false;
-  const finish = () => { if (done) return; done = true; body.classList.add('loaded'); setTimeout(startReveals, 200); };
-  const tick = (now) => {
-    const el = now - t0;
-    const target = (glReady || el > 3000) && el > 400 ? 1 : Math.min(0.9, el / 1400);
-    shown += (target - shown) * (1 - Math.exp(-Math.min(0.25, (now - prev) / 1000) * 12)); prev = now;
-    if (target === 1 && shown > 0.995) shown = 1;
-    bar.style.transform = `scaleX(${shown})`;
-    if (shown >= 1) finish(); else requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  setTimeout(finish, 6000); // never trap the visitor behind the loader
-}());
-
-/* ---------- WebGL (lazy) ---------- */
+/* ---------- 3D layer: loaded after the page is interactive ---------- */
 const canvas = $('#gl');
 if (canvas && body.dataset.scene) {
-  import('./gl/core.js')
+  const start = () => import('./gl/core.js')
     .then((m) => m.boot(canvas, body.dataset.scene, { reduced, root: body.dataset.root || '' }))
-    .then(() => { glReady = true; doc.classList.add('gl-ready'); })
-    .catch((err) => { glReady = true; doc.classList.add('no-gl'); console.warn('WebGL layer unavailable, showing the page without it.', err); });
-} else glReady = true;
+    .then(() => doc.classList.add('gl-ready'))
+    .catch((err) => { doc.classList.add('no-gl'); console.warn('3D layer unavailable, showing the page without it.', err); });
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+}
 
 /* ---------- Mobile menu ---------- */
 const burger = $('.burger');
@@ -52,25 +35,59 @@ const setMenu = (open) => {
 burger?.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-/* ---------- Page change fade + in-page anchors ---------- */
+/* ---------- In-page anchors ---------- */
 addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
   const url = new URL(a.href, location.href);
-  if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
-  if (url.pathname === location.pathname && url.search === location.search) {
-    e.preventDefault(); setMenu(false);
-    const target = url.hash ? document.getElementById(url.hash.slice(1)) : null;
-    if (target) { target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); history.replaceState(null, '', url.hash); }
-    else scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-    return;
-  }
-  if (reduced) return;
-  e.preventDefault();
-  body.classList.add('is-leaving');
-  setTimeout(() => { location.href = url.href; }, 260);
+  if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+  e.preventDefault(); setMenu(false);
+  const target = url.hash ? document.getElementById(url.hash.slice(1)) : null;
+  if (target) { target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); history.replaceState(null, '', url.hash); }
+  else scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 });
-addEventListener('pageshow', (e) => { if (e.persisted) body.classList.remove('is-leaving'); });
+
+/* ---------- Pinned sections: scroll progress drives meters and text steps ---------- */
+const pins = $$('[data-pin]').map((el) => ({ el, steps: $$('[data-step]', el), last: -1 }));
+const rail = $('.rail'); const railLinks = rail ? $$('a', rail) : []; const railTargets = railLinks.map((a) => document.getElementById(a.hash.slice(1)));
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const vh = innerHeight;
+  for (const pin of pins) {
+    const r = pin.el.getBoundingClientRect();
+    if (r.bottom < -vh || r.top > 2 * vh) continue;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    if (Math.abs(p - pin.last) < 0.002) continue;
+    pin.last = p; pin.el.style.setProperty('--p', p.toFixed(3));
+    const n = pin.steps.length;
+    if (n) { const curI = Math.min(n - 1, Math.floor(p * n * 0.999)); pin.steps.forEach((s, i) => { s.classList.toggle('on', p > 0.02 && i <= curI); s.classList.toggle('cur', i === curI); }); }
+  }
+  if (rail) {
+    const mid = vh / 2; const st = $('.stages').getBoundingClientRect();
+    rail.classList.toggle('on', st.top < mid && st.bottom > mid);
+    railTargets.forEach((t, i) => { const b = t.getBoundingClientRect(); railLinks[i].classList.toggle('on', b.top <= mid && b.bottom > mid); });
+  }
+}
+if (pins.length || rail) {
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+}
+// option buttons jump to the point in the section where that option is shown
+addEventListener('click', (e) => {
+  const b = e.target.closest('[data-jump]'); if (!b) return;
+  const sec = b.closest('[data-pin]'); const r = sec.getBoundingClientRect();
+  scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * parseFloat(b.dataset.jump), behavior: reduced ? 'auto' : 'smooth' });
+});
+
+/* ---------- Tabs ---------- */
+$$('[data-tabs]').forEach((box) => {
+  const tabs = $$('[data-tab]', box); const panes = $$('[data-pane]', box); let cur = 0;
+  const go = (i) => { cur = (i + tabs.length) % tabs.length; tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === cur))); panes.forEach((p, k) => p.classList.toggle('on', k === cur)); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  $('[data-prev]', box)?.addEventListener('click', () => go(cur - 1));
+  $('[data-next]', box)?.addEventListener('click', () => go(cur + 1));
+});
 
 /* ---------- Video: load the YouTube player only when asked ---------- */
 $$('[data-video]').forEach((box) => {
@@ -83,19 +100,6 @@ $$('[data-video]').forEach((box) => {
     box.replaceChildren(f);
   });
 });
-
-/* ---------- Operation rail (manufacturing page) ---------- */
-const rail = $('.rail');
-if (rail) {
-  const links = $$('a', rail); const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
-  const stages = $('.stages');
-  const update = () => {
-    const mid = innerHeight / 2; const r = stages.getBoundingClientRect();
-    rail.classList.toggle('on', r.top < mid && r.bottom > mid);
-    targets.forEach((t, i) => { const b = t.getBoundingClientRect(); links[i].classList.toggle('on', b.top <= mid && b.bottom > mid); });
-  };
-  addEventListener('scroll', update, { passive: true }); update();
-}
 
 /* ---------- Quote form → pre-filled email ---------- */
 const form = $('[data-quote]');
