@@ -6,7 +6,7 @@
   <title>Manufacturing - Progressive Industries</title>
   <meta name="description" content="Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. Raw material, CNC 4 &amp; 5 axes machining, surface treatments, coatings and marking.">
   <link rel="canonical" href="https://progressiveindustries.in/manufacturing/">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#e9ebe8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="Manufacturing - Progressive Industries">
@@ -15,7 +15,8 @@
   <meta property="og:image" content="https://progressiveindustries.in/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/osifont-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script>document.documentElement.classList.add('js')</script>
   <noscript><style>.loader{display:none!important}</style></noscript>
@@ -26,49 +27,46 @@
 </head>
 <body data-page="manufacturing" data-scene="process" data-root="../">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="backdrop" aria-hidden="true"></div>
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="sheet" aria-hidden="true"><i class="zy" style="top:12.5%">A</i><i class="zy" style="top:37.5%">B</i><i class="zy" style="top:62.5%">C</i><i class="zy" style="top:87.5%">D</i><i class="zx" style="top:auto;bottom:-7px;left:6.25%">1</i><i class="zx" style="top:auto;bottom:-7px;left:18.75%">2</i><i class="zx" style="top:auto;bottom:-7px;left:31.25%">3</i><i class="zx" style="top:auto;bottom:-7px;left:43.75%">4</i><i class="zx" style="top:auto;bottom:-7px;left:56.25%">5</i><i class="zx" style="top:auto;bottom:-7px;left:68.75%">6</i><i class="zx" style="top:auto;bottom:-7px;left:81.25%">7</i><i class="zx" style="top:auto;bottom:-7px;left:93.75%">8</i></div>
 
   <div class="loader" aria-hidden="true">
-    <i class="loader__bar"></i>
-    <div class="loader__count">000</div>
-    <div class="loader__meta"><span>Progressive Industries</span><span>Calibrating axes</span></div>
+    <div class="loader__box">
+      <div class="loader__row"><span>Progressive Industries</span><span>Sheet 3 of 6</span></div>
+      <div class="loader__track"><i class="loader__bar"></i></div>
+    </div>
   </div>
   <div class="wipe" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="hud" aria-hidden="true"><span><b>X</b><i data-hud="x">+000.000</i></span><span><b>Y</b><i data-hud="y">+000.000</i></span><span><b>Z</b><i data-hud="z">+000.000</i></span></div>
 
   <header class="head">
-    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo-light.svg" width="104" height="44" alt="Progressive Industries"></a>
+    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo.svg" width="100" height="42" alt="Progressive Industries"></a>
     <nav class="nav" aria-label="Primary">
-        <a href="../"><i>01</i>Home</a>
-        <a href="../about-us/"><i>02</i>About Us</a>
-        <a href="../manufacturing/" aria-current="page"><i>03</i>Manufacturing</a>
-        <a href="../parts-gallery/"><i>04</i>Parts Gallery</a>
-        <a href="../quality/"><i>05</i>Quality</a>
-        <a href="../contact-us/"><i>06</i>Contact Us</a>
+      <a href="../"><i>SH. 1</i>Home</a>
+      <a href="../about-us/"><i>SH. 2</i>About Us</a>
+      <a href="../manufacturing/" aria-current="page"><i>SH. 3</i>Manufacturing</a>
+      <a href="../parts-gallery/"><i>SH. 4</i>Parts Gallery</a>
+      <a href="../quality/"><i>SH. 5</i>Quality</a>
+      <a href="../contact-us/"><i>SH. 6</i>Contact Us</a>
     </nav>
     <div class="head__right">
       <div class="iso"><img src="../assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001"><span>ISO 9001:2015<br>TÜV SÜD</span></div>
-      <a class="btn btn--sm btn--solid" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <a class="head__cta" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </header>
 
   <div class="menu" id="menu">
     <ol>
-        <li><a href="../">Home</a></li>
-        <li><a href="../about-us/">About Us</a></li>
-        <li><a href="../manufacturing/" aria-current="page">Manufacturing</a></li>
-        <li><a href="../parts-gallery/">Parts Gallery</a></li>
-        <li><a href="../quality/">Quality</a></li>
-        <li><a href="../contact-us/">Contact Us</a></li>
+      <li><a href="../">Home</a></li>
+      <li><a href="../about-us/">About Us</a></li>
+      <li><a href="../manufacturing/" aria-current="page">Manufacturing</a></li>
+      <li><a href="../parts-gallery/">Parts Gallery</a></li>
+      <li><a href="../quality/">Quality</a></li>
+      <li><a href="../contact-us/">Contact Us</a></li>
     </ol>
     <div class="menu__foot">
-      <span>Email — <a href="mailto:info@progindmfg.com">info@progindmfg.com</a></span>
-      <span>Call — <a href="tel:+914422623999">+91-44-2262 3999</a></span>
+      <span>Email: <a href="mailto:info@progindmfg.com">info@progindmfg.com</a></span>
+      <span>Phone: <a href="tel:+914422623999">+91-44-2262 3999</a></span>
     </div>
   </div>
 
@@ -77,147 +75,144 @@
     <section class="phero" data-gl="intro">
       <div class="wrap">
         <ol class="crumbs" data-reveal><li><a href="../">Home</a></li><li aria-current="page">Manufacturing</li></ol>
-        <h1 class="display" data-split>Manufacturing</h1>
+        <h1 class="display" data-reveal>Manufacturing</h1>
         <div class="phero__row">
           <div>
-            <p class="lead" data-reveal style="--d:.2s;max-width:30ch">We contract manufacture customer specific parts</p>
-            <ul class="chips" data-reveal style="--d:.3s;margin-top:24px">
+            <p class="lead" data-reveal>We contract manufacture customer specific parts</p>
+            <ul class="chips" data-reveal style="margin-top:20px">
               <li class="chip">Enclosures</li><li class="chip">Housings</li><li class="chip">Filter Body</li><li class="chip">Switch Body</li><li class="chip">Brackets</li><li class="chip">Panels</li><li class="chip">Heatsinks</li>
             </ul>
-          </div>
-          <div class="body" data-reveal style="--d:.35s">
-            <span class="eyebrow">Capabilities</span>
-            <p style="margin-top:14px">To support development and supply, prototype to production runs.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <nav class="rail" aria-label="Capabilities">
-      <a href="#raw-material"><span>Raw Material</span></a>
-      <a href="#machining"><span>Machining</span></a>
-      <a href="#surface-treatments"><span>Surface Treatments</span></a>
-      <a href="#surface-coatings"><span>Surface Coatings</span></a>
-      <a href="#surface-marking"><span>Surface Marking</span></a>
+    <section class="sec solid" data-gl="intro" style="padding-top:40px">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="note" data-reveal>Route card</p>
+            <h2 class="h2" data-reveal>Capabilities</h2>
+          </div>
+          <p class="sec-head__aside" data-reveal>To support development and supply, prototype to production runs.</p>
+        </div>
+
+        <div class="tbl-scroll" data-reveal>
+          <table class="tbl">
+            <thead><tr><th>Op. no.</th><th>Operation</th><th>Processes</th></tr></thead>
+            <tbody>
+              <tr><td>OP 10</td><td><a href="#raw-material"><strong>Raw Material</strong></a></td><td>Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</td></tr>
+              <tr><td>OP 20</td><td><a href="#machining"><strong>Machining</strong></a></td><td>CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.</td></tr>
+              <tr><td>OP 30</td><td><a href="#surface-treatments"><strong>Surface Treatments</strong></a></td><td>Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.</td></tr>
+              <tr><td>OP 40</td><td><a href="#surface-coatings"><strong>Surface Coatings</strong></a></td><td>Gold, Silver, Tri-metal, Nickel, Anodizing</td></tr>
+              <tr><td>OP 50</td><td><a href="#surface-marking"><strong>Surface Marking</strong></a></td><td>Silk Screen Printing, Laser Marking, Adhesive Marking.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <nav class="rail" aria-label="Operations">
+      <a href="#raw-material" title="Raw Material">OP 10</a><a href="#machining" title="Machining">OP 20</a><a href="#surface-treatments" title="Surface Treatments">OP 30</a><a href="#surface-coatings" title="Surface Coatings">OP 40</a><a href="#surface-marking" title="Surface Marking">OP 50</a>
     </nav>
 
     <div class="stages">
       <section class="stage" id="raw-material" data-gl="raw"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>01 / 05</span><span>Capability</span></div>
-          <h3>Raw Material</h3>
-          <p>Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p>
-          <ul class="tags"><li>Extrusions</li><li>Rolled sections</li><li>Brass</li><li>Aluminum</li><li>Copper</li></ul>
-          <div class="readout"><span>On screen</span><b>Aluminum · Brass · Copper stock</b></div>
+        <article class="op" data-reveal>
+          <div class="op__head"><div class="op__no">OP 10</div><div class="op__title"><span class="note">Operation 1 of 5</span><h3>Raw Material</h3></div></div>
+          <div class="op__body"><p>Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p></div>
+          <dl class="op__rows"><div><dt>Shown</dt><dd>Bar stock rack: aluminium extrusion, rolled flat, brass and copper bar</dd></div></dl>
         </article>
       </div></section>
-
       <section class="stage" id="machining" data-gl="machining"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>02 / 05</span><span>Capability</span></div>
-          <h3>Machining</h3>
-          <p>CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.</p>
-          <ul class="tags"><li>CNC 4 &amp; 5 Axes Machining</li><li>Drilling</li><li>Tapping</li><li>De-burring</li><li>Vibro polishing</li><li>Abrasive grinding</li><li>Sheet metal processing</li><li>Profile machining</li><li>Bending</li><li>Riveting inserts</li></ul>
-          <div class="readout"><span>On screen</span><b>End mill cutting filter body pockets</b></div>
+        <article class="op" data-reveal>
+          <div class="op__head"><div class="op__no">OP 20</div><div class="op__title"><span class="note">Operation 2 of 5</span><h3>Machining</h3></div></div>
+          <div class="op__body"><p>CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.</p></div>
+          <dl class="op__rows"><div><dt>Shown</dt><dd>Machining centre: end mill roughing the cavity pockets in step-downs</dd></div></dl>
         </article>
       </div></section>
-
       <section class="stage" id="surface-treatments" data-gl="treat"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>03 / 05</span><span>Capability</span></div>
-          <h3>Surface Treatments</h3>
-          <p>Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.</p>
-          <ul class="tags"><li>Conversion coatings</li><li>Powder Coat Painting</li><li>Bead Blasting</li><li>Hair Brush finish</li></ul>
-          <div class="readout"><span>Finish on screen</span><b data-readout="treat">Conversion coating</b></div>
+        <article class="op" data-reveal>
+          <div class="op__head"><div class="op__no">OP 30</div><div class="op__title"><span class="note">Operation 3 of 5</span><h3>Surface Treatments</h3></div></div>
+          <div class="op__body"><p>Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.</p></div>
+          <dl class="op__rows"><div><dt>Shown</dt><dd>Finishing line: part on the conveyor hook</dd></div><div><dt>Finish</dt><dd class="live" data-readout="treat">Conversion coating</dd></div></dl>
         </article>
       </div></section>
-
       <section class="stage" id="surface-coatings" data-gl="coat"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>04 / 05</span><span>Capability</span></div>
-          <h3>Surface Coatings</h3>
-          <p>Gold, Silver, Tri-metal, Nickel, Anodizing</p>
-          <ul class="tags"><li>Gold</li><li>Silver</li><li>Tri-metal</li><li>Nickel</li><li>Anodizing</li></ul>
-          <div class="readout"><span>Coating on screen</span><b data-readout="coat">Gold</b></div>
+        <article class="op" data-reveal>
+          <div class="op__head"><div class="op__no">OP 40</div><div class="op__title"><span class="note">Operation 4 of 5</span><h3>Surface Coatings</h3></div></div>
+          <div class="op__body"><p>Gold, Silver, Tri-metal, Nickel, Anodizing</p></div>
+          <dl class="op__rows"><div><dt>Shown</dt><dd>Plating line: rack moved by hoist through clean, plate and rinse tanks</dd></div><div><dt>Coating</dt><dd class="live" data-readout="coat">Gold</dd></div></dl>
         </article>
       </div></section>
-
       <section class="stage" id="surface-marking" data-gl="mark"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>05 / 05</span><span>Capability</span></div>
-          <h3>Surface Marking</h3>
-          <p>Silk Screen Printing, Laser Marking, Adhesive Marking.</p>
-          <ul class="tags"><li>Silk Screen Printing</li><li>Laser Marking</li><li>Adhesive Marking</li></ul>
-          <div class="readout"><span>On screen</span><b>Laser marking the cover</b></div>
+        <article class="op" data-reveal>
+          <div class="op__head"><div class="op__no">OP 50</div><div class="op__title"><span class="note">Operation 5 of 5</span><h3>Surface Marking</h3></div></div>
+          <div class="op__body"><p>Silk Screen Printing, Laser Marking, Adhesive Marking.</p></div>
+          <dl class="op__rows"><div><dt>Shown</dt><dd>Laser marking station: cover marked after assembly</dd></div></dl>
         </article>
       </div></section>
     </div>
 
-    <section class="sec veil--solid" data-gl="outro">
+    <section class="sec solid" data-gl="outro">
       <div class="wrap">
         <div class="split split--text-right">
           <div class="split__text">
-            <span class="eyebrow" data-reveal>Prototype to production</span>
-            <h2 class="h2" data-split>One source, raw stock to finished part</h2>
+            <p class="note" data-reveal>Prototype to production</p>
+            <h2 class="h2" data-reveal>Development and supply</h2>
             <p class="lead" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks</p>
             <p class="body" data-reveal>To support development and supply, prototype to production runs.</p>
-            <p data-reveal><a class="link" href="../parts-gallery/">See the parts gallery <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></p>
+            <p data-reveal><a class="link" href="../parts-gallery/">See the parts gallery <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></p>
           </div>
-          <figure class="media media--wide frame" data-reveal="clip" data-parallax>
-            <img src="../assets/img/stock/sparks-grinding.webp" width="1600" height="1067" alt="Sparks from abrasive grinding of a metal part" loading="lazy">
-            <figcaption><span>Abrasive grinding</span><span>Machining</span></figcaption>
-          </figure>
+          <figure class="fig fig--wide" data-reveal><div class="fig__img"><img src="../assets/img/stock/sparks-grinding.webp" width="1600" height="1067" alt="Sparks from abrasive grinding of a metal part" loading="lazy"></div><figcaption><span>Fig. 1</span><span>Abrasive grinding</span></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="sec cta" data-gl="cta">
+    <section class="sec cta blue" data-gl="cta">
       <div class="wrap">
-        <span class="eyebrow" data-reveal>Get in Touch</span>
-        <h2 class="display" data-split>We are always here to serve you!</h2>
+        <p class="note" data-reveal>Get in Touch</p>
+        <h2 class="display" data-reveal>We are always here to serve you!</h2>
         <div class="cta__row" data-reveal>
-          <a class="btn btn--solid" href="mailto:info@progindmfg.com">Email Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-          <a class="btn" href="tel:+914422623999">Call Us — +91-44-2262 3999</a>
-          <a class="btn" href="../contact-us/">Get a Quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <a class="btn btn--solid" href="mailto:info@progindmfg.com">Email Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <a class="btn" href="tel:+914422623999">Call Us: +91-44-2262 3999</a>
+          <a class="btn" href="../contact-us/">Get a Quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <div class="foot__grid">
-        <div class="foot__logo">
-          <img src="../assets/img/logo-light.svg" width="146" height="62" alt="Progressive Industries" loading="lazy">
-          <p>Manufacturer of precision machined components and products. Precision parts manufacturing since 1999.</p>
-        </div>
-        <div>
-          <h4>Information</h4>
-          <ul>
-            <li><a href="../">Home</a></li>
-            <li><a href="../about-us/">About Us</a></li>
-            <li><a href="../manufacturing/">Manufacturing</a></li>
-            <li><a href="../parts-gallery/">Parts Gallery</a></li>
-            <li><a href="../quality/">Quality</a></li>
-            <li><a href="../contact-us/">Contact Us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Reach Us</h4>
-          <p><strong>Progressive Industries</strong>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
-        </div>
-        <div>
-          <h4>Contact Info</h4>
-          <p><strong>Email</strong><a href="mailto:info@progindmfg.com">info@progindmfg.com</a></p>
-          <p style="margin-top:14px"><strong>Phone No</strong><a href="tel:+914422623999">+91-44-2262 3999</a></p>
-          <p style="margin-top:14px"><strong>Website</strong>www.progressiveindustries.in</p>
-        </div>
+    <div class="tb">
+      <div class="tb__logo">
+        <img src="../assets/img/logo.svg" width="128" height="54" alt="Progressive Industries" loading="lazy">
+        <p>Manufacturer of precision machined components and products.</p>
       </div>
-      <div class="foot__big" aria-hidden="true">Progressive</div>
-      <div class="foot__bot">
-        <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
-        <a href="#main">Back to top ↑</a>
+      <div>
+        <h4>Reach Us</h4>
+        <p><strong>Progressive Industries</strong>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
       </div>
+      <div>
+        <h4>Contact Info</h4>
+        <p>Email: <a href="mailto:info@progindmfg.com">info@progindmfg.com</a><br>Phone No: <a href="tel:+914422623999">+91-44-2262 3999</a><br>Website: www.progressiveindustries.in</p>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <nav class="tb__nav" aria-label="Footer">
+            <a href="../">Home</a>
+            <a href="../about-us/">About Us</a>
+            <a href="../manufacturing/">Manufacturing</a>
+            <a href="../parts-gallery/">Parts Gallery</a>
+            <a href="../quality/">Quality</a>
+            <a href="../contact-us/">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+    <div class="tb2">
+      <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
+      <span><em>Quality system</em> ISO 9001:2015</span>
+      <span><em>Sheet</em> 3 of 6</span>
+      <a href="#main">Back to top ↑</a>
     </div>
   </footer>
 </body>

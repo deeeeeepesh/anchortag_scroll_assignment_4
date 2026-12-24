@@ -25,7 +25,7 @@ const NAV = [
   ['contact', 'contact-us/', 'Contact Us'],
 ];
 
-const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const PARTS = [
@@ -37,14 +37,30 @@ const PARTS = [
   ['printed-panels', 'Printed Panels', 'Front panels with silk screen printing, laser marking and adhesive marking.', 574, 416],
 ];
 
+// The five capabilities, written as operations on a route card (operation
+// numbers step in tens, as they do on a shop traveller).
+const OPS = [
+  ['10', 'raw-material', 'Raw Material', 'Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.'],
+  ['20', 'machining', 'Machining', 'CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.'],
+  ['30', 'surface-treatments', 'Surface Treatments', 'Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.'],
+  ['40', 'surface-coatings', 'Surface Coatings', 'Gold, Silver, Tri-metal, Nickel, Anodizing'],
+  ['50', 'surface-marking', 'Surface Marking', 'Silk Screen Printing, Laser Marking, Adhesive Marking.'],
+];
+
+const zones = () => {
+  const xs = [1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => `<i class="zx" style="left:${(i + 0.5) * 12.5}%">${n}</i>`).join('');
+  const ys = ['A', 'B', 'C', 'D'].map((n, i) => `<i class="zy" style="top:${(i + 0.5) * 25}%">${n}</i>`).join('');
+  return `<div class="sheet" aria-hidden="true">${ys}</div>`.replace('</div>', `${xs.replace(/class="zx" style="left/g, 'class="zx" style="top:auto;bottom:-7px;left')}</div>`);
+};
+
 function layout({ id, path, title, desc, scene, body }) {
   const R = path ? '../' : '';
   const url = `${SITE}/${path}`;
-  const nav = NAV.map(([k, p, label], i) =>
-    `<a href="${R}${p || (R ? '' : './')}"${k === id ? ' aria-current="page"' : ''}><i>0${i + 1}</i>${label}</a>`).join('\n        ');
-  const menu = NAV.map(([k, p, label]) =>
-    `<li><a href="${R}${p || (R ? '' : './')}"${k === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n        ');
-  const foot = NAV.map(([, p, label]) => `<li><a href="${R}${p || (R ? '' : './')}">${label}</a></li>`).join('\n            ');
+  const href = (p) => `${R}${p || (R ? '' : './')}`;
+  const sheet = Math.max(1, NAV.findIndex(([k]) => k === id) + 1);
+  const nav = NAV.map(([k, p, label], i) => `<a href="${href(p)}"${k === id ? ' aria-current="page"' : ''}><i>SH. ${i + 1}</i>${label}</a>`).join('\n      ');
+  const menu = NAV.map(([k, p, label]) => `<li><a href="${href(p)}"${k === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n      ');
+  const foot = NAV.map(([, p, label]) => `<a href="${href(p)}">${label}</a>`).join('\n            ');
   const ld = {
     '@context': 'https://schema.org', '@type': 'Organization', name: 'Progressive Industries', url: SITE,
     logo: `${SITE}/assets/img/logo.svg`, email: EMAIL, telephone: PHONE, foundingDate: '1999',
@@ -58,7 +74,7 @@ function layout({ id, path, title, desc, scene, body }) {
   <title>${title}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#e9ebe8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="${esc(title)}">
@@ -67,7 +83,8 @@ function layout({ id, path, title, desc, scene, body }) {
   <meta property="og:image" content="${SITE}/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="${R}assets/img/favicon.png">
-  <link rel="preload" href="${R}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${R}assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${R}assets/fonts/osifont-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${R}assets/css/main.css">
   <script>document.documentElement.classList.add('js')</script>
   <noscript><style>.loader{display:none!important}</style></noscript>
@@ -78,39 +95,36 @@ function layout({ id, path, title, desc, scene, body }) {
 </head>
 <body data-page="${id}" data-scene="${scene}" data-root="${R}">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="backdrop" aria-hidden="true"></div>
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  ${zones()}
 
   <div class="loader" aria-hidden="true">
-    <i class="loader__bar"></i>
-    <div class="loader__count">000</div>
-    <div class="loader__meta"><span>Progressive Industries</span><span>Calibrating axes</span></div>
+    <div class="loader__box">
+      <div class="loader__row"><span>Progressive Industries</span><span>Sheet ${sheet} of ${NAV.length}</span></div>
+      <div class="loader__track"><i class="loader__bar"></i></div>
+    </div>
   </div>
   <div class="wipe" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="hud" aria-hidden="true"><span><b>X</b><i data-hud="x">+000.000</i></span><span><b>Y</b><i data-hud="y">+000.000</i></span><span><b>Z</b><i data-hud="z">+000.000</i></span></div>
 
   <header class="head">
-    <a class="logo" href="${R || './'}" aria-label="Progressive Industries — home"><img src="${R}assets/img/logo-light.svg" width="104" height="44" alt="Progressive Industries"></a>
+    <a class="logo" href="${R || './'}" aria-label="Progressive Industries — home"><img src="${R}assets/img/logo.svg" width="100" height="42" alt="Progressive Industries"></a>
     <nav class="nav" aria-label="Primary">
-        ${nav}
+      ${nav}
     </nav>
     <div class="head__right">
       <div class="iso"><img src="${R}assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001"><span>ISO 9001:2015<br>TÜV SÜD</span></div>
-      <a class="btn btn--sm btn--solid" href="${R}contact-us/">Get a quote ${arrow}</a>
+      <a class="head__cta" href="${R}contact-us/">Get a quote ${arrow}</a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </header>
 
   <div class="menu" id="menu">
     <ol>
-        ${menu}
+      ${menu}
     </ol>
     <div class="menu__foot">
-      <span>Email — <a href="mailto:${EMAIL}">${EMAIL}</a></span>
-      <span>Call — <a href="tel:${TEL}">${PHONE}</a></span>
+      <span>Email: <a href="mailto:${EMAIL}">${EMAIL}</a></span>
+      <span>Phone: <a href="tel:${TEL}">${PHONE}</a></span>
     </div>
   </div>
 
@@ -119,34 +133,31 @@ ${body(R)}
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <div class="foot__grid">
-        <div class="foot__logo">
-          <img src="${R}assets/img/logo-light.svg" width="146" height="62" alt="Progressive Industries" loading="lazy">
-          <p>Manufacturer of precision machined components and products. Precision parts manufacturing since 1999.</p>
-        </div>
-        <div>
-          <h4>Information</h4>
-          <ul>
+    <div class="tb">
+      <div class="tb__logo">
+        <img src="${R}assets/img/logo.svg" width="128" height="54" alt="Progressive Industries" loading="lazy">
+        <p>Manufacturer of precision machined components and products.</p>
+      </div>
+      <div>
+        <h4>Reach Us</h4>
+        <p><strong>Progressive Industries</strong>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
+      </div>
+      <div>
+        <h4>Contact Info</h4>
+        <p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a><br>Phone No: <a href="tel:${TEL}">${PHONE}</a><br>Website: www.progressiveindustries.in</p>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <nav class="tb__nav" aria-label="Footer">
             ${foot}
-          </ul>
-        </div>
-        <div>
-          <h4>Reach Us</h4>
-          <p><strong>Progressive Industries</strong>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
-        </div>
-        <div>
-          <h4>Contact Info</h4>
-          <p><strong>Email</strong><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-          <p style="margin-top:14px"><strong>Phone No</strong><a href="tel:${TEL}">${PHONE}</a></p>
-          <p style="margin-top:14px"><strong>Website</strong>www.progressiveindustries.in</p>
-        </div>
+        </nav>
       </div>
-      <div class="foot__big" aria-hidden="true">Progressive</div>
-      <div class="foot__bot">
-        <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
-        <a href="#main">Back to top ↑</a>
-      </div>
+    </div>
+    <div class="tb2">
+      <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
+      <span><em>Quality system</em> ISO 9001:2015</span>
+      <span><em>Sheet</em> ${sheet} of ${NAV.length}</span>
+      <a href="#main">Back to top ↑</a>
     </div>
   </footer>
 </body>
@@ -155,46 +166,50 @@ ${body(R)}
 }
 
 const cta = (R) => `
-    <section class="sec cta" data-gl="cta">
+    <section class="sec cta blue" data-gl="cta">
       <div class="wrap">
-        <span class="eyebrow" data-reveal>Get in Touch</span>
-        <h2 class="display" data-split>We are always here to serve you!</h2>
+        <p class="note" data-reveal>Get in Touch</p>
+        <h2 class="display" data-reveal>We are always here to serve you!</h2>
         <div class="cta__row" data-reveal>
           <a class="btn btn--solid" href="mailto:${EMAIL}">Email Us ${arrow}</a>
-          <a class="btn" href="tel:${TEL}">Call Us — ${PHONE}</a>
+          <a class="btn" href="tel:${TEL}">Call Us: ${PHONE}</a>
           <a class="btn" href="${R}contact-us/">Get a Quote ${arrow}</a>
         </div>
       </div>
     </section>`;
 
-const ticker = () => {
-  const items = ['Enclosures', 'Housings', 'Filter Body', 'Switch Body', 'Brackets', 'Panels', 'Heatsinks'];
-  const run = items.map((t) => `<span>${t}</span>`).join('');
-  return `
-    <div class="ticker" aria-label="We contract manufacture: ${items.join(', ')}">
-      <div class="ticker__track" aria-hidden="true">${run}${run}${run}${run}</div>
-    </div>`;
-};
-
 const crumbs = (R, label) => `<ol class="crumbs" data-reveal><li><a href="${R}">Home</a></li><li aria-current="page">${label}</li></ol>`;
 
-const partCard = (R, [slug, name, blurb, w, h], i, big) => `
-          <article class="part" data-tilt data-reveal style="--d:${(i % 3) * 0.08}s">
-            <div class="part__grid" aria-hidden="true"></div>
-            <a class="part__img" href="${R}${big ? `contact-us/?part=${encodeURIComponent(name.replace(/&amp;/g, '&'))}` : 'parts-gallery/'}" aria-label="${name}">
+const fig = (R, src, w, h, alt, cap, sub, cls = '', extra = '') =>
+  `<figure class="fig ${cls}" data-reveal${extra}><div class="fig__img"><img src="${R}assets/img/${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy"></div><figcaption><span>${cap}</span><span>${sub}</span></figcaption></figure>`;
+
+const routeCard = (R, linkOps) => `
+        <div class="tbl-scroll" data-reveal>
+          <table class="tbl">
+            <thead><tr><th>Op. no.</th><th>Operation</th><th>Processes</th></tr></thead>
+            <tbody>
+${OPS.map(([no, slug, name, text]) => `              <tr><td>OP ${no}</td><td>${linkOps ? `<a href="${R}manufacturing/#${slug}"><strong>${name}</strong></a>` : `<a href="#${slug}"><strong>${name}</strong></a>`}</td><td>${text}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+        </div>`;
+
+const partCard = (R, [slug, name, blurb, w, h], i, big) => {
+  const q = `contact-us/?part=${encodeURIComponent(name.replace(/&amp;/g, '&'))}`;
+  return `
+          <article class="part" data-reveal>
+            <a class="part__img" href="${R}${big ? q : 'parts-gallery/'}" aria-label="${name}">
               <img src="${R}assets/img/parts/${slug}.webp" width="${w}" height="${h}" alt="${name} manufactured by Progressive Industries" loading="lazy">
             </a>
             <div class="part__meta">
               <div>
-                <span class="part__n">0${i + 1} / 06</span>
+                <span class="note">Family ${i + 1} of 6</span>
                 <h3>${name}</h3>
                 ${big ? `<p>${blurb}</p>` : ''}
               </div>
-              ${big
-    ? `<a class="btn btn--sm" href="${R}contact-us/?part=${encodeURIComponent(name.replace(/&amp;/g, '&'))}">Send Enquiry ${arrow}</a>`
-    : `<a class="part__arrow" href="${R}parts-gallery/" aria-label="View ${name} in the parts gallery">${arrow}</a>`}
+              ${big ? `<a class="btn btn--sm" href="${R}${q}">Send Enquiry ${arrow}</a>` : ''}
             </div>
           </article>`;
+};
 
 /* -------------------------------------------------------------------------- */
 const pages = [
@@ -205,124 +220,120 @@ const pages = [
     body: (R) => `
     <section class="hero" data-gl="hero">
       <div class="wrap">
-        <div class="hero__grid">
-          <div>
-            <span class="eyebrow" data-reveal>Precision parts manufacturing — since 1999</span>
-            <h1 class="display" data-split>Precision<br>machined<br><span class="cy">components</span><br>&amp; products</h1>
-            <p class="lead hero__copy" data-reveal style="--d:.25s">We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
-            <div class="hero__cta" data-reveal style="--d:.35s">
-              <a class="btn btn--solid" href="${R}manufacturing/">Explore capabilities ${arrow}</a>
-              <a class="btn" href="${R}parts-gallery/">Parts gallery</a>
-            </div>
-          </div>
-          <ul class="hero__tags" data-reveal style="--d:.5s">
-            <li><b>CNC 4 &amp; 5 Axes</b> Machining</li>
-            <li><b>Prototype</b> to production</li>
-            <li><b>ISO 9001:2015</b> TÜV SÜD</li>
-            <li><b>MEPZ-SEZ</b> Chennai, India</li>
-          </ul>
+        <p class="note" data-reveal>Precision parts manufacturing since 1999</p>
+        <h1 class="display" data-reveal>Precision<br>machined<br>components<br>&amp; products</h1>
+        <p class="lead hero__copy" data-reveal>We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
+        <div class="hero__cta" data-reveal>
+          <a class="btn btn--solid" href="${R}manufacturing/">Manufacturing capabilities ${arrow}</a>
+          <a class="btn" href="${R}parts-gallery/">Parts gallery</a>
         </div>
       </div>
-      <div class="scrollcue" aria-hidden="true">Scroll</div>
     </section>
-${ticker()}
 
     <section class="sec" data-gl="explode">
       <div class="wrap">
         <div class="split">
           <div class="split__text">
-            <span class="eyebrow" data-reveal>Progressive Industries</span>
-            <h2 class="h2" data-split>In-house technical capability</h2>
+            <p class="note" data-reveal>Progressive Industries</p>
+            <h2 class="h2" data-reveal>In-house technical capability</h2>
             <p class="lead" data-reveal>We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
             <p class="body" data-reveal>Promoted by technical entrepreneur with machine building experience, has given us in-house technical capability in process engineering, fixture design, supported by CAD &amp; CAM soft skills.</p>
             <p data-reveal><a class="link" href="${R}about-us/">Read more ${arrow}</a></p>
+            <div class="tbl-scroll" data-reveal style="margin-top:34px">
+              <table class="tbl">
+                <caption class="note">Parts list: filter body assembly shown at right (illustrative model)</caption>
+                <thead><tr><th>Item</th><th>Description</th><th class="hide-m">Process</th><th>Qty</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Filter body</td><td class="hide-m">CNC machined</td><td>1</td></tr>
+                  <tr><td>2</td><td>Cover</td><td class="hide-m">Machined, laser marked</td><td>1</td></tr>
+                  <tr><td>3</td><td>Heat sink</td><td class="hide-m">Aluminium extrusion</td><td>1</td></tr>
+                  <tr><td>4</td><td>Resonator</td><td class="hide-m">Silver plated</td><td>6</td></tr>
+                  <tr><td>5</td><td>Tuning screw</td><td class="hide-m">Brass</td><td>6</td></tr>
+                  <tr><td>6</td><td>Connector</td><td class="hide-m">Gold plated</td><td>2</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <div aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <section class="sec veil" data-gl="wire">
+    <section class="sec blue solid" data-gl="wire">
       <div class="wrap">
-        <div class="stats" data-reveal>
-          <div class="stat"><b>1999</b><span>Precision parts manufacturing since</span></div>
-          <div class="stat"><b>4 &amp; 5<small>axes</small></b><span>CNC machining</span></div>
-          <div class="stat"><b>ISO<small>9001:2015</small></b><span>Quality management system, TÜV SÜD</span></div>
-          <div class="stat"><b>IN → US</b><span>Focused on exports to US industries</span></div>
-        </div>
-
-        <div class="sec-head" style="margin-top:clamp(70px,10vw,140px)">
+        <dl class="facts" data-reveal>
+          <div class="fact"><dt>Precision parts manufacturing since</dt><dd>1999</dd></div>
+          <div class="fact"><dt>CNC machining</dt><dd>4 &amp; 5 axes</dd></div>
+          <div class="fact"><dt>Quality management system</dt><dd>ISO 9001:2015</dd></div>
+          <div class="fact"><dt>Supply</dt><dd>Prototype to production</dd></div>
+        </dl>
+        <div class="sec-head" style="margin-top:clamp(60px,9vw,120px)">
           <div>
-            <span class="eyebrow" data-reveal>Industries we export to</span>
-            <h2 class="h2" data-split>Built for demanding US industries</h2>
+            <p class="note" data-reveal>Industries we export to</p>
+            <h2 class="h2" data-reveal>Focused on exports to US industries</h2>
           </div>
           <p class="sec-head__aside" data-reveal>Focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
         </div>
         <div class="inds">
-          <article class="ind" data-reveal>
-            <img src="${R}assets/img/stock/circuit-board.webp" width="1600" height="1067" alt="Close-up of a printed circuit board" loading="lazy">
-            <div class="ind__in"><span class="ind__n">01</span><h3>Wireless Communication</h3><p>RF/MF enclosures and covers, filter bodies, switch bodies and high precision electroplated parts.</p></div>
+          <article class="fig ind" data-reveal>
+            <div class="fig__img"><img src="${R}assets/img/stock/circuit-board.webp" width="1600" height="1067" alt="Close-up of a printed circuit board" loading="lazy"></div>
+            <div class="ind__in"><p class="note">Industry 1</p><h3>Wireless Communication</h3><p>RF/MF enclosures and covers, filter bodies, switch bodies and high precision electroplated parts.</p></div>
           </article>
-          <article class="ind" data-reveal style="--d:.1s">
-            <img src="${R}assets/img/stock/robotic-line.webp" width="1600" height="1067" alt="Industrial robots on an automated production line" loading="lazy">
-            <div class="ind__in"><span class="ind__n">02</span><h3>Automation</h3><p>Housings, brackets, clamps and printed panels machined to customer specific designs.</p></div>
+          <article class="fig ind" data-reveal>
+            <div class="fig__img"><img src="${R}assets/img/stock/robotic-line.webp" width="1600" height="1067" alt="Industrial robots on an automated production line" loading="lazy"></div>
+            <div class="ind__in"><p class="note">Industry 2</p><h3>Automation</h3><p>Housings, brackets, clamps and printed panels machined to customer specific designs.</p></div>
           </article>
-          <article class="ind" data-reveal style="--d:.2s">
-            <img src="${R}assets/img/stock/heat-sink-pcb.webp" width="1600" height="1142" alt="Aluminium heat sink mounted on an electronics board" loading="lazy">
-            <div class="ind__in"><span class="ind__n">03</span><h3>LED Lighting</h3><p>Aluminium extruded heat sinks, enclosures and covers with surface treatments and coatings.</p></div>
+          <article class="fig ind" data-reveal>
+            <div class="fig__img"><img src="${R}assets/img/stock/heat-sink-pcb.webp" width="1600" height="1142" alt="Aluminium heat sink mounted on an electronics board" loading="lazy"></div>
+            <div class="ind__in"><p class="note">Industry 3</p><h3>LED Lighting</h3><p>Aluminium extruded heat sinks, enclosures and covers with surface treatments and coatings.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="sec veil--solid" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>Capabilities</span>
-            <h2 class="h2" data-split>Raw material to finished, marked part</h2>
+            <p class="note" data-reveal>Capabilities: route card</p>
+            <h2 class="h2" data-reveal>Raw material to finished, marked part</h2>
           </div>
           <p class="sec-head__aside" data-reveal>To support development and supply, prototype to production runs.</p>
         </div>
-        <div class="steps">
-          <a class="step" href="${R}manufacturing/#raw-material" data-reveal><h3>Raw Material</h3><p>Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p>${arrow}</a>
-          <a class="step" href="${R}manufacturing/#machining" data-reveal><h3>Machining</h3><p>CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.</p>${arrow}</a>
-          <a class="step" href="${R}manufacturing/#surface-treatments" data-reveal><h3>Surface Treatments</h3><p>Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.</p>${arrow}</a>
-          <a class="step" href="${R}manufacturing/#surface-coatings" data-reveal><h3>Surface Coatings</h3><p>Gold, Silver, Tri-metal, Nickel, Anodizing</p>${arrow}</a>
-          <a class="step" href="${R}manufacturing/#surface-marking" data-reveal><h3>Surface Marking</h3><p>Silk Screen Printing, Laser Marking, Adhesive Marking.</p>${arrow}</a>
-        </div>
+${routeCard(R, true)}
+        <p data-reveal style="margin-top:26px"><a class="link" href="${R}manufacturing/">Follow a part through each operation ${arrow}</a></p>
       </div>
     </section>
 
-    <section class="sec veil--solid" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>Parts Gallery</span>
-            <h2 class="h2" data-split>What leaves our floor</h2>
+            <p class="note" data-reveal>Parts Gallery</p>
+            <h2 class="h2" data-reveal>Customer specific parts</h2>
           </div>
-          <p class="sec-head__aside" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks. <a class="link" href="${R}parts-gallery/" style="margin-top:14px">View all parts ${arrow}</a></p>
+          <p class="sec-head__aside" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks</p>
         </div>
         <div class="parts">${PARTS.map((p, i) => partCard(R, p, i, false)).join('')}
         </div>
+        <p data-reveal style="margin-top:26px"><a class="link" href="${R}parts-gallery/">View the parts gallery ${arrow}</a></p>
       </div>
     </section>
 
-    <section class="sec veil--solid" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>Inside the facility</span>
-            <h2 class="h2" data-split>See the shop floor</h2>
+            <p class="note" data-reveal>Inside the facility</p>
+            <h2 class="h2" data-reveal>The shop floor</h2>
           </div>
           <p class="sec-head__aside" data-reveal>A robust organization headed by technocrats, engineers, technicians and skilled members.</p>
         </div>
-        <div class="video frame" data-reveal data-video="${VIDEO_ID}">
+        <div class="video" data-reveal data-video="${VIDEO_ID}">
           <img src="${R}assets/img/facility/cnc-machine-shop.webp" width="1600" height="557" alt="CNC machining centres on the Progressive Industries shop floor" loading="lazy">
           <button class="video__btn" type="button" aria-label="Play the Progressive Industries facility video">
-            <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span>
+            <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Play facility video</span>
           </button>
-          <div class="video__label"><span>Progressive Industries — facility film</span><span>Play</span></div>
         </div>
       </div>
     </section>
@@ -338,30 +349,23 @@ ${cta(R)}`,
     <section class="phero" data-gl="hero">
       <div class="wrap">
         ${crumbs(R, 'About Us')}
-        <h1 class="display" data-split>About <span class="out">Us</span></h1>
+        <h1 class="display" data-reveal>About Us</h1>
         <div class="phero__row">
-          <p class="lead" data-reveal style="--d:.2s">Manufacturer of precision machined components and products.</p>
-          <p class="body" data-reveal style="--d:.3s"><span class="eyebrow">Progressive Industries</span></p>
+          <p class="lead" data-reveal>Manufacturer of precision machined components and products.</p>
         </div>
       </div>
     </section>
 
-    <section class="sec veil" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="split">
           <div class="duo">
-            <figure class="media media--tall frame" data-reveal="clip" data-parallax>
-              <img src="${R}assets/img/facility/cnc-machining-centre.webp" width="1400" height="1050" alt="CNC machining centre used at Progressive Industries" loading="lazy">
-              <figcaption><span>CNC machining centre</span><span>01</span></figcaption>
-            </figure>
-            <figure class="media media--sq" data-reveal="clip" data-parallax style="--d:.15s">
-              <img src="${R}assets/img/stock/machine-operator.webp" width="1600" height="1067" alt="Machinist operating equipment" loading="lazy">
-              <figcaption><span>Machine building experience</span><span>02</span></figcaption>
-            </figure>
+            ${fig(R, 'facility/cnc-machining-centre.webp', 1400, 1050, 'CNC machining centre used at Progressive Industries', 'Fig. 1', 'CNC machining centre', 'fig--tall')}
+            ${fig(R, 'stock/machine-operator.webp', 1600, 1067, 'Machinist operating equipment', 'Fig. 2', 'Machine building experience', 'fig--sq')}
           </div>
           <div class="split__text">
-            <span class="eyebrow" data-reveal>Since 1999</span>
-            <h2 class="h2" data-split>Progressive Industries</h2>
+            <p class="note" data-reveal>Since 1999</p>
+            <h2 class="h2" data-reveal>Progressive Industries</h2>
             <p class="lead" data-reveal>We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
             <p class="body" data-reveal>Promoted by technical entrepreneur with machine building experience, has given us in-house technical capability in process engineering, fixture design, supported by CAD &amp; CAM soft skills.</p>
           </div>
@@ -369,64 +373,64 @@ ${cta(R)}`,
       </div>
     </section>
 
-    <section class="sec" data-gl="explode">
+    <section class="sec blue solid" data-gl="wire">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>How we work</span>
-            <h2 class="h2" data-split>Full service for product realization</h2>
+            <p class="note" data-reveal>General notes</p>
+            <h2 class="h2" data-reveal>Full service for product realization</h2>
           </div>
-          <p class="sec-head__aside" data-reveal>Quality commitment and cost effectiveness, from the first prototype to production quantity supply.</p>
+          <p class="sec-head__aside" data-reveal>Quality commitment and cost effectiveness, from prototype to production quantity supply.</p>
         </div>
-        <div class="pillars">
-          <article class="pillar" data-reveal>
-            <span class="pillar__n">01 — Engineering</span>
+        <div class="notes">
+          <article data-reveal>
+            <span class="tag"><b>1</b>Engineering</span>
             <h3>In-house technical capability</h3>
             <p>Promoted by technical entrepreneur with machine building experience, has given us in-house technical capability in process engineering, fixture design, supported by CAD &amp; CAM soft skills.</p>
           </article>
-          <article class="pillar" data-reveal style="--d:.08s">
-            <span class="pillar__n">02 — Full service</span>
-            <h3>Product realization, end to end</h3>
+          <article data-reveal>
+            <span class="tag"><b>2</b>Full service</span>
+            <h3>Product realization</h3>
             <p>We offer full service for product realization, raw material development, machining, post processing, surface coating, surface plating, painting, printing &amp; marking to giving our customers quality commitment and cost effectiveness.</p>
           </article>
-          <article class="pillar" data-reveal>
-            <span class="pillar__n">03 — Scale</span>
+          <article data-reveal>
+            <span class="tag"><b>3</b>Scale</span>
             <h3>Prototype to production</h3>
             <p>We support prototype to production quantity supply and assist our customers in value engineering to improve manufacturability and cost effectiveness.</p>
           </article>
-          <article class="pillar" data-reveal style="--d:.08s">
-            <span class="pillar__n">04 — People</span>
+          <article data-reveal>
+            <span class="tag"><b>4</b>People</span>
             <h3>A robust organization</h3>
             <p>We have a robust organization headed by technocrats, engineers, technicians and skilled members working to maintain sustained growth over the years, with focus to supply world class products and services.</p>
           </article>
         </div>
         <ol class="flow" data-reveal aria-label="Full service product realization steps">
-          <li><i>01</i>Raw material development</li>
-          <li><i>02</i>Machining</li>
-          <li><i>03</i>Post processing</li>
-          <li><i>04</i>Surface coating</li>
-          <li><i>05</i>Surface plating</li>
-          <li><i>06</i>Painting</li>
-          <li><i>07</i>Printing</li>
-          <li><i>08</i>Marking</li>
+          <li><i>Step 1</i>Raw material development</li>
+          <li><i>Step 2</i>Machining</li>
+          <li><i>Step 3</i>Post processing</li>
+          <li><i>Step 4</i>Surface coating</li>
+          <li><i>Step 5</i>Surface plating</li>
+          <li><i>Step 6</i>Painting</li>
+          <li><i>Step 7</i>Printing</li>
+          <li><i>Step 8</i>Marking</li>
         </ol>
       </div>
     </section>
 
-    <section class="sec veil--solid" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>Inside the facility</span>
-            <h2 class="h2" data-split>Technocrats, engineers, technicians</h2>
+            <p class="note" data-reveal>Inside the facility</p>
+            <h2 class="h2" data-reveal>Technocrats, engineers, technicians</h2>
           </div>
           <p class="sec-head__aside" data-reveal>Working to maintain sustained growth over the years, with focus to supply world class products and services.</p>
         </div>
         <div class="strip">
-          <figure class="media" data-reveal="clip" data-parallax><img src="${R}assets/img/facility/cnc-machine-shop.webp" width="1600" height="557" alt="Operators at a row of CNC machining centres" loading="lazy"><figcaption><span>CNC machine shop</span><span>Machining</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax style="--d:.1s"><img src="${R}assets/img/facility/cad-cam-engineering.webp" width="1600" height="557" alt="Engineer programming a part in CAD/CAM software" loading="lazy"><figcaption><span>CAD &amp; CAM</span><span>Process engineering</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax><img src="${R}assets/img/stock/engineering-drawings.webp" width="1600" height="1067" alt="Engineer reviewing technical drawings" loading="lazy"><figcaption><span>Fixture design</span><span>Value engineering</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax style="--d:.1s"><img src="${R}assets/img/facility/microscope-inspection.webp" width="1600" height="557" alt="Technician inspecting plated parts under a microscope" loading="lazy"><figcaption><span>Inspection</span><span>Quality commitment</span></figcaption></figure>
+          ${fig(R, 'facility/cnc-machine-shop.webp', 1600, 557, 'Operators at a row of CNC machining centres', 'Fig. 3', 'CNC machine shop')}
+          ${fig(R, 'facility/cad-cam-engineering.webp', 1600, 557, 'Engineer programming a part in CAD/CAM software', 'Fig. 4', 'CAD &amp; CAM')}
+          ${fig(R, 'stock/engineering-drawings.webp', 1600, 1067, 'Engineer reviewing technical drawings', 'Fig. 5', 'Process engineering, fixture design')}
+          ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting plated parts under a microscope', 'Fig. 6', 'Inspection')}
         </div>
       </div>
     </section>
@@ -442,96 +446,68 @@ ${cta(R)}`,
     <section class="phero" data-gl="intro">
       <div class="wrap">
         ${crumbs(R, 'Manufacturing')}
-        <h1 class="display" data-split>Manufacturing</h1>
+        <h1 class="display" data-reveal>Manufacturing</h1>
         <div class="phero__row">
           <div>
-            <p class="lead" data-reveal style="--d:.2s;max-width:30ch">We contract manufacture customer specific parts</p>
-            <ul class="chips" data-reveal style="--d:.3s;margin-top:24px">
+            <p class="lead" data-reveal>We contract manufacture customer specific parts</p>
+            <ul class="chips" data-reveal style="margin-top:20px">
               <li class="chip">Enclosures</li><li class="chip">Housings</li><li class="chip">Filter Body</li><li class="chip">Switch Body</li><li class="chip">Brackets</li><li class="chip">Panels</li><li class="chip">Heatsinks</li>
             </ul>
-          </div>
-          <div class="body" data-reveal style="--d:.35s">
-            <span class="eyebrow">Capabilities</span>
-            <p style="margin-top:14px">To support development and supply, prototype to production runs.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <nav class="rail" aria-label="Capabilities">
-      <a href="#raw-material"><span>Raw Material</span></a>
-      <a href="#machining"><span>Machining</span></a>
-      <a href="#surface-treatments"><span>Surface Treatments</span></a>
-      <a href="#surface-coatings"><span>Surface Coatings</span></a>
-      <a href="#surface-marking"><span>Surface Marking</span></a>
+    <section class="sec solid" data-gl="intro" style="padding-top:40px">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="note" data-reveal>Route card</p>
+            <h2 class="h2" data-reveal>Capabilities</h2>
+          </div>
+          <p class="sec-head__aside" data-reveal>To support development and supply, prototype to production runs.</p>
+        </div>
+${routeCard(R, false)}
+      </div>
+    </section>
+
+    <nav class="rail" aria-label="Operations">
+      ${OPS.map(([no, slug, name]) => `<a href="#${slug}" title="${name}">OP ${no}</a>`).join('')}
     </nav>
 
     <div class="stages">
-      <section class="stage" id="raw-material" data-gl="raw"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>01 / 05</span><span>Capability</span></div>
-          <h3>Raw Material</h3>
-          <p>Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p>
-          <ul class="tags"><li>Extrusions</li><li>Rolled sections</li><li>Brass</li><li>Aluminum</li><li>Copper</li></ul>
-          <div class="readout"><span>On screen</span><b>Aluminum · Brass · Copper stock</b></div>
+${OPS.map(([no, slug, name, text], i) => {
+    const key = ['raw', 'machining', 'treat', 'coat', 'mark'][i];
+    const shown = [
+      'Bar stock rack: aluminium extrusion, rolled flat, brass and copper bar',
+      'Machining centre: end mill roughing the cavity pockets in step-downs',
+      'Finishing line: part on the conveyor hook',
+      'Plating line: rack moved by hoist through clean, plate and rinse tanks',
+      'Laser marking station: cover marked after assembly',
+    ][i];
+    const live = key === 'treat' ? '<div><dt>Finish</dt><dd class="live" data-readout="treat">Conversion coating</dd></div>'
+      : key === 'coat' ? '<div><dt>Coating</dt><dd class="live" data-readout="coat">Gold</dd></div>' : '';
+    return `      <section class="stage" id="${slug}" data-gl="${key}"><div class="wrap">
+        <article class="op" data-reveal>
+          <div class="op__head"><div class="op__no">OP ${no}</div><div class="op__title"><span class="note">Operation ${i + 1} of 5</span><h3>${name}</h3></div></div>
+          <div class="op__body"><p>${text}</p></div>
+          <dl class="op__rows"><div><dt>Shown</dt><dd>${shown}</dd></div>${live}</dl>
         </article>
-      </div></section>
-
-      <section class="stage" id="machining" data-gl="machining"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>02 / 05</span><span>Capability</span></div>
-          <h3>Machining</h3>
-          <p>CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.</p>
-          <ul class="tags"><li>CNC 4 &amp; 5 Axes Machining</li><li>Drilling</li><li>Tapping</li><li>De-burring</li><li>Vibro polishing</li><li>Abrasive grinding</li><li>Sheet metal processing</li><li>Profile machining</li><li>Bending</li><li>Riveting inserts</li></ul>
-          <div class="readout"><span>On screen</span><b>End mill cutting filter body pockets</b></div>
-        </article>
-      </div></section>
-
-      <section class="stage" id="surface-treatments" data-gl="treat"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>03 / 05</span><span>Capability</span></div>
-          <h3>Surface Treatments</h3>
-          <p>Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.</p>
-          <ul class="tags"><li>Conversion coatings</li><li>Powder Coat Painting</li><li>Bead Blasting</li><li>Hair Brush finish</li></ul>
-          <div class="readout"><span>Finish on screen</span><b data-readout="treat">Conversion coating</b></div>
-        </article>
-      </div></section>
-
-      <section class="stage" id="surface-coatings" data-gl="coat"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>04 / 05</span><span>Capability</span></div>
-          <h3>Surface Coatings</h3>
-          <p>Gold, Silver, Tri-metal, Nickel, Anodizing</p>
-          <ul class="tags"><li>Gold</li><li>Silver</li><li>Tri-metal</li><li>Nickel</li><li>Anodizing</li></ul>
-          <div class="readout"><span>Coating on screen</span><b data-readout="coat">Gold</b></div>
-        </article>
-      </div></section>
-
-      <section class="stage" id="surface-marking" data-gl="mark"><div class="wrap">
-        <article class="stage__card" data-reveal>
-          <div class="stage__n"><span>05 / 05</span><span>Capability</span></div>
-          <h3>Surface Marking</h3>
-          <p>Silk Screen Printing, Laser Marking, Adhesive Marking.</p>
-          <ul class="tags"><li>Silk Screen Printing</li><li>Laser Marking</li><li>Adhesive Marking</li></ul>
-          <div class="readout"><span>On screen</span><b>Laser marking the cover</b></div>
-        </article>
-      </div></section>
+      </div></section>`;
+  }).join('\n')}
     </div>
 
-    <section class="sec veil--solid" data-gl="outro">
+    <section class="sec solid" data-gl="outro">
       <div class="wrap">
         <div class="split split--text-right">
           <div class="split__text">
-            <span class="eyebrow" data-reveal>Prototype to production</span>
-            <h2 class="h2" data-split>One source, raw stock to finished part</h2>
+            <p class="note" data-reveal>Prototype to production</p>
+            <h2 class="h2" data-reveal>Development and supply</h2>
             <p class="lead" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks</p>
             <p class="body" data-reveal>To support development and supply, prototype to production runs.</p>
             <p data-reveal><a class="link" href="${R}parts-gallery/">See the parts gallery ${arrow}</a></p>
           </div>
-          <figure class="media media--wide frame" data-reveal="clip" data-parallax>
-            <img src="${R}assets/img/stock/sparks-grinding.webp" width="1600" height="1067" alt="Sparks from abrasive grinding of a metal part" loading="lazy">
-            <figcaption><span>Abrasive grinding</span><span>Machining</span></figcaption>
-          </figure>
+          ${fig(R, 'stock/sparks-grinding.webp', 1600, 1067, 'Sparks from abrasive grinding of a metal part', 'Fig. 1', 'Abrasive grinding', 'fig--wide')}
         </div>
       </div>
     </section>
@@ -547,15 +523,14 @@ ${cta(R)}`,
     <section class="phero" data-gl="hero">
       <div class="wrap">
         ${crumbs(R, 'Parts Gallery')}
-        <h1 class="display" data-split>Parts <span class="out">Gallery</span></h1>
+        <h1 class="display" data-reveal>Parts Gallery</h1>
         <div class="phero__row">
-          <p class="lead" data-reveal style="--d:.2s">We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks</p>
-          <p class="body" data-reveal style="--d:.3s"><span class="eyebrow">06 product families</span></p>
+          <p class="lead" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks</p>
         </div>
       </div>
     </section>
 
-    <section class="sec veil" data-gl="deep" style="padding-top:40px">
+    <section class="sec solid" data-gl="rest" style="padding-top:40px">
       <div class="wrap">
         <div class="parts parts--lg">${PARTS.map((p, i) => partCard(R, p, i, true)).join('')}
         </div>
@@ -573,27 +548,23 @@ ${cta(R)}`,
     <section class="phero" data-gl="hero">
       <div class="wrap">
         ${crumbs(R, 'Quality')}
-        <h1 class="display" data-split>Quality</h1>
+        <h1 class="display" data-reveal>Quality</h1>
         <div class="phero__row">
-          <p class="lead" data-reveal style="--d:.2s">Progressive Industries is committed to consistently deliver products that meet Customer’s expectations, cost and delivery.</p>
-          <p class="body" data-reveal style="--d:.3s"><span class="eyebrow">ISO 9001:2015 · TÜV SÜD</span></p>
+          <p class="lead" data-reveal>Progressive Industries is committed to consistently deliver products that meet Customer’s expectations, cost and delivery.</p>
         </div>
       </div>
     </section>
 
-    <section class="sec veil" data-gl="scan">
+    <section class="sec solid" data-gl="rest" style="padding-top:40px">
       <div class="wrap">
-        <span class="eyebrow" data-reveal>Quality policy</span>
-        <p class="policy" data-reveal style="margin-top:24px;max-width:22ch">Progressive Industries is committed to consistently deliver products that meet <em>Customer’s expectations, cost and delivery.</em></p>
-      </div>
-    </section>
-
-    <section class="sec veil--solid" data-gl="probe">
-      <div class="wrap">
-        <div class="split" style="align-items:start">
+        <div class="policy" data-reveal>
+          <div class="policy__head"><span>Quality policy</span><span>Progressive Industries</span></div>
+          <p>Progressive Industries is committed to consistently deliver products that meet Customer’s expectations, cost and delivery.</p>
+        </div>
+        <div class="split" style="align-items:start;margin-top:clamp(50px,7vw,100px)">
           <div class="split__text">
-            <span class="eyebrow" data-reveal>Our commitment</span>
-            <h2 class="h2" data-split>We achieve this through:</h2>
+            <p class="note" data-reveal>Notes</p>
+            <h2 class="h2" data-reveal>We achieve this through:</h2>
             <ol class="commits">
               <li data-reveal>Complying with requirements of Quality Management Systems and continuously improving its effectiveness.</li>
               <li data-reveal>Continuously monitoring product realisation processes for continual improvement and effectiveness through implementations.</li>
@@ -601,7 +572,7 @@ ${cta(R)}`,
             </ol>
             <div class="badge" data-reveal>
               <img src="${R}assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001 mark" loading="lazy">
-              <div><b>ISO 9001:2015</b><span>Manufacture of machined metal and plastic components · TÜV SÜD America Inc.</span></div>
+              <div><b>ISO 9001:2015</b><span>Manufacture of machined metal and plastic components. TÜV SÜD America Inc.</span></div>
             </div>
           </div>
           <figure class="cert" data-reveal>
@@ -611,20 +582,20 @@ ${cta(R)}`,
       </div>
     </section>
 
-    <section class="sec veil--solid" data-gl="probe">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>Inspection</span>
-            <h2 class="h2" data-split>Measured, then shipped</h2>
+            <p class="note" data-reveal>Inspection</p>
+            <h2 class="h2" data-reveal>Monitoring product realisation</h2>
           </div>
           <p class="sec-head__aside" data-reveal>Continuously monitoring product realisation processes for continual improvement and effectiveness.</p>
         </div>
         <div class="strip">
-          <figure class="media" data-reveal="clip" data-parallax><img src="${R}assets/img/facility/quality-inspection.webp" width="1253" height="668" alt="Vision measuring machine inspecting a machined part" loading="lazy"><figcaption><span>Vision measuring system</span><span>Dimensional inspection</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax style="--d:.1s"><img src="${R}assets/img/facility/vision-measuring-system.webp" width="1600" height="557" alt="Vision measuring system with illuminated stage" loading="lazy"><figcaption><span>Optical measurement</span><span>Process monitoring</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax><img src="${R}assets/img/facility/microscope-inspection.webp" width="1600" height="557" alt="Technician inspecting gold plated parts under a microscope" loading="lazy"><figcaption><span>Microscope inspection</span><span>Plated parts</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax style="--d:.1s"><img src="${R}assets/img/facility/vision-measuring-station.webp" width="1600" height="557" alt="Measurement station with part on the stage and software on screen" loading="lazy"><figcaption><span>Measurement station</span><span>Continual improvement</span></figcaption></figure>
+          ${fig(R, 'facility/quality-inspection.webp', 1253, 668, 'Vision measuring machine inspecting a machined part', 'Fig. 1', 'Vision measuring system')}
+          ${fig(R, 'facility/vision-measuring-system.webp', 1600, 557, 'Vision measuring system with illuminated stage', 'Fig. 2', 'Optical measurement')}
+          ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting gold plated parts under a microscope', 'Fig. 3', 'Microscope inspection of plated parts')}
+          ${fig(R, 'facility/vision-measuring-station.webp', 1600, 557, 'Measurement station with part on the stage and software on screen', 'Fig. 4', 'Measurement station')}
         </div>
       </div>
     </section>
@@ -640,38 +611,39 @@ ${cta(R)}`,
     <section class="phero" data-gl="hero">
       <div class="wrap">
         ${crumbs(R, 'Contact Us')}
-        <h1 class="display" data-split>Contact <span class="out">Us</span></h1>
+        <h1 class="display" data-reveal>Contact Us</h1>
         <div class="phero__row">
-          <p class="lead" data-reveal style="--d:.2s">We are always here to serve you!</p>
-          <p class="body" data-reveal style="--d:.3s"><span class="eyebrow">Chennai, India → United States</span></p>
+          <p class="lead" data-reveal>We are always here to serve you!</p>
         </div>
       </div>
     </section>
 
-    <section class="sec veil" data-gl="form" style="padding-top:40px">
+    <section class="sec" data-gl="form" style="padding-top:40px">
       <div class="wrap">
         <div class="contact">
           <div>
-            <span class="eyebrow" data-reveal>Reach Us</span>
-            <h2 class="h2" data-split style="margin:18px 0 34px">Progressive Industries</h2>
+            <p class="note" data-reveal>Reach Us</p>
+            <h2 class="h2" data-reveal style="margin:16px 0 26px">Progressive Industries</h2>
             <dl class="info" data-reveal>
               <div><dt>Address</dt><dd>Unit 44-45, SDF-3,<br>MEPZ-SEZ, Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</dd></div>
               <div><dt>Phone No</dt><dd><a href="tel:${TEL}">${PHONE}</a></dd></div>
               <div><dt>Email</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
               <div><dt>Website</dt><dd>www.progressiveindustries.in</dd></div>
             </dl>
-            <p data-reveal style="margin-top:28px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=MEPZ-SEZ+Tambaram+Chennai+600045" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a></p>
+            <p data-reveal style="margin-top:24px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=MEPZ-SEZ+Tambaram+Chennai+600045" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a></p>
           </div>
           <form class="form" data-quote data-reveal method="post" action="mailto:${EMAIL}" enctype="text/plain">
-            <h2 class="h3" style="text-transform:uppercase;font-stretch:122%;font-weight:800">Get a Quote</h2>
+            <div class="form__head"><h2>Get a Quote</h2><span>Request for quotation</span></div>
             <div class="form__row">
               <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Name" autocomplete="name" required></div>
               <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel" required></div>
             </div>
             <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required></div>
             <div class="field"><label for="f-msg">Your Message</label><textarea id="f-msg" name="your_message" placeholder="Your Message"></textarea></div>
-            <button class="btn btn--solid" type="submit">Submit ${arrow}</button>
-            <p class="form__note" role="status">Submitting opens your email app with the enquiry addressed to ${EMAIL}.</p>
+            <div class="form__foot">
+              <button class="btn btn--solid" type="submit">Submit ${arrow}</button>
+              <p class="form__note" role="status">Submitting opens your email app with the enquiry addressed to ${EMAIL}.</p>
+            </div>
           </form>
         </div>
       </div>
@@ -692,9 +664,9 @@ const nf = layout({
   body: () => `
     <section class="nf" data-gl="hero">
       <div>
-        <span class="eyebrow">Error 404 — out of tolerance</span>
-        <h1 class="display out">404</h1>
-        <p class="lead" style="margin:10px auto 34px;max-width:30ch">This page could not be found.</p>
+        <p class="note">Error 404: sheet not found</p>
+        <h1 class="display">404</h1>
+        <p class="lead" style="margin:10px auto 30px;max-width:30ch">This page could not be found.</p>
         <a class="btn btn--solid" href="/">Back to home ${arrow}</a>
       </div>
     </section>`,

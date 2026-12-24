@@ -4,7 +4,7 @@
 // Built entirely from code, so no model files have to be downloaded.
 
 import * as THREE from 'three';
-import { CYAN } from './core.js';
+import { INK, WHITE } from './core.js';
 
 export const L = 3.2;      // length  (x)
 export const W = 2.0;      // width   (z)
@@ -49,13 +49,13 @@ export function buildPart() {
   const group = new THREE.Group();
   const rough = brushedTexture();
   const mats = {
-    alu: new THREE.MeshStandardMaterial({ color: 0xb9c1cb, metalness: 1, roughness: 0.5, roughnessMap: rough }),
+    alu: new THREE.MeshStandardMaterial({ color: 0xdde1e6, metalness: 1, roughness: 0.38, roughnessMap: rough }),
     gold: new THREE.MeshStandardMaterial({ color: 0xf3c56b, metalness: 1, roughness: 0.2 }),
     silver: new THREE.MeshStandardMaterial({ color: 0xf2f2ee, metalness: 1, roughness: 0.14 }),
     brass: new THREE.MeshStandardMaterial({ color: 0xd8b064, metalness: 1, roughness: 0.3 }),
     steel: new THREE.MeshStandardMaterial({ color: 0x3a4049, metalness: 1, roughness: 0.38 }),
   };
-  const lineMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0, depthWrite: false });
+  const lineMat = new THREE.LineBasicMaterial({ color: INK.clone(), transparent: true, opacity: 0, depthWrite: false });
   const pieces = [];      // { obj, dir: Vector3 } – how each piece travels in the exploded view
   const meshes = [];
 
@@ -65,7 +65,7 @@ export function buildPart() {
     pieces.push(p); return g;
   };
   const add = (parent, geo, mat, x = 0, y = 0, z = 0, edges = true) => {
-    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); meshes.push(m);
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); meshes.push(m);
     if (edges) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), lineMat); m.add(e); }
     return m;
   };
@@ -141,10 +141,21 @@ export function buildPart() {
   const api = {
     object: inner, group, pieces, mats, lineMat, meshes, lid, lidMesh, lidTopY: H + LID + 0.004,
     byName: Object.fromEntries(pieces.map((p) => [p.name, p])),
+    // points the assembly-drawing balloons attach to: [item no., label, piece, local position]
+    callouts: [
+      [1, 'Filter body', 'body', [L / 2 - 0.25, H * 0.45, W / 2]],
+      [2, 'Cover', 'lid', [-L / 2 + 0.3, H + 0.08, W / 2 - 0.25]],
+      [3, 'Heat sink', 'fins', [-L / 2 + 0.5, -0.4, W / 2 - 0.06]],
+      [4, 'Resonator', 'posts', [CAV_X[2], 0.42, -CAV_Z[0]]],
+      [5, 'Tuning screw', 'tuners', [CAV_X[0], H + 0.3, CAV_Z[0]]],
+      [6, 'Connector', 'connOut', [L / 2 + 0.5, H * 0.5, -CAV_Z[0]]],
+    ],
     setExplode(e) { for (const p of pieces) p.obj.position.copy(p.dir).multiplyScalar(e); },
     // 0 = solid metal, 1 = blueprint (edges only, faint ghost of the solid)
-    setWire(w, lineAlpha = 1) {
+    setWire(w, lineAlpha = 1, blue = 1) {
       lineMat.opacity = w * lineAlpha;
+      lineMat.color.copy(INK).lerp(WHITE, blue);
+      for (const m of meshes) m.castShadow = w < 0.5;
       const solid = 1 - w * 0.93;
       for (const k in mats) {
         const m = mats[k];

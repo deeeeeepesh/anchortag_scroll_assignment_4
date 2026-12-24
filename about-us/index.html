@@ -6,7 +6,7 @@
   <title>About Us - Progressive Industries</title>
   <meta name="description" content="Progressive Industries has been manufacturing precision parts since 1999, offering full service product realization from raw material development to machining, plating, painting, printing and marking.">
   <link rel="canonical" href="https://progressiveindustries.in/about-us/">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#e9ebe8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="About Us - Progressive Industries">
@@ -15,7 +15,8 @@
   <meta property="og:image" content="https://progressiveindustries.in/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/osifont-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script>document.documentElement.classList.add('js')</script>
   <noscript><style>.loader{display:none!important}</style></noscript>
@@ -26,49 +27,46 @@
 </head>
 <body data-page="about" data-scene="about" data-root="../">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="backdrop" aria-hidden="true"></div>
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="sheet" aria-hidden="true"><i class="zy" style="top:12.5%">A</i><i class="zy" style="top:37.5%">B</i><i class="zy" style="top:62.5%">C</i><i class="zy" style="top:87.5%">D</i><i class="zx" style="top:auto;bottom:-7px;left:6.25%">1</i><i class="zx" style="top:auto;bottom:-7px;left:18.75%">2</i><i class="zx" style="top:auto;bottom:-7px;left:31.25%">3</i><i class="zx" style="top:auto;bottom:-7px;left:43.75%">4</i><i class="zx" style="top:auto;bottom:-7px;left:56.25%">5</i><i class="zx" style="top:auto;bottom:-7px;left:68.75%">6</i><i class="zx" style="top:auto;bottom:-7px;left:81.25%">7</i><i class="zx" style="top:auto;bottom:-7px;left:93.75%">8</i></div>
 
   <div class="loader" aria-hidden="true">
-    <i class="loader__bar"></i>
-    <div class="loader__count">000</div>
-    <div class="loader__meta"><span>Progressive Industries</span><span>Calibrating axes</span></div>
+    <div class="loader__box">
+      <div class="loader__row"><span>Progressive Industries</span><span>Sheet 2 of 6</span></div>
+      <div class="loader__track"><i class="loader__bar"></i></div>
+    </div>
   </div>
   <div class="wipe" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="hud" aria-hidden="true"><span><b>X</b><i data-hud="x">+000.000</i></span><span><b>Y</b><i data-hud="y">+000.000</i></span><span><b>Z</b><i data-hud="z">+000.000</i></span></div>
 
   <header class="head">
-    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo-light.svg" width="104" height="44" alt="Progressive Industries"></a>
+    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo.svg" width="100" height="42" alt="Progressive Industries"></a>
     <nav class="nav" aria-label="Primary">
-        <a href="../"><i>01</i>Home</a>
-        <a href="../about-us/" aria-current="page"><i>02</i>About Us</a>
-        <a href="../manufacturing/"><i>03</i>Manufacturing</a>
-        <a href="../parts-gallery/"><i>04</i>Parts Gallery</a>
-        <a href="../quality/"><i>05</i>Quality</a>
-        <a href="../contact-us/"><i>06</i>Contact Us</a>
+      <a href="../"><i>SH. 1</i>Home</a>
+      <a href="../about-us/" aria-current="page"><i>SH. 2</i>About Us</a>
+      <a href="../manufacturing/"><i>SH. 3</i>Manufacturing</a>
+      <a href="../parts-gallery/"><i>SH. 4</i>Parts Gallery</a>
+      <a href="../quality/"><i>SH. 5</i>Quality</a>
+      <a href="../contact-us/"><i>SH. 6</i>Contact Us</a>
     </nav>
     <div class="head__right">
       <div class="iso"><img src="../assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001"><span>ISO 9001:2015<br>TÜV SÜD</span></div>
-      <a class="btn btn--sm btn--solid" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <a class="head__cta" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </header>
 
   <div class="menu" id="menu">
     <ol>
-        <li><a href="../">Home</a></li>
-        <li><a href="../about-us/" aria-current="page">About Us</a></li>
-        <li><a href="../manufacturing/">Manufacturing</a></li>
-        <li><a href="../parts-gallery/">Parts Gallery</a></li>
-        <li><a href="../quality/">Quality</a></li>
-        <li><a href="../contact-us/">Contact Us</a></li>
+      <li><a href="../">Home</a></li>
+      <li><a href="../about-us/" aria-current="page">About Us</a></li>
+      <li><a href="../manufacturing/">Manufacturing</a></li>
+      <li><a href="../parts-gallery/">Parts Gallery</a></li>
+      <li><a href="../quality/">Quality</a></li>
+      <li><a href="../contact-us/">Contact Us</a></li>
     </ol>
     <div class="menu__foot">
-      <span>Email — <a href="mailto:info@progindmfg.com">info@progindmfg.com</a></span>
-      <span>Call — <a href="tel:+914422623999">+91-44-2262 3999</a></span>
+      <span>Email: <a href="mailto:info@progindmfg.com">info@progindmfg.com</a></span>
+      <span>Phone: <a href="tel:+914422623999">+91-44-2262 3999</a></span>
     </div>
   </div>
 
@@ -77,30 +75,23 @@
     <section class="phero" data-gl="hero">
       <div class="wrap">
         <ol class="crumbs" data-reveal><li><a href="../">Home</a></li><li aria-current="page">About Us</li></ol>
-        <h1 class="display" data-split>About <span class="out">Us</span></h1>
+        <h1 class="display" data-reveal>About Us</h1>
         <div class="phero__row">
-          <p class="lead" data-reveal style="--d:.2s">Manufacturer of precision machined components and products.</p>
-          <p class="body" data-reveal style="--d:.3s"><span class="eyebrow">Progressive Industries</span></p>
+          <p class="lead" data-reveal>Manufacturer of precision machined components and products.</p>
         </div>
       </div>
     </section>
 
-    <section class="sec veil" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="split">
           <div class="duo">
-            <figure class="media media--tall frame" data-reveal="clip" data-parallax>
-              <img src="../assets/img/facility/cnc-machining-centre.webp" width="1400" height="1050" alt="CNC machining centre used at Progressive Industries" loading="lazy">
-              <figcaption><span>CNC machining centre</span><span>01</span></figcaption>
-            </figure>
-            <figure class="media media--sq" data-reveal="clip" data-parallax style="--d:.15s">
-              <img src="../assets/img/stock/machine-operator.webp" width="1600" height="1067" alt="Machinist operating equipment" loading="lazy">
-              <figcaption><span>Machine building experience</span><span>02</span></figcaption>
-            </figure>
+            <figure class="fig fig--tall" data-reveal><div class="fig__img"><img src="../assets/img/facility/cnc-machining-centre.webp" width="1400" height="1050" alt="CNC machining centre used at Progressive Industries" loading="lazy"></div><figcaption><span>Fig. 1</span><span>CNC machining centre</span></figcaption></figure>
+            <figure class="fig fig--sq" data-reveal><div class="fig__img"><img src="../assets/img/stock/machine-operator.webp" width="1600" height="1067" alt="Machinist operating equipment" loading="lazy"></div><figcaption><span>Fig. 2</span><span>Machine building experience</span></figcaption></figure>
           </div>
           <div class="split__text">
-            <span class="eyebrow" data-reveal>Since 1999</span>
-            <h2 class="h2" data-split>Progressive Industries</h2>
+            <p class="note" data-reveal>Since 1999</p>
+            <h2 class="h2" data-reveal>Progressive Industries</h2>
             <p class="lead" data-reveal>We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
             <p class="body" data-reveal>Promoted by technical entrepreneur with machine building experience, has given us in-house technical capability in process engineering, fixture design, supported by CAD &amp; CAM soft skills.</p>
           </div>
@@ -108,115 +99,112 @@
       </div>
     </section>
 
-    <section class="sec" data-gl="explode">
+    <section class="sec blue solid" data-gl="wire">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>How we work</span>
-            <h2 class="h2" data-split>Full service for product realization</h2>
+            <p class="note" data-reveal>General notes</p>
+            <h2 class="h2" data-reveal>Full service for product realization</h2>
           </div>
-          <p class="sec-head__aside" data-reveal>Quality commitment and cost effectiveness, from the first prototype to production quantity supply.</p>
+          <p class="sec-head__aside" data-reveal>Quality commitment and cost effectiveness, from prototype to production quantity supply.</p>
         </div>
-        <div class="pillars">
-          <article class="pillar" data-reveal>
-            <span class="pillar__n">01 — Engineering</span>
+        <div class="notes">
+          <article data-reveal>
+            <span class="tag"><b>1</b>Engineering</span>
             <h3>In-house technical capability</h3>
             <p>Promoted by technical entrepreneur with machine building experience, has given us in-house technical capability in process engineering, fixture design, supported by CAD &amp; CAM soft skills.</p>
           </article>
-          <article class="pillar" data-reveal style="--d:.08s">
-            <span class="pillar__n">02 — Full service</span>
-            <h3>Product realization, end to end</h3>
+          <article data-reveal>
+            <span class="tag"><b>2</b>Full service</span>
+            <h3>Product realization</h3>
             <p>We offer full service for product realization, raw material development, machining, post processing, surface coating, surface plating, painting, printing &amp; marking to giving our customers quality commitment and cost effectiveness.</p>
           </article>
-          <article class="pillar" data-reveal>
-            <span class="pillar__n">03 — Scale</span>
+          <article data-reveal>
+            <span class="tag"><b>3</b>Scale</span>
             <h3>Prototype to production</h3>
             <p>We support prototype to production quantity supply and assist our customers in value engineering to improve manufacturability and cost effectiveness.</p>
           </article>
-          <article class="pillar" data-reveal style="--d:.08s">
-            <span class="pillar__n">04 — People</span>
+          <article data-reveal>
+            <span class="tag"><b>4</b>People</span>
             <h3>A robust organization</h3>
             <p>We have a robust organization headed by technocrats, engineers, technicians and skilled members working to maintain sustained growth over the years, with focus to supply world class products and services.</p>
           </article>
         </div>
         <ol class="flow" data-reveal aria-label="Full service product realization steps">
-          <li><i>01</i>Raw material development</li>
-          <li><i>02</i>Machining</li>
-          <li><i>03</i>Post processing</li>
-          <li><i>04</i>Surface coating</li>
-          <li><i>05</i>Surface plating</li>
-          <li><i>06</i>Painting</li>
-          <li><i>07</i>Printing</li>
-          <li><i>08</i>Marking</li>
+          <li><i>Step 1</i>Raw material development</li>
+          <li><i>Step 2</i>Machining</li>
+          <li><i>Step 3</i>Post processing</li>
+          <li><i>Step 4</i>Surface coating</li>
+          <li><i>Step 5</i>Surface plating</li>
+          <li><i>Step 6</i>Painting</li>
+          <li><i>Step 7</i>Printing</li>
+          <li><i>Step 8</i>Marking</li>
         </ol>
       </div>
     </section>
 
-    <section class="sec veil--solid" data-gl="wire">
+    <section class="sec solid" data-gl="rest">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal>Inside the facility</span>
-            <h2 class="h2" data-split>Technocrats, engineers, technicians</h2>
+            <p class="note" data-reveal>Inside the facility</p>
+            <h2 class="h2" data-reveal>Technocrats, engineers, technicians</h2>
           </div>
           <p class="sec-head__aside" data-reveal>Working to maintain sustained growth over the years, with focus to supply world class products and services.</p>
         </div>
         <div class="strip">
-          <figure class="media" data-reveal="clip" data-parallax><img src="../assets/img/facility/cnc-machine-shop.webp" width="1600" height="557" alt="Operators at a row of CNC machining centres" loading="lazy"><figcaption><span>CNC machine shop</span><span>Machining</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax style="--d:.1s"><img src="../assets/img/facility/cad-cam-engineering.webp" width="1600" height="557" alt="Engineer programming a part in CAD/CAM software" loading="lazy"><figcaption><span>CAD &amp; CAM</span><span>Process engineering</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax><img src="../assets/img/stock/engineering-drawings.webp" width="1600" height="1067" alt="Engineer reviewing technical drawings" loading="lazy"><figcaption><span>Fixture design</span><span>Value engineering</span></figcaption></figure>
-          <figure class="media" data-reveal="clip" data-parallax style="--d:.1s"><img src="../assets/img/facility/microscope-inspection.webp" width="1600" height="557" alt="Technician inspecting plated parts under a microscope" loading="lazy"><figcaption><span>Inspection</span><span>Quality commitment</span></figcaption></figure>
+          <figure class="fig " data-reveal><div class="fig__img"><img src="../assets/img/facility/cnc-machine-shop.webp" width="1600" height="557" alt="Operators at a row of CNC machining centres" loading="lazy"></div><figcaption><span>Fig. 3</span><span>CNC machine shop</span></figcaption></figure>
+          <figure class="fig " data-reveal><div class="fig__img"><img src="../assets/img/facility/cad-cam-engineering.webp" width="1600" height="557" alt="Engineer programming a part in CAD/CAM software" loading="lazy"></div><figcaption><span>Fig. 4</span><span>CAD &amp; CAM</span></figcaption></figure>
+          <figure class="fig " data-reveal><div class="fig__img"><img src="../assets/img/stock/engineering-drawings.webp" width="1600" height="1067" alt="Engineer reviewing technical drawings" loading="lazy"></div><figcaption><span>Fig. 5</span><span>Process engineering, fixture design</span></figcaption></figure>
+          <figure class="fig " data-reveal><div class="fig__img"><img src="../assets/img/facility/microscope-inspection.webp" width="1600" height="557" alt="Technician inspecting plated parts under a microscope" loading="lazy"></div><figcaption><span>Fig. 6</span><span>Inspection</span></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="sec cta" data-gl="cta">
+    <section class="sec cta blue" data-gl="cta">
       <div class="wrap">
-        <span class="eyebrow" data-reveal>Get in Touch</span>
-        <h2 class="display" data-split>We are always here to serve you!</h2>
+        <p class="note" data-reveal>Get in Touch</p>
+        <h2 class="display" data-reveal>We are always here to serve you!</h2>
         <div class="cta__row" data-reveal>
-          <a class="btn btn--solid" href="mailto:info@progindmfg.com">Email Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-          <a class="btn" href="tel:+914422623999">Call Us — +91-44-2262 3999</a>
-          <a class="btn" href="../contact-us/">Get a Quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <a class="btn btn--solid" href="mailto:info@progindmfg.com">Email Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <a class="btn" href="tel:+914422623999">Call Us: +91-44-2262 3999</a>
+          <a class="btn" href="../contact-us/">Get a Quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <div class="foot__grid">
-        <div class="foot__logo">
-          <img src="../assets/img/logo-light.svg" width="146" height="62" alt="Progressive Industries" loading="lazy">
-          <p>Manufacturer of precision machined components and products. Precision parts manufacturing since 1999.</p>
-        </div>
-        <div>
-          <h4>Information</h4>
-          <ul>
-            <li><a href="../">Home</a></li>
-            <li><a href="../about-us/">About Us</a></li>
-            <li><a href="../manufacturing/">Manufacturing</a></li>
-            <li><a href="../parts-gallery/">Parts Gallery</a></li>
-            <li><a href="../quality/">Quality</a></li>
-            <li><a href="../contact-us/">Contact Us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Reach Us</h4>
-          <p><strong>Progressive Industries</strong>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
-        </div>
-        <div>
-          <h4>Contact Info</h4>
-          <p><strong>Email</strong><a href="mailto:info@progindmfg.com">info@progindmfg.com</a></p>
-          <p style="margin-top:14px"><strong>Phone No</strong><a href="tel:+914422623999">+91-44-2262 3999</a></p>
-          <p style="margin-top:14px"><strong>Website</strong>www.progressiveindustries.in</p>
-        </div>
+    <div class="tb">
+      <div class="tb__logo">
+        <img src="../assets/img/logo.svg" width="128" height="54" alt="Progressive Industries" loading="lazy">
+        <p>Manufacturer of precision machined components and products.</p>
       </div>
-      <div class="foot__big" aria-hidden="true">Progressive</div>
-      <div class="foot__bot">
-        <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
-        <a href="#main">Back to top ↑</a>
+      <div>
+        <h4>Reach Us</h4>
+        <p><strong>Progressive Industries</strong>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
       </div>
+      <div>
+        <h4>Contact Info</h4>
+        <p>Email: <a href="mailto:info@progindmfg.com">info@progindmfg.com</a><br>Phone No: <a href="tel:+914422623999">+91-44-2262 3999</a><br>Website: www.progressiveindustries.in</p>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <nav class="tb__nav" aria-label="Footer">
+            <a href="../">Home</a>
+            <a href="../about-us/">About Us</a>
+            <a href="../manufacturing/">Manufacturing</a>
+            <a href="../parts-gallery/">Parts Gallery</a>
+            <a href="../quality/">Quality</a>
+            <a href="../contact-us/">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+    <div class="tb2">
+      <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
+      <span><em>Quality system</em> ISO 9001:2015</span>
+      <span><em>Sheet</em> 2 of 6</span>
+      <a href="#main">Back to top ↑</a>
     </div>
   </footer>
 </body>

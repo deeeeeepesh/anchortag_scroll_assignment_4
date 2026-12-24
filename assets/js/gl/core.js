@@ -1,16 +1,19 @@
-// WebGL stage shared by every page: renderer, lighting, post-processing,
-// pointer + scroll tracking, and the render loop. Each page picks one scene
-// module through <body data-scene="…">.
+// WebGL stage shared by every page: renderer, studio lighting with real
+// shadows, scroll-state tracking and the render loop. Each page picks one
+// scene module through <body data-scene="…">.
+//
+// The stage has two grounds, matching the page: drawing paper, where models
+// are rendered as lit metal with shadows, and blueprint blue, where they are
+// rendered as white line work.
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-export const BG = 0x05070b;
-export const CYAN = 0x19c3ea;
+export const PAPER = new THREE.Color(0xe9ebe8);
+export const BLUE = new THREE.Color(0x0c2a5a);
+export const INK = new THREE.Color(0x131a23);
+export const WHITE = new THREE.Color(0xeaf1ff);
+export const MACHINE_GREY = 0x9aa2a3;       // RAL 7035-like light grey used on machine enclosures
 export const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
@@ -32,28 +35,38 @@ export class Stage {
     this.coarse = matchMedia('(pointer: coarse)').matches;
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-    renderer.setClearColor(BG, 1);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.92;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer = renderer;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(BG);
-    this.scene.fog = new THREE.Fog(BG, 11, 30);
+    this.bg = PAPER.clone();
+    this.scene.background = this.bg;
+    this.scene.fog = new THREE.Fog(this.bg, 16, 42);
+    this.blue = 0;
 
     // Soft studio reflections so the metals read as metal, without shipping an HDR file.
     const pmrem = new THREE.PMREMGenerator(renderer);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.6;
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+    this.scene.environmentIntensity = 0.9;
     pmrem.dispose();
 
-    this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
-    this.camera.position.set(0, 0, 10);
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 90);
+    this.camera.position.set(0, 0, 11);
 
-    const key = new THREE.DirectionalLight(0xfff1dd, 1.3); key.position.set(4, 6, 5);
-    const rim = new THREE.DirectionalLight(CYAN, 2.6); rim.position.set(-6, 2.5, -4);
-    const fill = new THREE.DirectionalLight(0x8a96aa, 0.35); fill.position.set(0, -4, 3);
-    this.scene.add(key, rim, fill);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xb9bcb6, 0.42));
+    const key = new THREE.DirectionalLight(0xfffaf0, 2.3);
+    key.position.set(-4.5, 9, 6);
+    key.castShadow = true;
+    const sz = this.coarse ? 1024 : 2048;
+    key.shadow.mapSize.set(sz, sz);
+    Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+    key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
+    const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(6, 3, -4);
+    this.scene.add(key, key.target, fill);
+    this.key = key;
 
     this.pointer = new THREE.Vector2();     // smoothed, -1..1
     this._ptr = new THREE.Vector2();
@@ -66,22 +79,11 @@ export class Stage {
     this.marks = [];
     this.quality = 1;
     this._slow = 0;
+    this._v = new THREE.Vector3();
 
-    this._setupPost();
     this.resize();
     addEventListener('resize', () => this.resize());
     new ResizeObserver(() => this.measure()).observe(document.body);
-  }
-
-  _setupPost() {
-    this.usePost = !this.coarse && innerWidth > 860;
-    if (!this.usePost) return;
-    const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
-    this.composer = new EffectComposer(this.renderer, rt);
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.3, 0.6, 1.0);
-    this.composer.addPass(this.bloom);
-    this.composer.addPass(new OutputPass());
   }
 
   resize() {
@@ -93,12 +95,34 @@ export class Stage {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = this.aspect;
     this.camera.updateProjectionMatrix();
-    if (this.composer) { this.composer.setPixelRatio(dpr); this.composer.setSize(w, h); }
-    // world-space size of the viewport at z = 0
-    this.viewH = 2 * this.camera.position.z * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    this.viewW = this.viewH * this.aspect;
     this.measure();
     this.impl?.resize?.(this);
+  }
+
+  // 0 = drawing paper, 1 = blueprint. Scenes call this every frame.
+  setBlue(k) {
+    k = Math.min(1, Math.max(0, k));
+    this.blue = k;
+    this.bg.copy(PAPER).lerp(BLUE, k);
+    this.scene.fog.color.copy(this.bg);
+    this.key.intensity = 2.3 * (1 - k * 0.6);
+    const on = k > 0.5;
+    if (on !== this._onBlue) { this._onBlue = on; document.documentElement.classList.toggle('on-blue', on); }
+  }
+
+  // A plane that shows nothing but the shadows falling on it.
+  addGround(y = 0) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.2, transparent: true }));
+    m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true;
+    this.scene.add(m);
+    return m;
+  }
+
+  // world position → CSS pixel position
+  project(v, out) {
+    this._v.copy(v).project(this.camera);
+    out.x = (this._v.x * 0.5 + 0.5) * this.w; out.y = (-this._v.y * 0.5 + 0.5) * this.h; out.behind = this._v.z > 1;
+    return out;
   }
 
   // Where each [data-gl] section sits in the document. A section "holds" its
@@ -109,6 +133,9 @@ export class Stage {
       const r = el.getBoundingClientRect(); const top = r.top + sy; const half = Math.min(r.height, vh) / 2;
       return { name: el.dataset.gl, a: top + half, b: top + r.height - half };
     });
+    // the last section must be fully reached at the end of the page, even when a footer follows it
+    const last = this.marks[this.marks.length - 1];
+    if (last) { last.a = Math.min(last.a, document.documentElement.scrollHeight - vh / 2 - 60); last.b = Math.max(last.a, last.b); }
   }
 
   _track() {
@@ -147,12 +174,12 @@ export class Stage {
         this.pointer.lerp(this._ptr, 1 - Math.exp(-4 * raw));
         this._track();
         impl.update(this, dt, this.time);
-        if (this.composer && this.quality === 1) this.composer.render(dt); else this.renderer.render(this.scene, this.camera);
+        this.renderer.render(this.scene, this.camera);
         if (first) { first = false; resolve(); }
-        // If the device cannot hold ~35 fps, drop bloom and resolution once.
+        // If the device cannot hold ~35 fps, drop shadows and resolution once.
         if (this.quality === 1 && this.time > 2) {
           this._slow = raw > 0.03 ? this._slow + 1 : Math.max(0, this._slow - 2);
-          if (this._slow > 90) { this.quality = 0.7; this.resize(); }
+          if (this._slow > 90) { this.quality = 0.7; this.key.castShadow = false; this.resize(); }
         }
       };
       requestAnimationFrame(frame);
@@ -160,69 +187,40 @@ export class Stage {
   }
 }
 
-/* ---------- shared scene dressing ---------- */
+/* ---------- helpers shared by the scenes ---------- */
 
-// Fine drifting particles: metal dust in the light.
-export function addDust(stage, count = 500, spread = [16, 10, 10]) {
-  const pos = new Float32Array(count * 3); const seed = new Float32Array(count);
-  for (let i = 0; i < count; i++) {
-    pos[i * 3] = (Math.random() - 0.5) * spread[0];
-    pos[i * 3 + 1] = (Math.random() - 0.5) * spread[1];
-    pos[i * 3 + 2] = (Math.random() - 0.5) * spread[2] - 1;
-    seed[i] = Math.random();
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
-  const mat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uColor: { value: new THREE.Color(0x9fdcf0) } },
-    vertexShader: /* glsl */`
-      attribute float seed; uniform float uTime; uniform float uScale; varying float vA;
-      void main() {
-        vec3 p = position;
-        p.y += sin(uTime * 0.25 + seed * 40.0) * 0.35;
-        p.x += cos(uTime * 0.18 + seed * 20.0) * 0.35;
-        vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_Position = projectionMatrix * mv;
-        gl_PointSize = (1.5 + seed * 3.5) * uScale * (9.0 / -mv.z);
-        vA = (0.25 + 0.75 * seed) * smoothstep(22.0, 6.0, -mv.z) * (0.6 + 0.4 * sin(uTime * 1.5 + seed * 60.0));
-      }`,
-    fragmentShader: /* glsl */`
-      uniform vec3 uColor; varying float vA;
-      void main() {
-        float d = length(gl_PointCoord - 0.5);
-        gl_FragColor = vec4(uColor, smoothstep(0.5, 0.05, d) * vA * 0.55);
-      }`,
-  });
-  const pts = new THREE.Points(geo, mat);
-  pts.frustumCulled = false;
-  stage.scene.add(pts);
-  return { points: pts, update(t) { mat.uniforms.uTime.value = t; mat.uniforms.uScale.value = stage.renderer.getPixelRatio(); } };
+export const metal = (hex, roughness = 0.4, metalness = 1) => new THREE.MeshStandardMaterial({ color: hex, metalness, roughness });
+export const paint = (hex, roughness = 0.55) => new THREE.MeshStandardMaterial({ color: hex, metalness: 0, roughness });
+
+export function mesh(parent, geo, mat, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
+export const box = (parent, mat, w, h, d, x = 0, y = 0, z = 0) => mesh(parent, new THREE.BoxGeometry(w, h, d), mat, x, y, z);
+export const cyl = (parent, mat, r1, r2, h, x = 0, y = 0, z = 0, seg = 28) => mesh(parent, new THREE.CylinderGeometry(r1, r2, h, seg), mat, x, y, z);
 
-// A faintly lit measuring grid under the model, like a granite surface plate.
-export function addPlate(stage, size = 26) {
-  const mat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    uniforms: { uColor: { value: new THREE.Color(CYAN) }, uAlpha: { value: 1 }, uTime: { value: 0 } },
-    vertexShader: /* glsl */`varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */`
-      uniform vec3 uColor; uniform float uAlpha; uniform float uTime; varying vec2 vP;
-      float grid(vec2 p, float s) { vec2 g = abs(fract(p / s - 0.5) - 0.5) / fwidth(p / s); return 1.0 - min(min(g.x, g.y), 1.0); }
-      void main() {
-        float r = length(vP);
-        float a = grid(vP, 0.5) * 0.22 + grid(vP, 2.5) * 0.5;
-        float ring = smoothstep(0.06, 0.0, abs(r - 2.9)) * 0.6 + smoothstep(0.04, 0.0, abs(r - 4.4)) * 0.25;
-        float pulse = smoothstep(0.5, 0.0, abs(r - mod(uTime * 1.2, 12.0))) * 0.25;
-        a = (a + ring + pulse) * smoothstep(${(size * 0.42).toFixed(1)}, 1.0, r);
-        gl_FragColor = vec4(uColor, a * uAlpha * 0.5);
-      }`,
-  });
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
-  mesh.rotation.x = -Math.PI / 2;
-  stage.scene.add(mesh);
-  return { mesh, mat };
+// Small pieces thrown by a process (chips, powder, blast media): instanced, lit, with gravity.
+export function particles(parent, count, geo, mat) {
+  const inst = new THREE.InstancedMesh(geo, mat, count); inst.frustumCulled = false; inst.castShadow = false; parent.add(inst);
+  const p = new Float32Array(count * 3); const v = new Float32Array(count * 3); const life = new Float32Array(count); const rot = new Float32Array(count * 3);
+  const d = new THREE.Object3D(); let head = 0;
+  return {
+    inst,
+    emit(x, y, z, vx, vy, vz, l = 1) { const i = head = (head + 1) % count; p.set([x, y, z], i * 3); v.set([vx, vy, vz], i * 3); life[i] = l; rot.set([Math.random() * 6, Math.random() * 6, Math.random() * 6], i * 3); },
+    update(dt, gravity = 6, fade = 1.2, floor = -Infinity) {
+      for (let i = 0; i < count; i++) {
+        const j = i * 3;
+        if (life[i] > 0) {
+          life[i] -= dt * fade; v[j + 1] -= gravity * dt;
+          p[j] += v[j] * dt; p[j + 1] += v[j + 1] * dt; p[j + 2] += v[j + 2] * dt;
+          if (p[j + 1] < floor) { p[j + 1] = floor; v[j] *= 0.5; v[j + 1] = 0; v[j + 2] *= 0.5; }
+          d.position.set(p[j], p[j + 1], p[j + 2]); d.rotation.set(rot[j] + life[i] * 9, rot[j + 1], rot[j + 2] + life[i] * 7);
+          d.scale.setScalar(Math.min(1, life[i] * 3));
+        } else d.scale.setScalar(0);
+        d.updateMatrix(); inst.setMatrixAt(i, d.matrix);
+      }
+      inst.instanceMatrix.needsUpdate = true;
+    },
+  };
 }
 
 export async function boot(canvas, name, opts) {
