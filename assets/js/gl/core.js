@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const PAPER = new THREE.Color(0xffffff);
 export const BLUE = new THREE.Color(0x0f0f0f);       // dark sections
@@ -50,7 +51,7 @@ export class Stage {
     // Soft studio reflections so the metals read as metal, without shipping an HDR file.
     const pmrem = new THREE.PMREMGenerator(renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-    this.scene.environmentIntensity = 0.9;
+    this.scene.environmentIntensity = 1.0;
     pmrem.dispose();
 
     this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 90);
@@ -65,7 +66,8 @@ export class Stage {
     Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
     key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
     const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(6, 3, -4);
-    this.scene.add(key, key.target, fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(5, 6, -8);   // picks out the back edges
+    this.scene.add(key, key.target, fill, rim);
     this.key = key;
 
     this.pointer = new THREE.Vector2();     // smoothed, -1..1
@@ -200,12 +202,19 @@ export class Stage {
 /* ---------- helpers shared by the scenes ---------- */
 
 export const metal = (hex, roughness = 0.4, metalness = 1) => new THREE.MeshStandardMaterial({ color: hex, metalness, roughness });
-export const paint = (hex, roughness = 0.55) => new THREE.MeshStandardMaterial({ color: hex, metalness: 0, roughness });
+// Smooth paints (machine enamel, powder coat) get a lacquer layer; rough ones (wood, card) stay matt.
+export const paint = (hex, roughness = 0.55) => roughness <= 0.55
+  ? new THREE.MeshPhysicalMaterial({ color: hex, metalness: 0, roughness, clearcoat: 0.55, clearcoatRoughness: 0.28 })
+  : new THREE.MeshStandardMaterial({ color: hex, metalness: 0, roughness });
 
 export function mesh(parent, geo, mat, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
-export const box = (parent, mat, w, h, d, x = 0, y = 0, z = 0) => mesh(parent, new THREE.BoxGeometry(w, h, d), mat, x, y, z);
+// Boxes are bevelled, as real sheet metal and castings are: the edges catch the light.
+export const box = (parent, mat, w, h, d, x = 0, y = 0, z = 0) => {
+  const m = Math.min(w, h, d);
+  return mesh(parent, m < 0.03 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, 2, Math.min(0.03, m * 0.2)), mat, x, y, z);
+};
 export const cyl = (parent, mat, r1, r2, h, x = 0, y = 0, z = 0, seg = 28) => mesh(parent, new THREE.CylinderGeometry(r1, r2, h, seg), mat, x, y, z);
 
 // Small pieces thrown by a process (chips, powder, blast media): instanced, lit, with gravity.
