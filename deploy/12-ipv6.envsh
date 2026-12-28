@@ -1,0 +1,8 @@
+#!/bin/sh
+# Sourced by the nginx image's entrypoint before the config template is rendered.
+# Listen on IPv6 as well (Railway private networking) only where the host has it.
+if [ -f /proc/net/if_inet6 ]; then
+    export LISTEN_V6="listen [::]:${PORT};"
+else
+    export LISTEN_V6=""
+fi

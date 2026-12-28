@@ -1,0 +1,9 @@
+.git
+.gitignore
+legacy
+tools
+README.md
+CREDITS.md
+Dockerfile
+.dockerignore
+.htaccess
