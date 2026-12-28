@@ -13,9 +13,9 @@ const S = (x, y, s, yaw) => ({ x, y, s, yaw });
 const DESK = {
   intro: S(-2.15, -1.5, 0.67, -0.5),
   raw:   S(-2.15, -1.7, 0.713, -0.55),
-  mill:  S(-2.15, -1.95, 0.56, -0.6),
-  drill: S(-2.15, -1.95, 0.56, -0.6),
-  vibro: S(-2.15, -1.5, 1.026, -0.4),
+  mill:  S(-2.15, -1.7, 0.44, -0.6),
+  drill: S(-2.15, -1.7, 0.44, -0.6),
+  vibro: S(-2.35, -1.5, 0.86, -0.4),
   bend:  S(-2.15, -1.9, 0.842, -0.42),
   treat: S(-2.15, -1.9, 0.67, 0.5),
   coat:  S(-2.15, -1.7, 0.594, -0.3),
@@ -24,7 +24,8 @@ const DESK = {
   cta:   S(-2.15, -1.2, 0.756, -0.5),
 };
 const MOB = Object.fromEntries(Object.entries(DESK).map(([k, v]) => [k, { ...v, x: 0, y: 1.0, s: v.s * 0.52 }]));
-MOB.mill.y = MOB.drill.y = 0.62;   // the machining centre is tall: sit it lower so it clears the header
+for (const [k, y, f] of [['bend', 0.55, 0.9], ['treat', 0.45, 0.88], ['mark', 0.6, 0.9], ['coat', 0.85, 1], ['vibro', 0.9, 0.8]]) { MOB[k].y = y; MOB[k].s *= f; }
+MOB.mill.y = MOB.drill.y = 0.8; MOB.mill.s = MOB.drill.s = 0.25;   // the enclosed machining centre is the widest station
 
 const F = (hex, m, r) => ({ c: new THREE.Color(hex), m, r });
 const ALU = F(0xdde1e6, 1, 0.38);
@@ -80,6 +81,56 @@ function hose(parent, a, b, n = 8, color = 0x2a62e0, r = 0.045) {
   for (let i = 0; i <= n; i++) { const k = i / n; mesh(parent, new THREE.SphereGeometry(r, 10, 8), m, lerp(a[0], b[0], k), lerp(a[1], b[1], k) - Math.sin(k * Math.PI) * 0.12, lerp(a[2], b[2], k)); }
 }
 
+/* ---------- machine-building parts: glazing, fasteners, motors, pipework ---------- */
+const GLASS = () => new THREE.MeshPhysicalMaterial({ color: 0xbcd3db, transparent: true, opacity: 0.15, roughness: 0.05, depthWrite: false });
+function pane(parent, w, h, d, x, y, z) { const m = mesh(parent, new THREE.BoxGeometry(w, h, d), GLASS(), x, y, z); m.castShadow = false; return m; }
+// framed, glazed panel standing in the XY plane; yaw turns it into a side wall
+function glazed(parent, mat, w, h, x, y, z, yaw = 0, t = 0.08) {
+  const f = new THREE.Group(); f.position.set(x, y, z); f.rotation.y = yaw; parent.add(f);
+  box(f, mat, w, t, t, 0, h / 2 - t / 2, 0); box(f, mat, w, t, t, 0, -h / 2 + t / 2, 0); box(f, mat, t, h, t, -w / 2 + t / 2, 0, 0); box(f, mat, t, h, t, w / 2 - t / 2, 0, 0);
+  pane(f, w - t, h - t, 0.02, 0, 0, 0); return f;
+}
+function bolts(parent, mat, pts, axis = 'y', r = 0.03) {
+  for (const [x, y, z] of pts) { const b = cyl(parent, mat, r, r, 0.035, x, y, z, 6); if (axis === 'z') b.rotation.x = Math.PI / 2; if (axis === 'x') b.rotation.z = Math.PI / 2; b.castShadow = false; }
+}
+// finned electric motor with shaft, fan cowl and terminal box
+function motor(parent, r, len, x, y, z, axis = 'y') {
+  const m = new THREE.Group(); m.position.set(x, y, z); if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2; parent.add(m);
+  const d = metal(0x2b3037, 0.5);
+  cyl(m, d, r, r, len, 0, 0, 0, 24); for (let i = 0; i < 7; i++) cyl(m, d, r * 1.12, r * 1.12, len * 0.035, 0, -len * 0.32 + i * len * 0.107, 0, 24);
+  cyl(m, metal(0xb4bcc5, 0.3), r * 0.3, r * 0.3, len * 0.16, 0, len * 0.56, 0, 14); cyl(m, d, r * 1.05, r * 0.85, len * 0.14, 0, -len * 0.57, 0, 24); box(m, d, r * 0.9, len * 0.3, r * 0.7, r * 1.05, 0, 0);
+  return m;
+}
+function chain(parent, a, b, n, sx, sy, sz) { const m = metal(0x1c1f24, 0.6, 0.3); for (let i = 0; i < n; i++) { const k = (i + 0.5) / n; box(parent, m, sx, sy, sz, lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)); } }
+function louvres(parent, mat, w, h, n, x, y, z, axis = 'z') { for (let i = 0; i < n; i++) { const yy = y - h / 2 + ((i + 0.5) * h) / n; if (axis === 'z') box(parent, mat, w, 0.025, 0.025, x, yy, z); else box(parent, mat, 0.025, 0.025, w, x, yy, z); } }
+function handwheel(parent, r, x, y, z, axis = 'z') {
+  const h = new THREE.Group(); h.position.set(x, y, z); if (axis === 'x') h.rotation.y = Math.PI / 2; if (axis === 'y') h.rotation.x = Math.PI / 2; parent.add(h);
+  const d = metal(0x23272d, 0.45); const st = metal(0xb4bcc5, 0.3);
+  mesh(h, new THREE.TorusGeometry(r, r * 0.12, 8, 28), d); for (let i = 0; i < 3; i++) box(h, st, r * 2, r * 0.1, r * 0.1).rotation.z = (i * Math.PI) / 3;
+  cyl(h, st, r * 0.22, r * 0.22, r * 0.4, 0, 0, 0, 14).rotation.x = Math.PI / 2; cyl(h, d, r * 0.1, r * 0.1, r * 0.6, r * 0.95, 0, r * 0.3, 10).rotation.x = Math.PI / 2;
+  return h;
+}
+function gauge(parent, r, x, y, z, axis = 'z') {
+  const g = new THREE.Group(); g.position.set(x, y, z); if (axis === 'x') g.rotation.y = Math.PI / 2; parent.add(g);
+  cyl(g, metal(0x23272d, 0.45), r, r, 0.05, 0, 0, 0, 20).rotation.x = Math.PI / 2; cyl(g, paint(0xf2f2ee, 0.6), r * 0.85, r * 0.85, 0.054, 0, 0, 0, 20).rotation.x = Math.PI / 2;
+  const n = mesh(g, new THREE.BoxGeometry(r * 0.08, r * 0.7, 0.01), new THREE.MeshBasicMaterial({ color: 0xc0392b }), r * 0.18, r * 0.2, 0.03); n.rotation.z = -0.6; n.castShadow = false;
+}
+let HZ;
+function stripe(parent, w, h, d, x, y, z) {
+  if (!HZ) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#e2b100'; g.fillRect(0, 0, 256, 32); g.fillStyle = '#17191c';
+    for (let i = -1; i < 17; i++) { g.beginPath(); g.moveTo(i * 16, 32); g.lineTo(i * 16 + 8, 32); g.lineTo(i * 16 + 24, 0); g.lineTo(i * 16 + 16, 0); g.fill(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; HZ = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 });
+  }
+  const m = mesh(parent, new THREE.BoxGeometry(w, h, d), HZ, x, y, z); m.castShadow = false; return m;
+}
+function pipe(parent, mat, pts, r = 0.03) { return mesh(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q)), false, 'catmullrom', 0.25), pts.length * 8, r, 8), mat); }
+function spring(parent, mat, r, h, x, y, z, turns = 5) {
+  const pts = []; const n = turns * 12; for (let i = 0; i <= n; i++) { const a = (i / 12) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, (i / n) * h - h / 2, Math.sin(a) * r)); }
+  return mesh(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, r * 0.24, 6), mat, x, y, z);
+}
+const LAMP = () => new THREE.MeshBasicMaterial({ color: 0xffffff });
+
 /* ---------- OP 10: bar rack ---------- */
 function buildRaw() {
   const g = new THREE.Group();
@@ -106,6 +157,12 @@ function buildRaw() {
   box(g, rack, 2.5, 0.1, 0.1, 0, 3.0, -0.55); box(g, rack, 2.5, 0.1, 0.1, 0, 0.35, -0.55);
   const brace = box(g, rack, 3.5, 0.07, 0.05, 0, 1.7, -0.6); brace.rotation.z = 0.86;
   [[0.7, 0xdfe3e8], [1.55, 0xd8b064], [2.4, 0xd98a5f]].forEach(([y, c]) => box(g, paint(c, 0.5), 0.12, 0.18, 0.02, 1.25, y - 0.2, 0.63));
+  // anchor plates, bundle straps, arm end caps and stock cards
+  const dkR = metal(0x23272d, 0.5); const stR = metal(0xb4bcc5, 0.3);
+  for (const x of [-1.25, 1.25]) { box(g, dkR, 0.4, 0.03, 0.4, x, 0.015, -0.55); bolts(g, stR, [[x - 0.14, 0.04, -0.69], [x + 0.14, 0.04, -0.69], [x - 0.14, 0.04, -0.41], [x + 0.14, 0.04, -0.41]]);
+    for (const y of [0.7, 1.55, 2.4]) { box(g, RED(), 0.12, 0.05, 0.08, x, y + 0.2, 0.57); const gus = box(g, rack, 0.08, 0.5, 0.07, x, y - 0.2, -0.32); gus.rotation.x = -0.8; } }
+  for (const x of [-0.85, 0.85]) { box(g, dkR, 0.05, 0.36, 1.0, x, 1.75, 0.02); box(g, dkR, 0.05, 0.32, 0.88, x, 2.575, 0); box(g, dkR, 0.05, 0.14, 0.6, x - 0.1, 1.09, 0.2); }
+  for (const y of [1.75, 2.575]) { box(g, paint(0xf2f2ee, 0.7), 0.02, 0.2, 0.14, 1.86, y - 0.05, 0.3); }
   return g;
 }
 
@@ -119,13 +176,13 @@ function buildMachine() {
   box(g, dark, 0.5, 3.0, 0.06, 0, 2.9, -1.48);                      // Z way cover
   // table assembly: moves in X and Z under the spindle, as on a real VMC
   const table = new THREE.Group(); g.add(table);
-  box(table, iron, 4.4, 0.3, 2.3, 0, 1.05, 0);
-  for (const z of [-0.95, -0.55, 0.55, 0.95]) box(table, dark, 4.4, 0.02, 0.07, 0, 1.205, z);   // T-slots
+  box(table, iron, 3.7, 0.3, 2.3, 0, 1.05, 0);
+  for (const z of [-0.95, -0.55, 0.55, 0.95]) box(table, dark, 3.7, 0.02, 0.07, 0, 1.205, z);   // T-slots
   box(table, viseBlue, 1.7, 0.22, 2.9, 0, 1.31, 0);                 // vise bed
   box(table, viseBlue, 1.9, 0.62, 0.32, 0, 1.73, -W / 2 - 0.16);    // fixed jaw
   box(table, viseBlue, 1.9, 0.62, 0.32, 0, 1.73, W / 2 + 0.16);     // moving jaw
   box(table, steel, 1.9, 0.5, 0.03, 0, 1.73, -W / 2 - 0.005); box(table, steel, 1.9, 0.5, 0.03, 0, 1.73, W / 2 + 0.005);   // hardened jaw plates
-  cyl(table, steel, 0.07, 0.07, 0.6, 0, 1.6, W / 2 + 0.6, 16).rotation.x = Math.PI / 2;        // vise screw
+  cyl(table, steel, 0.07, 0.07, 0.3, 0, 1.6, W / 2 + 0.45, 16).rotation.x = Math.PI / 2; cyl(table, dark, 0.1, 0.1, 0.1, 0, 1.6, W / 2 + 0.62, 6).rotation.x = Math.PI / 2;        // vise screw
   // spindle head: moves in Y only
   const head = new THREE.Group(); g.add(head);
   box(head, grey, 1.25, 1.5, 1.9, 0, 2.1, -0.75);
@@ -152,11 +209,46 @@ function buildMachine() {
   box(g, grey, 1.5, 3.4, 0.6, 0, 1.7, -2.85);
   for (let i = 0; i < 5; i++) box(g, dark, 0.9, 0.03, 0.02, 0, 0.5 + i * 0.1, -3.16);
   box(g, dark, 3.3, 0.1, 2.7, 0, 0.05, -0.2);
-  feet(g, [[-1.5, -1.4], [1.5, -1.4], [-1.5, 1.0], [1.5, 1.0]]);
-  for (const x of [-1.72, 1.72]) box(g, grey, 0.08, 0.5, 2.5, x, 1.1, -0.2);              // splash guards beside the table
-  cyl(table, dark, 0.16, 0.16, 0.06, 2.24, 1.05, 0, 20).rotation.z = Math.PI / 2;           // axis handwheel
-  pendant(g, 2.75, 2.55, 0.5, -0.6, ['X  -124.500', 'Y    62.250', 'Z   -18.000', 'S12000 F1800'], 1.95);
-  tower(g, 0.6, 4.4, -2.2);
+  // --- enclosure: chip pan, glazed side walls, sliding front doors (open), work lights
+  const EX = 3.5; const EZ0 = -1.5; const EZ1 = 2.6; const EC = (EZ0 + EZ1) / 2; const ED = EZ1 - EZ0;
+  box(g, grey, EX * 2 + 0.1, 0.7, ED + 0.1, 0, 0.35, EC); box(g, dark, EX * 2 + 0.16, 0.12, ED + 0.16, 0, 0.06, EC); box(g, dark, EX * 2 - 0.3, 0.02, ED - 0.3, 0, 0.705, EC);
+  box(g, grey, EX - 0.85, 3.2, 0.08, (EX + 0.85) / 2, 2.3, EZ0); box(g, grey, EX - 0.85, 2.3, 0.08, -(EX + 0.85) / 2, 1.85, EZ0);
+  for (const sd of [-1, 1]) {
+    box(g, grey, 0.08, 0.9, ED, sd * EX, 1.15, EC); glazed(g, grey, ED, 2.3, sd * EX, 2.75, EC, Math.PI / 2, 0.1);
+    box(g, grey, 0.14, 3.2, 0.14, sd * EX, 2.3, EZ1); box(g, grey, 0.14, 3.2, 0.14, sd * EX, 2.3, EZ0);
+    glazed(g, grey, 1.65, 2.2, sd * 2.62, 2.46, EZ1 + 0.08, 0, 0.11); box(g, steel, 0.05, 0.7, 0.05, sd * 1.92, 2.3, EZ1 + 0.17);
+    for (const y of [2.0, 2.6]) cyl(g, steel, 0.025, 0.025, 0.1, sd * 1.92, y, EZ1 + 0.13, 8).rotation.x = Math.PI / 2;
+    const wl = mesh(g, new THREE.BoxGeometry(0.04, 0.05, 2.6), LAMP(), sd * (EX - 0.12), 3.72, EC); wl.castShadow = false;
+    bolts(g, steel, [0.9, 1.7, 2.5, 3.3].map((x) => [sd * x, 1.0, EZ1 + 0.05]), 'z');
+  }
+  box(g, grey, EX * 2, 0.6, 0.08, 0, 1.0, EZ1); box(g, grey, EX * 2, 0.3, 0.12, 0, 3.75, EZ1); box(g, dark, EX * 2, 0.05, 0.13, 0, 3.6, EZ1);
+  box(g, steel, EX * 2, 0.04, 0.05, 0, 1.33, EZ1 + 0.07); box(g, steel, EX * 2, 0.04, 0.05, 0, 3.57, EZ1 + 0.09);
+  stripe(g, EX * 2, 0.08, 0.02, 0, 0.76, EZ1 + 0.05);
+  // --- chip conveyor with collection bin, coolant tank and pump
+  const conv = box(g, grey, 1.5, 0.28, 0.7, -4.05, 1.0, 1.5); conv.rotation.z = -0.65; const hoodC = box(g, dark, 0.5, 0.36, 0.76, -4.62, 1.5, 1.5); hoodC.rotation.z = -0.65;
+  motor(g, 0.13, 0.4, -4.55, 1.55, 1.0, 'z');
+  for (const [w, h, d, x, y, z] of [[0.9, 0.06, 0.8, -4.95, 0.13, 1.5], [0.9, 0.6, 0.05, -4.95, 0.4, 1.12], [0.9, 0.6, 0.05, -4.95, 0.4, 1.88], [0.05, 0.6, 0.8, -5.38, 0.4, 1.5], [0.05, 0.6, 0.8, -4.52, 0.4, 1.5]]) box(g, viseBlue, w, h, d, x, y, z);
+  for (const [x, z] of [[-5.3, 1.2], [-4.6, 1.2], [-5.3, 1.8], [-4.6, 1.8]]) cyl(g, dark, 0.07, 0.07, 0.05, x, 0.07, z, 12).rotation.x = Math.PI / 2;
+  box(g, grey, 1.9, 0.6, 1.1, 2.45, 0.3, -2.15); box(g, dark, 1.94, 0.04, 1.14, 2.45, 0.62, -2.15); motor(g, 0.15, 0.5, 2.9, 0.95, -2.15);
+  pipe(g, paint(0x2a62e0, 0.5), [[2.9, 1.25, -2.15], [2.6, 2.4, -1.9], [1.3, 3.5, -1.75], [0.72, 3.95, -1.35]], 0.04);
+  gauge(g, 0.1, 1.9, 0.95, -1.6);
+  // --- column: guide rails, cable carrier; cabinet door furniture
+  for (const x of [-0.45, 0.45]) { box(g, steel, 0.09, 3.0, 0.05, x, 2.9, -1.46); }
+  chain(g, [0.76, 2.5, -1.4], [0.76, 4.35, -1.4], 15, 0.18, 0.1, 0.09);
+  box(g, dark, 0.012, 3.2, 0.02, 0, 1.75, -3.155); box(g, steel, 0.04, 0.4, 0.04, 0.12, 1.9, -3.17);
+  const sw = cyl(g, RED(), 0.09, 0.09, 0.05, -0.4, 2.6, -3.16, 16); sw.rotation.x = Math.PI / 2; box(g, paint(0xe2b100, 0.5), 0.3, 0.3, 0.02, -0.4, 2.6, -3.155);
+  // --- spindle head: nose ring, tool flange, cover vents, work lamp, second coolant nozzle
+  cyl(head, steel, 0.43, 0.43, 0.05, 0, 0.94, 0); cyl(head, steel, 0.25, 0.25, 0.045, 0, 0.58, 0); box(head, dark, 0.08, 0.07, 0.1, 0.24, 0.6, 0); box(head, dark, 0.08, 0.07, 0.1, -0.24, 0.6, 0);
+  louvres(head, dark, 0.8, 0.45, 6, 0, 2.45, 0.205); bolts(head, steel, [[-0.55, 1.45, 0.2], [0.55, 1.45, 0.2], [-0.55, 2.75, 0.2], [0.55, 2.75, 0.2]], 'z');
+  const lampH = cyl(head, LAMP(), 0.08, 0.08, 0.03, -0.45, 1.34, 0.0, 14); lampH.castShadow = false;
+  const nz2 = cyl(head, dark, 0.035, 0.02, 0.5, -0.42, 0.75, 0.2, 10); nz2.rotation.z = 0.55; nz2.rotation.x = 0.25;
+  // --- vise: jaw bolts, parallels handle; table end caps
+  bolts(table, steel, [-0.7, -0.25, 0.25, 0.7].flatMap((x) => [[x, 2.045, -W / 2 - 0.16], [x, 2.045, W / 2 + 0.16]]));
+  for (const x of [-1.86, 1.86]) box(table, dark, 0.04, 0.26, 2.2, x, 1.05, 0);
+  feet(g, [[-3.3, -1.3], [3.3, -1.3], [-3.3, 2.4], [3.3, 2.4], [0, -1.3], [0, 2.4]]);
+  box(g, dark, 0.6, 0.07, 0.07, EX + 0.3, 2.85, EZ1 + 0.12);
+  pendant(g, EX + 0.58, 2.38, EZ1 + 0.22, -0.5, ['X  -124.500', 'Y    62.250', 'Z   -18.000', 'S12000 F1800']);
+  tower(g, EX - 0.3, 3.9, EZ0);
   return { g, table, head, cutter, coolant, seatY: 1.42 + BOTTOM, tipY: 0.05 - 0.33 };
 }
 
@@ -188,6 +280,22 @@ function buildFinishing() {
   hose(g, [2.95, 1.1, 0.9], [2.35, 1.75, 0.9], 8, 0x23272d, 0.04);
   pendant(g, 2.95, 1.75, 0.9, -0.5, ['GUN  65 kV', 'FLOW  42 %', 'AIR 4.2 bar'], 0, 0.55);
   for (const x of [-0.9, 0.9]) cyl(g, steel, 0.05, 0.05, 0.14, x, 4.07, 0, 12);             // conveyor trolleys
+  // --- extraction fan and stack, cartridge filters, panel seams, I-beam flanges, control cabinet, air set
+  box(g, panel, 1.3, 0.5, 0.9, 0, 3.93, -0.95); cyl(g, steel, 0.3, 0.3, 1.1, 0, 4.7, -1.05, 24); cyl(g, dark, 0.34, 0.34, 0.05, 0, 5.2, -1.05, 24); motor(g, 0.16, 0.45, 0.95, 3.9, -0.95, 'x');
+  for (const x of [-1.35, -0.45, 0.45, 1.35]) { cyl(g, paint(0xe9e4d4, 0.85), 0.2, 0.2, 0.95, x, 2.55, -1.2, 20); cyl(g, dark, 0.21, 0.21, 0.05, x, 2.05, -1.2, 20); cyl(g, dark, 0.21, 0.21, 0.05, x, 3.05, -1.2, 20); }
+  for (const x of [-1.47, -0.73, 0.73, 1.47]) box(g, dark, 0.015, 1.9, 0.02, x, 2.65, -1.455);
+  bolts(g, steel, [-2.0, -1.0, 1.0, 2.0].flatMap((x) => [[x, 3.5, -1.45], [x, 1.75, -1.45]]), 'z');
+  box(g, dark, 5.2, 0.03, 0.34, 0, 4.29, 0); box(g, dark, 5.2, 0.03, 0.34, 0, 4.11, 0);
+  chain(g, [-2.3, 4.05, 0], [2.3, 4.05, 0], 30, 0.09, 0.04, 0.05);
+  for (const x of [-0.9, 0, 0.9]) for (const z of [-0.1, 0.1]) cyl(g, steel, 0.06, 0.06, 0.04, x, 4.17, z, 12).rotation.x = Math.PI / 2;
+  box(g, grey, 0.75, 1.9, 0.5, -2.85, 0.95, -0.85); louvres(g, dark, 0.5, 0.3, 5, -2.85, 0.4, -0.595); box(g, dark, 0.012, 1.8, 0.02, -2.85, 1.0, -0.595);
+  pendant(g, -2.85, 1.45, -0.59, 0, ['FAN  ON', 'dP 0.8 kPa', 'T  24 C'], 0, 0.42);
+  cyl(g, new THREE.MeshBasicMaterial({ color: 0x39d98a }), 0.05, 0.05, 0.04, -3.05, 1.8, -0.59, 12).rotation.x = Math.PI / 2;
+  box(g, dark, 0.2, 0.3, 0.12, 2.5, 1.5, 0.12); gauge(g, 0.09, 2.42, 1.75, 0.14); gauge(g, 0.09, 2.6, 1.75, 0.14);
+  pipe(g, paint(0x2a62e0, 0.5), [[2.5, 1.35, 0.14], [2.6, 0.5, 0.4], [2.75, 0.3, 0.8], [2.95, 0.5, 0.9]], 0.025);
+  for (const a of [0, 2.1, 4.2]) cyl(g, dark, 0.07, 0.07, 0.05, 2.95 + Math.cos(a) * 0.26, 0.07, 0.9 + Math.sin(a) * 0.26, 12).rotation.x = Math.PI / 2;
+  stripe(g, 4.4, 0.03, 0.1, 0, 0.065, 0.42);
+  box(gun, steel, 0.03, 0.14, 0.03, 0.2, -0.12, 0); cyl(gun, steel, 0.035, 0.035, 0.06, -0.45, 0, 0, 12).rotation.z = Math.PI / 2;
   return { g, gun, hangY: 3.28 };
 }
 
@@ -223,6 +331,29 @@ function buildPlating() {
   pendant(g, 2.25, 1.05, -1.3, 0, ['24.0 V', '180 A', 'T  52 C'], 0, 0.5);
   for (const x of [-3.0, 3.0]) box(g, dark, 0.3, 0.3, 0.3, x, 4.4, 0);
   box(hoist, dark, 0.3, 0.3, 0.5, 0.34, 4.26, 0);                                             // hoist motor
+  // --- tank ribs, fume extraction hood and stack, heaters, drip trays, step platform, cables, dosing drums
+  xs.forEach((x) => {
+    for (const y of [0.45, 0.95]) { box(g, pp, 1.6, 0.08, 0.04, x, y, 0.9); box(g, pp, 1.6, 0.08, 0.04, x, y, -0.9); }
+    for (const dx of [-0.45, 0.45]) box(g, pp, 0.07, 1.4, 0.04, x + dx, 0.72, 0.905);
+    cyl(g, steel, 0.025, 0.025, 1.0, x + 0.62, 1.2, -0.7, 8); box(g, dark, 0.12, 0.1, 0.1, x + 0.62, 1.72, -0.7);
+    cyl(g, steel, 0.02, 0.02, 1.1, x - 0.62, 1.15, -0.7, 8);
+    bolts(g, steel, [[x - 0.68, 1.565, 0.85], [x + 0.68, 1.565, 0.85], [x - 0.68, 1.565, -0.85], [x + 0.68, 1.565, -0.85]]);
+  });
+  for (const x of [-0.875, 0.875]) box(g, pp, 0.22, 0.04, 1.7, x, 1.5, 0);
+  box(g, pp, 5.1, 0.34, 0.3, 0, 1.76, -1.05); louvres(g, dark, 4.9, 0.2, 3, 0, 1.76, -0.895);
+  cyl(g, pp, 0.24, 0.24, 2.3, -2.35, 3.0, -1.15, 20); cyl(g, dark, 0.26, 0.26, 0.05, -2.35, 2.2, -1.15, 20); cyl(g, dark, 0.26, 0.26, 0.05, -2.35, 3.4, -1.15, 20);
+  box(g, dark, 5.6, 0.06, 0.8, 0, 0.2, 1.65); for (let i = 0; i < 14; i++) box(g, steel, 0.03, 0.02, 0.8, -2.6 + i * 0.4, 0.24, 1.65);
+  for (const x of [-2.7, 0, 2.7]) box(g, dark, 0.07, 0.2, 0.7, x, 0.1, 1.65);
+  stripe(g, 5.6, 0.07, 0.02, 0, 0.2, 2.06);
+  pipe(g, RED(), [[2.05, 2.0, -1.5], [1.6, 2.3, -1.2], [0.75, 1.95, -0.95], [0.55, 1.62, -0.9]], 0.03);
+  pipe(g, dark, [[2.4, 2.0, -1.5], [2.3, 2.5, -1.0], [0.4, 2.1, -1.0], [-0.55, 1.62, -0.9]], 0.03);
+  louvres(g, dark, 0.8, 0.35, 6, 2.25, 0.35, -1.32); box(g, dark, 0.012, 1.9, 0.02, 2.25, 1.0, -1.32);
+  for (const z of [1.1, 0.5]) { cyl(g, paint(0x2c4f7a, 0.45), 0.24, 0.24, 0.7, -3.45, 0.35, z, 20); cyl(g, dark, 0.25, 0.25, 0.04, -3.45, 0.72, z, 20); cyl(g, paint(0xf2f2ee, 0.6), 0.06, 0.06, 0.06, -3.38, 0.76, z + 0.1, 10); }
+  pipe(g, steel, [[-3.45, 0.75, 1.1], [-3.2, 1.3, 1.0], [-2.7, 1.62, 0.6], [-2.4, 1.56, 0.4]], 0.02);
+  for (const x of [-3.0, 3.0]) { bolts(g, steel, [[x - 0.18, 0.07, -0.4], [x + 0.18, 0.07, -0.4], [x - 0.18, 0.07, 0.4], [x + 0.18, 0.07, 0.4]]); const br = box(g, grey, 0.08, 0.9, 0.08, x * 0.9, 4.05, 0); br.rotation.z = x > 0 ? 0.75 : -0.75; }
+  for (const dx of [-0.18, 0.18]) for (const z of [-0.12, 0.12]) cyl(hoist, steel, 0.07, 0.07, 0.04, dx, 4.36, z, 12).rotation.x = Math.PI / 2;
+  cyl(hoist, dark, 0.012, 0.012, 1.3, 0.2, 3.5, 0.2, 6); box(hoist, yellow, 0.11, 0.24, 0.07, 0.2, 2.78, 0.2);
+  for (let i = 0; i < 2; i++) { const b = cyl(hoist, i ? RED() : dark, 0.025, 0.025, 0.02, 0.2, 2.74 + i * 0.09, 0.24, 10); b.rotation.x = Math.PI / 2; }
   return { g, xs, liquids, hoist, cable, bar };
 }
 
@@ -248,6 +379,24 @@ function buildLaser() {
   feet(g, [[-1.8, -1.2], [1.8, -1.2], [-1.8, 1.2], [1.8, 1.2]]);
   pendant(g, 1.55, 2.0, -1.2, -0.4, ['FIBER 20 W', 'F 2000 mm/s', 'JOB  0012'], 0, 0.8); cyl(g, dark, 0.05, 0.05, 0.6, 1.55, 1.2, -1.25, 10);
   cyl(g, new THREE.MeshBasicMaterial({ color: 0xff8a1f }), 0.09, 0.09, 0.14, 0, 3.99, -1.4, 16);
+  // --- T-slot table, column slide, pointer diodes, armoured fibre, source rack doors, fume extractor, foot switch
+  const slotM = metal(0x565d66, 0.5);
+  for (const z of [-0.9, -0.45, 0, 0.45, 0.9]) box(g, slotM, 3.8, 0.012, 0.05, 0, 0.902, z);
+  for (const x of [-0.12, 0.12]) box(g, steel, 0.06, 2.6, 0.03, x, 2.3, -1.29);
+  cyl(g, steel, 0.03, 0.03, 2.6, 0, 2.3, -1.27, 10); handwheel(g, 0.17, 0.3, 3.3, -1.5, 'x');
+  box(g, dark, 0.5, 0.3, 0.2, 0, 3.0, -1.3);
+  for (const x of [-0.28, 0.28]) { const d = cyl(g, RED(), 0.025, 0.025, 0.16, x, 3.24, 0, 10); d.rotation.z = x > 0 ? 0.35 : -0.35; }
+  pipe(g, paint(0xe2b100, 0.5), [[0, 3.75, -1.72], [0.45, 3.5, -2.0], [0.8, 1.8, -1.9], [1.1, 0.75, -1.45], [1.2, 0.45, -1.41]], 0.035);
+  box(g, dark, 1.4, 0.5, 0.02, 1.0, 0.4, 1.41); louvres(g, slotM, 1.4, 0.4, 7, -0.6, 0.4, 1.425); box(g, steel, 0.3, 0.035, 0.04, 1.0, 0.56, 1.44);
+  cyl(g, steel, 0.045, 0.045, 0.05, 0.1, 0.55, 1.42, 12).rotation.x = Math.PI / 2;
+  [0x39d98a, 0xe2b100, 0xc0392b].forEach((c, i) => { cyl(g, new THREE.MeshBasicMaterial({ color: c }), 0.035, 0.035, 0.04, 0.1 + i * 0.0, 0.42 - i * 0.1, 1.42, 12).rotation.x = Math.PI / 2; });
+  stripe(g, 4.0, 0.06, 0.02, 0, 0.77, 1.41);
+  box(g, grey, 0.85, 1.15, 0.85, -2.85, 0.575, -0.8); louvres(g, dark, 0.6, 0.4, 6, -2.85, 0.4, -0.37); box(g, dark, 0.87, 0.04, 0.87, -2.85, 1.16, -0.8);
+  for (const [x, z] of [[-3.2, -1.15], [-2.5, -1.15], [-3.2, -0.45], [-2.5, -0.45]]) cyl(g, dark, 0.07, 0.07, 0.05, x, 0.04, z, 12).rotation.x = Math.PI / 2;
+  pipe(g, dark, [[-1.38, 2.4, -1.24], [-2.1, 2.5, -1.2], [-2.8, 1.9, -0.9], [-2.85, 1.18, -0.8]], 0.12);
+  box(g, dark, 0.36, 0.05, 0.44, 0.5, 0.025, 2.1); box(g, paint(0xe2b100, 0.5), 0.3, 0.1, 0.28, 0.5, 0.1, 2.05);
+  pipe(g, dark, [[0.5, 0.04, 1.9], [0.3, 0.03, 1.7], [0.4, 0.05, 1.45]], 0.02);
+  bolts(g, steel, [[-1.9, 0.6, 1.41], [1.9, 0.6, 1.41], [-1.9, 0.2, 1.41], [1.9, 0.2, 1.41]], 'z');
   return { g, tableY: 0.9, lensY: 3.09 };
 }
 
@@ -299,7 +448,7 @@ function buildSaw() {
   for (const [x, y, z] of [[1.45, 0.96, -0.2], [1.45, 0.96, 0.26], [1.5, 1.36, 0.02]]) box(g, alu, 0.42, 0.4, 0.74, x, y, z).rotation.y = Math.PI / 2;
   // --- drive motor, blade guards, in-feed rollers, coolant line, controls, chip tray
   const guard = paint(0xe2b100, 0.5);
-  const motor = cyl(bow, dark, 0.2, 0.2, 0.5, -0.3, 0.75, 1.85, 20); motor.rotation.z = Math.PI / 2;
+  const drive = cyl(bow, dark, 0.2, 0.2, 0.5, -0.3, 0.75, 1.85, 20); drive.rotation.z = Math.PI / 2;
   box(bow, guard, 0.1, 0.3, 0.22, 0.02, 0.26, 0.2); box(bow, guard, 0.1, 0.3, 0.22, 0.02, 0.26, 1.7);
   cyl(bow, dark, 0.05, 0.05, 0.5, 0, 1.05, 0.95, 12).rotation.x = Math.PI / 2;               // lifting handle
   for (let i = 0; i < 4; i++) { cyl(g, steel, 0.07, 0.07, 0.9, -2.05 - i * 0.3, 0.72, 0, 14).rotation.x = Math.PI / 2; }
@@ -310,6 +459,22 @@ function buildSaw() {
   box(g, grey, 0.5, 0.42, 0.1, 1.2, 0.42, 0.66);
   for (let i = 0; i < 3; i++) { const b = cyl(g, i === 2 ? RED() : dark, 0.045, 0.045, 0.04, 1.06 + i * 0.14, 0.45, 0.72, 12); b.rotation.x = Math.PI / 2; }
   feet(g, [[-1.6, -0.5], [1.6, -0.5], [-1.6, 0.5], [1.6, 0.5]]);
+  // --- wheel covers, blade guide arms, tension wheel, down-feed cylinder, vise screw, coolant tank, console
+  for (const z of [0.05, 1.85]) { box(bow, body, 0.1, 0.74, 0.74, 0.3, 0.75, z); bolts(bow, steel, [[0.36, 1.04, z - 0.29], [0.36, 1.04, z + 0.29], [0.36, 0.46, z - 0.29], [0.36, 0.46, z + 0.29]], 'x', 0.025); box(bow, dark, 0.03, 0.2, 0.05, 0.36, 0.75, z); }
+  for (const z of [0.55, 1.35]) { box(bow, dark, 0.09, 0.5, 0.1, 0.04, 0.42, z); box(bow, steel, 0.11, 0.1, 0.13, 0.04, 0.17, z); cyl(bow, steel, 0.035, 0.035, 0.05, 0.1, 0.24, z, 10).rotation.z = Math.PI / 2; }
+  handwheel(bow, 0.17, 0, 0.75, 2.2); cyl(bow, steel, 0.03, 0.03, 0.16, 0, 0.75, 2.12, 10).rotation.x = Math.PI / 2;
+  cyl(bow, steel, 0.035, 0.035, 0.95, -0.28, 0.2, 1.7, 12);
+  cyl(g, dark, 0.07, 0.07, 0.62, -0.18, 1.04, 0.95, 16); box(g, dark, 0.2, 0.06, 0.2, -0.18, 0.74, 0.95);
+  pipe(g, dark, [[-0.18, 1.3, 0.95], [-0.5, 1.2, 0.8], [-0.8, 0.8, 0.7], [-0.9, 0.5, 0.67]], 0.018);
+  cyl(g, steel, 0.035, 0.035, 0.5, -0.3, 1.0, 0.62, 12).rotation.x = Math.PI / 2; handwheel(g, 0.14, -0.3, 1.0, 0.9);
+  box(g, grey, 0.8, 0.45, 0.5, -1.2, 0.225, -0.92); box(g, dark, 0.82, 0.03, 0.52, -1.2, 0.46, -0.92); motor(g, 0.09, 0.3, -1.0, 0.68, -0.92);
+  louvres(g, dark, 0.7, 0.3, 6, -1.0, 0.36, 0.66); box(g, dark, 0.012, 0.6, 0.02, -0.2, 0.36, 0.655); box(g, dark, 0.012, 0.6, 0.02, 0.7, 0.36, 0.655); box(g, steel, 0.2, 0.03, 0.04, 0.25, 0.5, 0.67);
+  stripe(g, 3.6, 0.06, 0.02, 0, 0.67, 0.66);
+  cyl(g, steel, 0.025, 0.025, 1.5, 1.2, 0.84, -0.45, 10).rotation.z = Math.PI / 2; box(g, RED(), 0.08, 0.3, 0.2, 1.85, 0.92, -0.35);
+  bolts(g, steel, [[-0.5, 1.26, -0.33], [-0.1, 1.26, -0.33], [-0.5, 1.26, 0.33], [-0.1, 1.26, 0.33]]);
+  pendant(g, 2.25, 1.5, 0.75, -0.55, ['CUT   042', 'FEED  35', 'BLADE 68'], 1.95, 0.6);
+  for (let i = 0; i < 3; i++) cyl(g, steel, 0.06, 0.06, 0.9, 2.0 + i * 0.3, 0.72, 0, 14).rotation.x = Math.PI / 2;
+  box(g, grey, 0.95, 0.06, 0.08, 2.3, 0.66, -0.47); box(g, grey, 0.95, 0.06, 0.08, 2.3, 0.66, 0.47); for (const z of [-0.47, 0.47]) box(g, grey, 0.07, 0.66, 0.07, 2.72, 0.33, z);
   return { g, bow, blade, blank, bar };
 }
 
@@ -318,7 +483,7 @@ function buildVibro() {
   const g = new THREE.Group();
   const grey = paint(MACHINE_GREY, 0.5); const pu = paint(0x2f6f8f, 0.6); const steel = metal(0xb4bcc5, 0.3);
   cyl(g, grey, 1.2, 1.35, 0.7, 0, 0.35, 0, 40);
-  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; cyl(g, steel, 0.09, 0.09, 0.3, Math.cos(a) * 1.25, 0.85, Math.sin(a) * 1.25, 10); }   // springs
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; spring(g, steel, 0.11, 0.34, Math.cos(a) * 1.25, 0.86, Math.sin(a) * 1.25, 4); cyl(g, grey, 0.15, 0.15, 0.03, Math.cos(a) * 1.25, 0.69, Math.sin(a) * 1.25, 14); }   // coil springs
   const bowl = new THREE.Group(); bowl.position.y = 1.0; g.add(bowl);
   const prof = [[0.3, 0.95], [0.62, 0.2], [0.8, 0.08], [1.45, 0.08], [1.7, 0.25], [1.82, 0.95], [1.9, 0.95], [1.9, 0], [0.3, 0]].map(([x, y]) => new THREE.Vector2(x, y));
   const shell = mesh(bowl, new THREE.LatheGeometry(prof, 56), pu); shell.material.side = THREE.DoubleSide;
@@ -332,6 +497,18 @@ function buildVibro() {
   hose(g, [-1.75, 0.68, 1.15], [-1.35, 1.95, 0.95], 9, 0x23272d, 0.035);
   box(g, grey, 0.56, 0.44, 0.1, 0.2, 0.36, 1.33);
   for (let i = 0; i < 3; i++) { const b = cyl(g, i === 2 ? RED() : i ? dkV : new THREE.MeshBasicMaterial({ color: 0x39d98a }), 0.045, 0.045, 0.04, 0.05 + i * 0.15, 0.4, 1.39, 12); b.rotation.x = Math.PI / 2; }
+  // --- bowl ribs and band bolts, discharge chute with screen and parts bin, hatch, drain, control cabinet
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; const r = box(bowl, pu, 0.08, 0.86, 0.07, Math.cos(a) * 1.92, 0.48, Math.sin(a) * 1.92); r.rotation.y = -a; cyl(bowl, steel, 0.03, 0.03, 0.05, Math.cos(a + 0.22) * 1.86, 1.0, Math.sin(a + 0.22) * 1.86, 6); }
+  const chute = new THREE.Group(); chute.position.set(2.25, 0.78, 0.2); chute.rotation.z = -0.32; bowl.add(chute);
+  box(chute, steel, 1.0, 0.03, 0.62, 0, 0, 0); box(chute, steel, 1.0, 0.14, 0.03, 0, 0.07, -0.31); box(chute, steel, 1.0, 0.14, 0.03, 0, 0.07, 0.31);
+  for (let i = 0; i < 9; i++) box(chute, dkV, 0.02, 0.02, 0.6, -0.4 + i * 0.1, 0.03, 0);
+  const blueV = paint(0x2c4f7a, 0.45);
+  for (const [w, h, d, x, y, z] of [[0.85, 0.05, 0.75, 3.05, 0.1, 0.2], [0.85, 0.5, 0.04, 3.05, 0.33, -0.17], [0.85, 0.5, 0.04, 3.05, 0.33, 0.57], [0.04, 0.5, 0.75, 2.63, 0.33, 0.2], [0.04, 0.5, 0.75, 3.47, 0.33, 0.2]]) box(g, blueV, w, h, d, x, y, z);
+  for (const [x, z, r] of [[2.9, 0.1, 0.3], [3.15, 0.3, 1.1], [3.0, 0.4, 2.0], [3.25, 0.05, 0.6]]) box(g, metal(0xdde1e6, 0.25), 0.3, 0.06, 0.18, x, 0.17, z).rotation.y = r;
+  box(g, dkV, 0.5, 0.34, 0.04, -0.75, 0.36, 1.1).rotation.y = -0.6; bolts(g, steel, [[-0.95, 0.5, 0.97], [-0.56, 0.5, 1.23], [-0.95, 0.22, 0.99], [-0.56, 0.22, 1.25]], 'z', 0.025);
+  pipe(g, dkV, [[1.0, 1.1, -1.75], [1.3, 0.6, -2.0], [1.6, 0.1, -2.2], [2.1, 0.06, -2.3]], 0.05);
+  box(g, grey, 0.7, 1.7, 0.45, -2.6, 0.85, -0.6); louvres(g, dkV, 0.5, 0.3, 5, -2.6, 0.35, -0.37); pendant(g, -2.6, 1.3, -0.36, 0, ['TIME 12:40', 'RPM  1450', 'DOSE  ON'], 0, 0.42);
+  pipe(g, paint(0x2a62e0, 0.5), [[-2.3, 1.0, -0.6], [-1.9, 1.6, -0.2], [-1.55, 2.0, 0.4]], 0.02);
   const N = 320;
   const media = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.085), paint(0xb9a98c, 0.85), N); media.castShadow = true; media.frustumCulled = false; bowl.add(media);
   const seeds = []; for (let i = 0; i < N; i++) seeds.push([Math.random() * 6.283, Math.random() * 6.283, 0.35 + Math.random() * 0.65, Math.random() * 6.283]);
@@ -385,6 +562,22 @@ function buildBrake() {
   box(g, dark, 0.34, 0.06, 0.42, 1.2, 0.03, 0.7); box(g, yel, 0.3, 0.12, 0.26, 1.2, 0.12, 0.62);
   box(g, yel, 0.07, 1.5, 0.07, 0.55, dieTop + 0.75, LEN / 2 + 0.12);
   box(g, dark, 0.9, 0.08, LEN + 0.2, 0, 0.04, 0);
+  // --- upper beam with oil tank and pump, tool clamps, sheet supports, back-gauge drives, cabinet, guards
+  box(g, body, 0.5, 0.95, LEN, -0.42, 2.95, 0); box(g, grey, 0.8, 0.4, 1.3, -0.45, 3.62, 0); motor(g, 0.14, 0.4, -0.45, 3.95, 0.3); cyl(g, dark, 0.06, 0.06, 0.1, -0.45, 3.87, -0.4, 12);
+  gauge(g, 0.09, -0.04, 3.62, 0.3, 'x');
+  for (const z of [-1.05, 1.05]) pipe(g, dark, [[-0.3, 3.5, z * 0.5], [-0.1, 3.7, z * 0.8], [0, 3.6, z]], 0.025);
+  for (let i = 0; i < 7; i++) { const z = -1.26 + i * 0.42; box(ram, dark, 0.27, 0.16, 0.3, 0, 0.5, z); cyl(ram, steel, 0.035, 0.035, 0.04, 0.14, 0.5, z, 6).rotation.z = Math.PI / 2; }
+  stripe(ram, 0.02, 0.09, LEN, 0.115, 1.3, 0); for (const z of [-1.4, 1.4]) box(ram, steel, 0.26, 1.0, 0.05, 0, 0.95, z);
+  for (const z of [-0.8, 0.8]) { box(g, dark, 0.75, 0.06, 0.1, 0.62, dieTop - 0.28, z); box(g, dark, 0.08, 0.5, 0.1, 0.3, dieTop - 0.5, z); for (const x of [0.45, 0.75, 0.95]) cyl(g, steel, 0.035, 0.035, 0.12, x, dieTop - 0.22, z, 10).rotation.x = Math.PI / 2; }
+  box(g, steel, 0.05, 0.05, LEN, 0.27, 0.95, 0);
+  for (const z of [-1.2, 1.2]) { box(g, steel, 0.9, 0.05, 0.06, -0.7, dieTop - 0.3, z); box(g, dark, 0.2, 0.16, 0.2, -1.15, dieTop - 0.2, z); }
+  motor(g, 0.08, 0.26, -1.15, dieTop - 0.25, 1.48, 'z');
+  for (const z of [-0.7, 0, 0.7]) { box(g, dark, 0.16, 0.12, 0.16, -1.15, dieTop - 0.02, z); }
+  box(g, grey, 0.9, 2.3, 0.5, -0.35, 1.15, -LEN / 2 - 0.55); louvres(g, dark, 0.6, 0.35, 6, -0.35, 0.45, -LEN / 2 - 0.3, 'z');
+  bolts(g, steel, [-1.2, -0.6, 0, 0.6, 1.2].map((z) => [0.26, 0.8, z]), 'x'); stripe(g, 0.02, 0.1, LEN, 0.26, 0.22, 0);
+  box(g, yel, 0.07, 1.5, 0.07, 0.55, dieTop + 0.75, -LEN / 2 + 0.05);
+  pipe(g, dark, [[1.2, 0.05, 0.5], [0.9, 0.03, 0.25], [0.5, 0.03, 0.2], [0.27, 0.1, 0.15]], 0.02);
+  bolts(g, steel, [[0.74, 3.0, -LEN / 2], [0.74, 0.4, -LEN / 2], [-0.74, 3.0, -LEN / 2], [-0.74, 0.4, -LEN / 2]], 'z');
   return { g, ram, sheet, halves, dieTop };
 }
 
