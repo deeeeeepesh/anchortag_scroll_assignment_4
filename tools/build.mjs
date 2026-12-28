@@ -244,7 +244,7 @@ const partCard = (R, [slug, name, blurb, w, h], i) => {
 };
 
 // photographs for the fly-through; positions are fixed so the layout is the same on every build
-const FLY_IMGS = ['stock/cnc-end-mill', 'stock/machinist-lathe', 'parts/rf-mf-enclosures-covers', 'stock/lathe-chuck', 'stock/cnc-milling-chips', 'parts/aluminium-extruded-heat-sinks', 'stock/handwheel', 'stock/machine-shop', 'parts/high-precision-electroplated-parts', 'stock/laser-head', 'stock/lathe-carriage', 'facility/cnc-machining-centre', 'stock/workshop-drawings', 'parts/brackets-clamps', 'stock/machine-lever', 'stock/drill-press-controls'];
+const FLY_IMGS = ['stock/cnc-end-mill', 'stock/brass-machined-parts', 'parts/rf-mf-enclosures-covers', 'stock/cnc-milling-coolant', 'stock/lathe-turning', 'parts/aluminium-extruded-heat-sinks', 'stock/cnc-machining-centre-stock', 'stock/drilling-coolant', 'parts/high-precision-electroplated-parts', 'stock/caliper-measurement', 'stock/cnc-milling-chips', 'stock/milling-machine', 'stock/cnc-tool-tip', 'parts/brackets-clamps', 'stock/lathe-chuck', 'stock/drilling-metal'];
 const flyCards = (R) => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const out = [];
@@ -427,11 +427,11 @@ ${cbox(R)}`,
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'manufacturing', path: 'manufacturing/', scene: 'process', preload: 'stock/sparks-line.webp',
+    id: 'manufacturing', path: 'manufacturing/', scene: 'process', preload: 'stock/cnc-milling-coolant.webp',
     title: 'Manufacturing - Progressive Industries',
     desc: 'Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. Raw material, CNC 4 & 5 axes machining, surface treatments, coatings and marking.',
     body: (R) => `${hero(R, {
-      sub: true, b: 0.95, img: 'stock/sparks-line.webp', alt: 'Sparks from abrasive grinding of a metal part', tag: 'Manufacturing',
+      sub: true, b: 0.95, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Manufacturing',
       h1: 'We contract manufacture customer specific parts.',
       btns: `<a class="btn btn--light" href="#raw-material">Follow a part through the shop ${arrow}</a>`,
       strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Processes', 'Eight stations, each<br>running in 3D as you scroll.']],
@@ -466,11 +466,11 @@ ${cbox(R)}`,
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'parts', path: 'parts-gallery/', scene: 'field', preload: 'stock/machine-detail.webp',
+    id: 'parts', path: 'parts-gallery/', scene: 'field', preload: 'stock/brass-machined-parts.webp',
     title: 'Parts Gallery - Progressive Industries',
     desc: 'Parts gallery: brackets and clamps, RF/MF enclosures and covers, aluminium extruded heat sinks, high precision electroplated parts, powder coated enclosures and printed panels.',
     body: (R) => `${hero(R, {
-      sub: true, img: 'stock/machine-detail.webp', alt: 'Close view of machined aluminium components in an assembly', tag: 'Parts gallery',
+      sub: true, b: 0.6, img: 'stock/brass-machined-parts.webp', alt: 'Rows of precision machined brass parts', tag: 'Parts gallery',
       h1: 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.',
       strip: [['Families', 'Six part families<br>shown below.'], ['Finish', 'Plated, powder coated,<br>printed and marked.'], ['Supply', 'Prototype to<br>production runs.']],
     })}
@@ -493,11 +493,11 @@ ${cbox(R)}`,
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'quality', path: 'quality/', scene: 'metrology', preload: 'stock/microscope-bench.webp',
+    id: 'quality', path: 'quality/', scene: 'metrology', preload: 'stock/caliper-measurement.webp',
     title: 'Quality - Progressive Industries',
     desc: 'Progressive Industries is committed to consistently deliver products that meet customer’s expectations, cost and delivery. ISO 9001:2015 quality management system certified by TÜV SÜD.',
     body: (R) => `${hero(R, {
-      sub: true, b: 0.9, img: 'stock/microscope-bench.webp', alt: 'Technician inspecting a small part under a bench microscope', tag: 'Quality policy',
+      sub: true, b: 0.9, img: 'stock/caliper-measurement.webp', alt: 'Digital micrometer measuring the thickness of a metal part', tag: 'Quality policy',
       h1: 'Committed to consistently deliver products that meet Customer’s expectations, cost and delivery.',
       strip: [['Certification', 'ISO 9001:2015<br>TÜV SÜD America Inc.'], ['Scope', 'Manufacture of machined metal and plastic components.'], ['Method', 'Monitoring product<br>realisation processes.']],
     })}
