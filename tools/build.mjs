@@ -269,7 +269,6 @@ const tlStep = ({ tag, title, text, see, opts, key, no, step }) => `
             <div class="tl__body">
               <p class="small">${text}</p>
               ${opts ? `<div class="opts" role="group" aria-label="${tag} options">${opts.map((o, i) => `<button type="button" data-opt="${key}" data-jump="${((i + 0.75) / opts.length).toFixed(3)}">${o}</button>`).join('')}</div>` : ''}
-              ${see ? `<p class="tl__see small"><span class="mono">In 3D</span>${see}</p>` : ''}
             </div>
             <div class="tl__foot"><span class="tl__no">${no}</span></div>
           </article>`;
@@ -314,7 +313,7 @@ ${GLANCE.map(([v, k]) => `        <div data-reveal><dt>${k}</dt><dd>${v}</dd></d
           <span class="tag" data-reveal>Manufacturing</span>
           <h2 class="h2" data-reveal>High-precision CNC machining and engineering solutions for global OEMs.</h2>
           <p class="small" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
-          <a class="btn" href="${R}manufacturing/" data-reveal>See every process in 3D ${arrow}</a>
+          <a class="btn" href="${R}manufacturing/" data-reveal>Manufacturing ${arrow}</a>
         </div>
         <div class="duo__side"><div class="rows x">
           ${capRows(R, false)}
@@ -431,7 +430,7 @@ ${cbox(R)}`,
     body: (R) => `${hero(R, {
       sub: true, b: 0.95, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Manufacturing',
       h1: 'We contract manufacture customer specific parts.',
-      btns: `<a class="btn btn--light" href="#raw-material">Follow a part through the shop ${arrow}</a>`,
+      btns: `<a class="btn btn--light" href="#raw-material">Our processes ${arrow}</a>`,
       strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Materials', 'Precision aluminium<br>and brass components']],
     })}
 
@@ -448,10 +447,6 @@ ${cbox(R)}`,
             ${li(['CNC 4 &amp; 5 Axes machining centres for precision milling and multi-face machining requirements.', '1 x CNC Turning Centre (Lathe) for precision turning operations.', 'Machining support for prototype, development and production quantities.', 'Process planning and fixture design supported by in-house engineering.', 'Manufacturing of components to customer drawings and specifications.'])}
           </ol>
         </div>
-      </div>
-      <div class="intro x" style="border-bottom:0;padding-top:clamp(50px,6vw,90px)">
-        <span class="tag" data-reveal>Follow a part through the shop</span>
-        <h2 class="h3" data-reveal>Eight processes, each running in 3D as you scroll.</h2>
       </div>
     </section>
 
@@ -518,7 +513,6 @@ ${cbox(R)}`,
         <h2 class="h2" data-reveal>100% inspection of all parts before shipping.</h2>
         <p class="small" data-reveal>We carry out 100% inspection of all parts before shipping, ensuring components meet applicable customer drawings and specifications. Our quality department is equipped with two Vision Measuring Machines (VMMs) for precision dimensional inspection and verification of manufactured components.</p>
       </div>
-      <p class="band__cap mono">3D · Vision measuring machine stepping from feature to feature</p>
     </section>
     <section class="solid" data-gl="rest">
       <div class="policy x">
