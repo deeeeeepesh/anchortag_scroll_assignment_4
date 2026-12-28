@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://progressiveindustries.in';
 const EMAIL = 'info@progindmfg.com';
-const PHONE = '+91-44-2262 3999';
+const PHONE = '+91 44-2262 3999';
 const TEL = '+914422623999';
 const VIDEO_ID = 'TKwL5NFN7g8';
 
@@ -60,12 +60,12 @@ const PARTS = [
   ['printed-panels', 'Printed Panels', 'Front panels with silk screen printing, laser marking and adhesive marking.', 574, 416],
 ];
 
-// The five capability groups, worded as on the company's existing site.
+// The five capability groups of the company's site, updated from the company profile.
 const CAPS = [
   ['raw', 'raw-material', 'Raw Material', 'Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.'],
-  ['mill', 'machining', 'Machining', 'CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.'],
-  ['treat', 'surface-treatments', 'Surface Treatments', 'Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.'],
-  ['coat', 'surface-coatings', 'Surface Coatings', 'Gold, Silver, Tri-metal, Nickel, Anodizing'],
+  ['mill', 'machining', 'Machining', '3-axis &amp; 3+1-axis VMC machining, CNC turning, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.'],
+  ['treat', 'surface-treatments', 'Surface Treatments', 'Conversion coatings, Powder coating, Painting, Bead Blasting, Hair Brush finish.'],
+  ['coat', 'surface-coatings', 'Surface Coatings', 'Gold plating, Silver plating, Tri-metal, Nickel, Aluminium anodizing.'],
   ['mark', 'surface-marking', 'Surface Marking', 'Silk Screen Printing, Laser Marking, Adhesive Marking.'],
 ];
 
@@ -73,34 +73,36 @@ const CAPS = [
 // key = scene state, see = what the 3D shows (the scroll drives it), opts = variants stepped through while scrolling
 const PROCS = [
   { key: 'raw', id: 'raw-material', group: 'Raw Material', short: 'Raw material', title: 'Extrusions &amp; rolled sections', text: 'Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.', see: 'Bar stock from the rack is sawn into blanks.', len: 220 },
-  { key: 'mill', id: 'machining', group: 'Machining', short: 'CNC machining', title: 'CNC 4 &amp; 5 axes machining', text: 'CNC 4 &amp; 5 Axes Machining of customer specific parts, prototype to production runs.', see: 'The end mill roughs each cavity pocket in step-downs.', len: 300 },
+  { key: 'mill', id: 'machining', group: 'Machining', short: 'CNC machining', title: 'Precision CNC machining', text: '3-axis and 3+1-axis Vertical Machining Centres (VMCs) machine precision aluminium and brass components, including parts that require multi-face machining.', see: 'The end mill roughs each cavity pocket in step-downs.', len: 300 },
   { key: 'drill', id: 'drilling-tapping', group: 'Machining', short: 'Drilling, tapping', title: 'Drilling, tapping', text: 'Drilling and Tapping on the machining centre.', see: 'The cover screw holes are drilled one by one.', len: 240 },
   { key: 'vibro', id: 'de-burring-polishing', group: 'Machining', short: 'De-burring, polishing', title: 'De-burring, vibro polishing, abrasive grinding', text: 'De-burring, Vibro polishing, Abrasive grinding.', see: 'Parts tumble with ceramic media in a vibratory bowl and come out bright.', len: 220 },
   { key: 'bend', id: 'sheet-metal', group: 'Machining', short: 'Sheet metal', title: 'Sheet metal processing', text: 'Sheet metal processing, profile machining, bending, riveting inserts.', see: 'A press brake bends the sheet over the V-die.', len: 220 },
-  { key: 'treat', id: 'surface-treatments', group: 'Surface Treatments', short: 'Surface treatments', title: 'Surface treatments', text: 'Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish.', see: 'The part turns on the conveyor hook and takes each finish in turn.', len: 300, opts: ['Conversion coatings', 'Powder Coat Painting', 'Bead Blasting', 'Hair Brush finish'] },
-  { key: 'coat', id: 'surface-coatings', group: 'Surface Coatings', short: 'Surface coatings', title: 'Surface coatings', text: 'Gold, Silver, Tri-metal, Nickel, Anodizing', see: 'The hoist dips the rack in the plating tank, once per coating.', len: 340, opts: ['Gold', 'Silver', 'Tri-metal', 'Nickel', 'Anodizing'] },
-  { key: 'mark', id: 'surface-marking', group: 'Surface Marking', short: 'Surface marking', title: 'Surface marking', text: 'Silk Screen Printing, Laser Marking, Adhesive Marking.', see: 'The laser writes the marking across the cover.', len: 240 },
+  { key: 'treat', id: 'surface-treatments', group: 'Surface Treatments', short: 'Surface treatments', title: 'Surface treatments', text: 'Conversion coatings, Powder coating, Painting, Bead Blasting, Hair Brush finish.', see: 'The part turns on the conveyor hook and takes each finish in turn.', len: 300, opts: ['Conversion coatings', 'Powder coating', 'Bead Blasting', 'Hair Brush finish'] },
+  { key: 'coat', id: 'surface-coatings', group: 'Surface Coatings', short: 'Surface coatings', title: 'Surface coatings', text: 'Gold plating, Silver plating, Tri-metal, Nickel, Aluminium anodizing.', see: 'The hoist dips the rack in the plating tank, once per coating.', len: 340, opts: ['Gold', 'Silver', 'Tri-metal', 'Nickel', 'Anodizing'] },
+  { key: 'mark', id: 'surface-marking', group: 'Surface Marking', short: 'Surface marking', title: 'Surface marking', text: 'Printing &amp; marking: Silk Screen Printing, Laser Marking, Adhesive Marking.', see: 'The laser writes the marking across the cover.', len: 240 },
 ];
 
-// The four "about" texts of the existing site; shown on the home page around the 3D assembly.
-const STORY = [
-  ['In-house capability', 'In-house technical capability', 'Promoted by technical entrepreneur with machine building experience, has given us in-house technical capability in process engineering, fixture design, supported by CAD &amp; CAM soft skills.'],
-  ['Full service', 'Full service for product realization', 'We offer full service for product realization, raw material development, machining, post processing, surface coating, surface plating, painting, printing &amp; marking to giving our customers quality commitment and cost effectiveness.'],
-  ['Prototype to production', 'Prototype to production', 'We support prototype to production quantity supply and assist our customers in value engineering to improve manufacturability and cost effectiveness.'],
-  ['Organization', 'A robust organization', 'We have a robust organization headed by technocrats, engineers, technicians and skilled members working to maintain sustained growth over the years, with focus to supply world class products and services.'],
+// Company profile: the six steps from a drawing to production supply (home page, around the 3D assembly).
+const STEPS = [
+  ['Requirement review', 'Understand customer drawings, material, application and quality requirements.'],
+  ['Material development', 'Support raw material selection, development and sourcing.'],
+  ['Engineering preparation', 'Develop manufacturing processes, CAD/CAM support and fixtures.'],
+  ['Prototype and machining', 'Produce prototype components and support production machining.'],
+  ['Finishing and inspection', 'Coordinate surface finishing and inspect all parts before shipment.'],
+  ['Production supply', 'Support production quantity requirements and ongoing value engineering.'],
 ];
 
-// Questions answered only with statements from the company's existing site.
-const FAQ = [
-  ['Which parts do you manufacture?', 'We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.'],
-  ['Which raw materials do you work with?', 'Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.'],
-  ['Which machining processes are available?', 'CNC 4 &amp; 5 Axes Machining, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.'],
-  ['Which surface treatments, coatings and markings do you offer?', 'Surface treatments: Conversion coatings, Powder Coat Painting, Bead Blasting, Hair Brush finish. Surface coatings: Gold, Silver, Tri-metal, Nickel, Anodizing. Surface marking: Silk Screen Printing, Laser Marking, Adhesive Marking.'],
-  ['Do you supply prototypes as well as production quantities?', 'We support prototype to production quantity supply and assist our customers in value engineering to improve manufacturability and cost effectiveness.'],
-  ['Which industries do you serve?', 'We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.'],
-  ['Is your quality management system certified?', 'Yes. Our quality management system is certified to ISO 9001:2015 by TÜV SÜD America Inc. for the manufacture of machined metal and plastic components.'],
-  ['How do I request a quote?', `Send your enquiry with the Get a Quote form on the contact page, by email to ${EMAIL} or by phone on ${PHONE}.`],
+// Company profile: about texts (about page).
+const ABOUT = [
+  ['Technical foundation', 'Process engineering, fixture design and CAD/CAM', 'Promoted by a technical entrepreneur with machine-building experience, the company has developed strong in-house capabilities in process engineering, fixture design and CAD/CAM-supported manufacturing. This technical foundation enables us to understand component requirements, develop practical manufacturing processes and support customers from early-stage prototypes through production quantities.'],
+  ['Integrated service', 'Integrated product-realisation service', 'We offer an integrated product-realisation service covering raw material development, precision machining, post-processing, surface coating, plating, painting, printing and marking. Our approach is centred on quality, cost effectiveness and dependable customer support.'],
+  ['Design support', 'Optimized designs and processes', 'We work closely with customers to optimize component designs and manufacturing processes, improving manufacturability, production efficiency and cost effectiveness while maintaining required quality and specifications.'],
+  ['Our positioning', 'Prototype development to production', 'Delivering high-precision CNC machining and engineering solutions, combining advanced manufacturing capabilities and product development expertise to support global OEMs from prototype development to production.'],
 ];
+
+const GLANCE = [['22 years', 'Manufacturing experience'], ['10 engineers', 'NPD team'], ['100%', 'Parts inspected before dispatch'], ['3-axis &amp; 3+1-axis', 'VMC machining capabilities'], ['2 x VMMs', 'Precision dimensional inspection'], ['Prototype to production', 'Flexible supply support']];
+const ADDRESS = 'Unit 44 &amp; 45, SDF III, Phase II,<br>MEPZ, Tambaram,<br>Chennai, Tamil Nadu – 600045, India.';
+const li = (items) => items.map((t, i) => `<li data-reveal><i>0${i + 1}</i>${t}</li>`).join('\n            ');
 
 function layout({ id, path, title, desc, scene, body, preload }) {
   const R = path ? '../' : '';
@@ -112,8 +114,8 @@ function layout({ id, path, title, desc, scene, body, preload }) {
   const foot = [['', 'Home'], ...NAV.map(([, p, l]) => [p, l]), ['contact-us/', 'Contact us']].map(([p, label]) => `<li><a href="${R}${p || (R ? '' : './')}">${label}</a></li>`).join('');
   const ld = {
     '@context': 'https://schema.org', '@type': 'Organization', name: 'Progressive Industries', url: SITE,
-    logo: `${SITE}/assets/img/logo.svg`, email: EMAIL, telephone: PHONE, foundingDate: '1999',
-    address: { '@type': 'PostalAddress', streetAddress: 'Unit 44-45, SDF-3, MEPZ-SEZ, Tambaram', addressLocality: 'Chennai', postalCode: '600045', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+    logo: `${SITE}/assets/img/logo.svg`, email: EMAIL, telephone: PHONE,
+    address: { '@type': 'PostalAddress', streetAddress: 'Unit 44 & 45, SDF III, Phase II, MEPZ, Tambaram', addressLocality: 'Chennai', postalCode: '600045', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   };
   return `<!DOCTYPE html>
 <html lang="en">
@@ -123,7 +125,7 @@ function layout({ id, path, title, desc, scene, body, preload }) {
   <title>${title}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#0f0f0f">
+  <meta name="theme-color" content="#022f6e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="${esc(title)}">
@@ -132,7 +134,7 @@ function layout({ id, path, title, desc, scene, body, preload }) {
   <meta property="og:image" content="${SITE}/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="${R}assets/img/favicon.png">
-  <link rel="preload" href="${R}assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>${preload ? `\n  <link rel="preload" href="${R}assets/img/${preload}" as="image" fetchpriority="high">` : ''}
+  <link rel="preload" href="${R}assets/fonts/noto-sans-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${preload ? `\n  <link rel="preload" href="${R}assets/img/${preload}" as="image" fetchpriority="high">` : ''}
   <link rel="stylesheet" href="${R}assets/css/main.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"${R || './'}assets/vendor/three/build/three.module.min.js","three/addons/":"${R || './'}assets/vendor/three/jsm/"}}</script>
@@ -168,24 +170,24 @@ ${body(R)}
 
   <footer class="foot" data-dark>
     <div class="foot__top">
-      <p class="h2 foot__big">Manufacturer of precision machined components and products.</p>
+      <p class="h2 foot__big">Precision engineering &amp; manufacturing.</p>
       <a class="btn btn--light" href="${R}contact-us/">Get a quote ${arrow}</a>
     </div>
     <div class="foot__grid">
       <div>
-        <h4>[Reach us]</h4>
-        <p>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
+        <h4>Reach us</h4>
+        <p>Progressive Industries<br>${ADDRESS}</p>
       </div>
       <div>
-        <h4>[Contact info]</h4>
-        <p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a><br>Phone No: <a href="tel:${TEL}">${PHONE}</a><br>Website: www.progressiveindustries.in</p>
+        <h4>Business enquiries</h4>
+        <p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a><br>Phone: <a href="tel:${TEL}">${PHONE}</a><br>Website: www.progressiveindustries.in</p>
       </div>
       <div>
-        <h4>[Information]</h4>
+        <h4>Information</h4>
         <ul>${foot}</ul>
       </div>
       <div>
-        <h4>[Certification]</h4>
+        <h4>Certification</h4>
         <div class="foot__iso"><img src="${R}assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001" loading="lazy"><p>ISO 9001:2015<br>TÜV SÜD</p></div>
       </div>
     </div>
@@ -209,7 +211,7 @@ const hero = (R, { img, alt, tag, h1, btns = '', strip, sub, b }) => `
         ${btns ? `<div class="hero__btns">${btns}</div>` : ''}
       </div>
       <div class="hero__strip x">
-${strip.map(([k, v]) => `        <div><span class="mono">[${k}]</span><p class="mono">${v}</p></div>`).join('\n')}
+${strip.map(([k, v]) => `        <div><span class="mono">${k}</span><p>${v}</p></div>`).join('\n')}
       </div>
     </section>`;
 
@@ -235,7 +237,7 @@ const partCard = (R, [slug, name, blurb, w, h], i) => {
   const q = `${R}contact-us/?part=${encodeURIComponent(name.replace(/&amp;/g, '&'))}`;
   return `
         <article class="part" data-reveal>
-          <div class="part__top mono"><span>[Part family]</span><span>0${i + 1}</span></div>
+          <div class="part__top mono"><span>Part family</span><span>0${i + 1}</span></div>
           <a class="part__img" href="${q}" aria-label="${name}"><img src="${R}assets/img/parts/${slug}.webp" width="${w}" height="${h}" alt="${name} manufactured by Progressive Industries" loading="lazy"></a>
           <h3>${name}</h3>
           <p class="small">${blurb}</p>
@@ -264,7 +266,7 @@ const tlStep = ({ tag, title, text, see, opts, key, no, step }) => `
             <div class="tl__body">
               <p class="small">${text}</p>
               ${opts ? `<div class="opts" role="group" aria-label="${tag} options">${opts.map((o, i) => `<button type="button" data-opt="${key}" data-jump="${((i + 0.75) / opts.length).toFixed(3)}">${o}</button>`).join('')}</div>` : ''}
-              ${see ? `<p class="tl__see small"><span class="mono">[In 3D]</span>${see}</p>` : ''}
+              ${see ? `<p class="tl__see small"><span class="mono">In 3D</span>${see}</p>` : ''}
             </div>
             <div class="tl__foot"><span class="tl__no">${no}</span></div>
           </article>`;
@@ -274,13 +276,13 @@ const tlStep = ({ tag, title, text, see, opts, key, no, step }) => `
 const pages = [
   {
     id: 'home', path: '', scene: 'home', preload: 'stock/cnc-milling.webp',
-    title: 'Progressive Industries - Manufacturer of precision machined components and products',
-    desc: 'Precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation and LED lighting. CNC machining, surface treatments, plating and marking from Chennai, India.',
+    title: 'Progressive Industries - Precision engineering & manufacturing',
+    desc: 'Precision parts manufacturing company with over 22 years of experience, supplying CNC machined components to international customers in wireless communication, automation and LED lighting. Chennai, India.',
     body: (R) => `${hero(R, {
-      img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: 'Since 1999', b: 0.85,
-      h1: 'Precision machined<br>components &amp; products.',
+      img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: '22 years of manufacturing experience', b: 0.85,
+      h1: 'Precision engineering<br>&amp; manufacturing.',
       btns: `<a class="btn btn--light" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}parts-gallery/">Parts gallery ${arrow}</a>`,
-      strip: [['Certification', 'ISO 9001:2015<br>TÜV SÜD'], ['Capabilities', 'CNC 4 &amp; 5 axes machining<br>Surface coatings &amp; marking'], ['Experience', 'Precision parts<br>manufacturing since 1999.']],
+      strip: [['Machining', '3-axis &amp; 3+1-axis<br>VMC machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
     })}
 
     <section class="fly solid" data-gl="rest" data-pin aria-label="About Progressive Industries">
@@ -289,11 +291,17 @@ const pages = [
           ${flyCards(R)}
         </div>
         <div class="fly__t">
-          <p class="cur" data-step>We are into precision parts manufacturing since 1999,</p>
-          <p data-step>focused on exports to US industries involved in wireless communication, automation, LED lighting.</p>
-          <p data-step>Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
+          <p class="cur" data-step>A precision parts manufacturing company with over 22 years of experience,</p>
+          <p data-step>supplying components to international customers in wireless communication, automation and LED lighting,</p>
+          <p data-step>from early-stage prototypes through production quantities.</p>
         </div>
       </div>
+    </section>
+
+    <section class="solid" data-gl="rest" aria-label="At a glance">
+      <dl class="glance x">
+${GLANCE.map(([v, k]) => `        <div data-reveal><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
+      </dl>
     </section>
 
     <section class="solid" data-gl="rest" id="manufacturing">
@@ -301,7 +309,8 @@ const pages = [
       <div class="duo x">
         <div class="duo__main">
           <span class="tag" data-reveal>Manufacturing</span>
-          <h2 class="h2" data-reveal>We contract manufacture customer specific parts. To support development and supply, prototype to production runs.</h2>
+          <h2 class="h2" data-reveal>High-precision CNC machining and engineering solutions for global OEMs.</h2>
+          <p class="small" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
           <a class="btn" href="${R}manufacturing/" data-reveal>See every process in 3D ${arrow}</a>
         </div>
         <div class="duo__side"><div class="rows x">
@@ -310,15 +319,14 @@ const pages = [
       </div>
     </section>
 
-    <section class="tl" id="story" data-gl="story" data-pin style="--len:440" aria-label="How we work">
+    <section class="tl" id="story" data-gl="story" data-pin style="--len:520" aria-label="From prototype to production">
       <div class="tl__pin">
         <div class="tl__view">
           <ol class="tl__list">
-${STORY.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"' : ''}><i>0${i + 1}</i>${short}</li>`).join('\n')}
+${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"' : ''}><i>0${i + 1}</i>${short}</li>`).join('\n')}
           </ol>
-          <span class="mono" style="font-size:11px;color:var(--grey)">[Scroll] The assembly opens into its machined parts</span>
         </div>
-        <div class="tl__text x">${STORY.map(([, title, text], i) => tlStep({ tag: 'About us', title, text, no: `0${i + 1}`, step: i })).join('')}
+        <div class="tl__text x">${STEPS.map(([title, text], i) => tlStep({ tag: 'From prototype to production', title, text, no: `0${i + 1}`, step: i })).join('')}
           <div class="meter" aria-hidden="true"><i></i></div>
         </div>
       </div>
@@ -334,7 +342,7 @@ ${STORY.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
       <div class="duo x">
         <div class="duo__main">
           <span class="tag" data-reveal>Parts gallery</span>
-          <h2 class="h2" data-reveal>Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks. Machined, finished, plated and marked.</h2>
+          <h2 class="h2" data-reveal>Components made to customer drawings and specifications.</h2>
           <a class="btn" href="${R}parts-gallery/" data-reveal>Parts gallery ${arrow}</a>
         </div>
         <div class="duo__side"><div class="rows x">
@@ -346,80 +354,69 @@ ${STORY.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
     <section class="sec solid" data-gl="rest" id="quality">
       <div class="sys x">
         <div class="sys__main">
-          <span class="tag" data-reveal>Quality</span>
-          <h2 class="h2" data-reveal>Progressive Industries is committed to consistently deliver products that meet Customer’s expectations, cost and delivery.</h2>
+          <span class="tag" data-reveal>Quality &amp; engineering</span>
+          <h2 class="h2" data-reveal>Quality is an integral part of our manufacturing process.</h2>
           <a class="btn" href="${R}quality/" data-reveal>Quality ${arrow}</a>
         </div>
         <div>
-          <div class="sys__g"><div>${ICON.cad}<b>In-house capability</b></div><ul><li>Process engineering</li><li>Fixture design</li><li>CAD &amp; CAM soft skills</li><li>Machine building experience</li></ul></div>
-          <div class="sys__g"><div>${ICON.check}<b>Certified quality</b></div><ul><li>ISO 9001:2015</li><li>TÜV SÜD America Inc.</li><li>Quality Management Systems</li><li>Continual improvement</li></ul></div>
-          <div class="sys__g"><div>${ICON.scale}<b>Prototype to production</b></div><ul><li>Prototype quantities</li><li>Production quantity supply</li><li>Value engineering</li><li>Manufacturability and cost effectiveness</li></ul></div>
-          <div class="sys__g"><div>${ICON.team}<b>Full service</b></div><ul><li>Raw material development</li><li>Machining, post processing</li><li>Surface coating, surface plating</li><li>Painting, printing &amp; marking</li></ul></div>
+          <div class="sys__g"><div>${ICON.check}<b>Quality assurance</b></div><ul><li>100% inspection before dispatch</li><li>Two Vision Measuring Machines</li><li>ISO 9001:2015, TÜV SÜD</li></ul></div>
+          <div class="sys__g"><div>${ICON.cad}<b>Engineering</b></div><ul><li>NPD team of 10 engineers</li><li>CAD/CAM and CNC programming</li><li>Fixture design</li></ul></div>
+          <div class="sys__g"><div>${ICON.mill}<b>Machining</b></div><ul><li>4 x 3-axis VMCs</li><li>6 x 3+1-axis VMCs</li><li>1 x CNC Turning Centre</li></ul></div>
+          <div class="sys__g"><div>${ICON.coat}<b>Finishing</b></div><ul><li>Gold and silver plating</li><li>Anodizing, powder coating, painting</li><li>Printing &amp; marking</li></ul></div>
         </div>
       </div>
     </section>
-${cbox(R)}
-
-    <section class="sec solid" data-gl="rest" aria-label="Part families">
-      <div class="mq__head"><span class="tag">What we make</span></div>
-      <div class="mq"><div class="mq__track">
-${[0, 1].map((k) => PARTS.map(([slug, name, , w, h], i) => `        <a class="pc" href="${R}parts-gallery/"${k ? ' aria-hidden="true" tabindex="-1"' : ''}><div class="pc__img"><img src="${R}assets/img/parts/${slug}.webp" width="${w}" height="${h}" alt="${k ? '' : name}" loading="lazy"></div><div class="pc__foot"><h3>${name}</h3><span class="mono">0${i + 1}</span></div></a>`).join('\n')).join('\n')}
-      </div></div>
-    </section>
-
-    <section class="sec solid" data-gl="rest" id="faq">
-      <div class="faq x">
-        <div class="faq__main"><span class="tag" data-reveal>FAQ</span><h2 class="h3" data-reveal>Questions?<br>Here are the answers.</h2></div>
-        <div class="faq__list">
-${FAQ.map(([q, a]) => `          <details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('\n')}
-        </div>
-      </div>
-    </section>`,
+${cbox(R)}`,
   },
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'about', path: 'about-us/', scene: 'about', preload: 'facility/cnc-machine-shop.webp',
+    id: 'about', path: 'about-us/', scene: '', preload: 'facility/cnc-machine-shop.webp',
     title: 'About Us - Progressive Industries',
-    desc: 'Progressive Industries has been manufacturing precision parts since 1999, offering full service product realization from raw material development to machining, plating, painting, printing and marking.',
+    desc: 'Progressive Industries is a precision parts manufacturing company with over 22 years of experience, offering an integrated product-realisation service from raw material development to machining, plating, painting, printing and marking.',
     body: (R) => `${hero(R, {
       sub: true, img: 'facility/cnc-machine-shop.webp', alt: 'CNC machining centres on the Progressive Industries shop floor', tag: 'About us',
-      h1: 'Manufacturer of precision machined components and products.',
-      strip: [['Since', 'Precision parts<br>manufacturing since 1999.'], ['Markets', 'Wireless communication<br>Automation, LED lighting'], ['Location', 'MEPZ-SEZ, Tambaram<br>Chennai, India']],
+      h1: 'About Progressive Industries.',
+      strip: [['Experience', 'Over 22 years of<br>manufacturing experience'], ['Markets', 'Wireless communication,<br>automation, LED lighting'], ['Location', 'MEPZ, Tambaram,<br>Chennai, India']],
     })}
 
-    <section class="solid" data-gl="rest">
+    <section class="solid">
       <div class="intro x">
         <span class="tag" data-reveal>Progressive Industries</span>
-        <h2 class="h2" data-reveal>We are into precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation, LED lighting.</h2>
+        <h2 class="h2" data-reveal>A precision parts manufacturing company with over 22 years of experience, focused on supplying components to international customers, particularly businesses in the United States operating in wireless communication, automation and LED lighting.</h2>
       </div>
       <div class="cells x">
-${STORY.map(([short, title, text], i) => `        <article class="cell" data-reveal><span class="mono">[0${i + 1}] ${short}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
+${ABOUT.map(([short, title, text], i) => `        <article class="cell" data-reveal><span class="mono">0${i + 1} · ${short}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
       </div>
-    </section>
-
-    <section class="band x" data-gl="hero" aria-label="Full service product realization">
-      <div class="band__text">
-        <span class="tag" data-reveal>Product realization</span>
-        <h2 class="h2" data-reveal>From raw material to a finished, marked assembly.</h2>
-        <p class="small" data-reveal>We offer full service for product realization, raw material development, machining, post processing, surface coating, surface plating, painting, printing &amp; marking to giving our customers quality commitment and cost effectiveness.</p>
-        <a class="btn" href="${R}manufacturing/" data-reveal>Manufacturing ${arrow}</a>
-      </div>
-      <p class="band__cap mono">[3D] Illustrative filter body, exploded view</p>
-    </section>
-    <section class="solid" data-gl="rest">
-      <ol class="flow" aria-label="Full service product realization steps">
-        ${['Raw material development', 'Machining', 'Post processing', 'Surface coating', 'Surface plating', 'Painting', 'Printing', 'Marking'].map((s, i) => `<li><i>0${i + 1}</i>${s}</li>`).join('')}
+      <ol class="flow" aria-label="Integrated product-realisation service">
+        ${['Raw material development', 'Precision machining', 'Post-processing', 'Surface coating', 'Plating', 'Painting', 'Printing', 'Marking'].map((s, i) => `<li><i>0${i + 1}</i>${s}</li>`).join('')}
       </ol>
+
+      <div class="policy x" id="engineering">
+        <div class="policy__main">
+          <span class="tag" data-reveal>Engineering &amp; product development</span>
+          <h2 class="h2" data-reveal>Engineering strength that supports manufacturing.</h2>
+          <p class="small" data-reveal>Our New Product Development (NPD) team consists of 10 engineers who work closely with customers to transform engineering drawings into precision-manufactured components. From evaluating manufacturing feasibility to CNC programming, fixture development and machining, our team manages the technical process to ensure components meet customer specifications.</p>
+          <div class="badge" data-reveal><div><b>Internationally qualified engineering team</b><span class="small">Four members of our NPD team have completed master's degrees abroad in countries including the UK, USA and Canada.</span></div></div>
+        </div>
+        <div>
+          <p class="commits__head mono">NPD and technical capabilities</p>
+          <ol class="commits">
+            ${li(['Review of customer drawings and manufacturing requirements.', 'CAD/CAM support for machining preparation.', 'Process engineering and manufacturing route development.', 'Fixture design and process improvement.', 'Prototype development and production readiness support.', 'Value engineering to improve manufacturability and cost effectiveness.'])}
+          </ol>
+        </div>
+      </div>
+
       <div class="intro x" style="border-bottom:0">
-        <span class="tag" data-reveal>Inside the facility</span>
-        <h2 class="h2" data-reveal>Technocrats, engineers, technicians and skilled members, with focus to supply world class products and services.</h2>
+        <span class="tag" data-reveal>Operations and management support</span>
+        <h2 class="h2" data-reveal>Engineers, technicians and skilled manufacturing personnel working towards consistent delivery, operational discipline and sustained customer relationships.</h2>
+        <p class="small" data-reveal style="max-width:62ch">Our operations are supported by two MBA-qualified employees, one of whom has also completed his MBA in the UK, complementing the technical team with management and business operations capabilities.</p>
       </div>
       <div class="figs">
-        ${fig(R, 'facility/cnc-machining-centre.webp', 1400, 1050, 'CNC machining centre used at Progressive Industries', '[01]', 'CNC machining centre')}
-        ${fig(R, 'facility/cad-cam-engineering.webp', 1600, 557, 'Engineer programming a part in CAD/CAM software', '[02]', 'CAD &amp; CAM')}
-        ${fig(R, 'stock/cnc-control.webp', 1920, 1280, 'Tool path on the touch screen of a CNC control', '[03]', 'Process engineering')}
-        ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting plated parts under a microscope', '[04]', 'Inspection')}
+        ${fig(R, 'facility/cnc-machining-centre.webp', 1400, 1050, 'CNC machining centre used at Progressive Industries', '01', 'CNC machining centre')}
+        ${fig(R, 'facility/cad-cam-engineering.webp', 1600, 557, 'Engineer programming a part in CAD/CAM software', '02', 'CAD/CAM')}
+        ${fig(R, 'stock/cnc-control.webp', 1920, 1280, 'Tool path on the touch screen of a CNC control', '03', 'CNC programming')}
+        ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting plated parts under a microscope', '04', 'Inspection')}
       </div>
     </section>
 ${cbox(R)}`,
@@ -429,13 +426,33 @@ ${cbox(R)}`,
   {
     id: 'manufacturing', path: 'manufacturing/', scene: 'process', preload: 'stock/cnc-milling-coolant.webp',
     title: 'Manufacturing - Progressive Industries',
-    desc: 'Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. Raw material, CNC 4 & 5 axes machining, surface treatments, coatings and marking.',
+    desc: 'Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. 3-axis and 3+1-axis VMC machining, CNC turning, plating, anodizing, powder coating, printing and marking.',
     body: (R) => `${hero(R, {
       sub: true, b: 0.95, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Manufacturing',
       h1: 'We contract manufacture customer specific parts.',
       btns: `<a class="btn btn--light" href="#raw-material">Follow a part through the shop ${arrow}</a>`,
-      strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Processes', 'Eight stations, each<br>running in 3D as you scroll.']],
+      strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Machines', '4 x 3-axis VMCs<br>6 x 3+1-axis VMCs<br>1 x CNC Turning Centre']],
     })}
+
+    <section class="solid" data-gl="rest">
+      <div class="policy x" style="border-top:0">
+        <div class="policy__main">
+          <span class="tag" data-reveal>Manufacturing capabilities</span>
+          <h2 class="h2" data-reveal>Precision CNC machining.</h2>
+          <p class="small" data-reveal>Our manufacturing facility is equipped with multiple 3-axis and 3+1-axis Vertical Machining Centres (VMCs). These capabilities support the machining of precision aluminium and brass components, including parts that require multi-face machining and carefully controlled manufacturing processes.</p>
+        </div>
+        <div>
+          <p class="commits__head mono">Machining capabilities</p>
+          <ol class="commits">
+            ${li(['4 x 3-axis VMCs for precision milling operations.', '6 x 3+1-axis VMCs for multi-face machining requirements.', '1 x CNC Turning Centre (Lathe) for precision turning operations.', 'Machining support for prototype, development and production quantities.', 'Process planning and fixture design supported by in-house engineering.', 'Manufacturing of components to customer drawings and specifications.'])}
+          </ol>
+        </div>
+      </div>
+      <div class="intro x" style="border-bottom:0;padding-top:clamp(50px,6vw,90px)">
+        <span class="tag" data-reveal>Follow a part through the shop</span>
+        <h2 class="h3" data-reveal>Eight processes, each running in 3D as you scroll.</h2>
+      </div>
+    </section>
 
     <div class="stages">
 ${PROCS.map((p, i) => `      <section class="tl" id="${p.id}" data-gl="${p.key}" data-pin style="--len:${p.len}">
@@ -457,35 +474,30 @@ ${PROCS.map((q, j) => `              <li><a href="#${q.id}"${j === i ? ' class="
         <div class="ctab__head">
           <span class="tag" data-reveal>Capabilities</span>
           <h2 class="h2" data-reveal>Materials, processes and finishes at a glance.</h2>
+          <p class="small" data-reveal>We support a range of post-production finishing requirements to help customers receive components closer to their final application requirements.</p>
         </div>
 ${CAPS.map(([k, slug, name, text]) => `        <a class="ctab__row" href="#${slug}"><h3 class="h3">${name}</h3><p class="small">${text}</p><div class="ctab__ico">${ISO[k]}</div></a>`).join('\n')}
       </div>
+      <ol class="flow flow--6" aria-label="Surface finishing and post-production services">
+        ${['Gold plating', 'Silver plating', 'Aluminium anodizing', 'Powder coating', 'Painting', 'Printing &amp; marking'].map((s, i) => `<li><i>0${i + 1}</i>${s}</li>`).join('')}
+      </ol>
     </section>
 ${cbox(R)}`,
   },
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'parts', path: 'parts-gallery/', scene: 'field', preload: 'stock/brass-machined-parts.webp',
+    id: 'parts', path: 'parts-gallery/', scene: '', preload: 'stock/brass-machined-parts.webp',
     title: 'Parts Gallery - Progressive Industries',
     desc: 'Parts gallery: brackets and clamps, RF/MF enclosures and covers, aluminium extruded heat sinks, high precision electroplated parts, powder coated enclosures and printed panels.',
     body: (R) => `${hero(R, {
       sub: true, b: 0.6, img: 'stock/brass-machined-parts.webp', alt: 'Rows of precision machined brass parts', tag: 'Parts gallery',
       h1: 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.',
-      strip: [['Families', 'Six part families<br>shown below.'], ['Finish', 'Plated, powder coated,<br>printed and marked.'], ['Supply', 'Prototype to<br>production runs.']],
+      strip: [['Materials', 'Precision aluminium<br>and brass components'], ['Finish', 'Plated, anodized, powder coated,<br>printed and marked'], ['Supply', 'Prototype to<br>production quantities']],
     })}
 
-    <section class="band x" data-gl="hero" aria-label="Parts on the bench">
-      <div class="band__text">
-        <span class="tag" data-reveal>Customer specific parts</span>
-        <h2 class="h2" data-reveal>We contract manufacture customer specific parts.</h2>
-        <p class="small" data-reveal>Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks. Choose a family below to send an enquiry about it.</p>
-        <a class="btn" href="#families" data-reveal>Part families ${arrow}</a>
-      </div>
-      <p class="band__cap mono">[3D] Illustrative parts laid out on the bench</p>
-    </section>
     <section class="solid" data-gl="rest" id="families">
-      <div class="pgrid x">${PARTS.map((p, i) => partCard(R, p, i)).join('')}
+      <div class="pgrid x" style="border-top:0">${PARTS.map((p, i) => partCard(R, p, i)).join('')}
       </div>
     </section>
 ${cbox(R)}`,
@@ -495,22 +507,33 @@ ${cbox(R)}`,
   {
     id: 'quality', path: 'quality/', scene: 'metrology', preload: 'stock/caliper-measurement.webp',
     title: 'Quality - Progressive Industries',
-    desc: 'Progressive Industries is committed to consistently deliver products that meet customer’s expectations, cost and delivery. ISO 9001:2015 quality management system certified by TÜV SÜD.',
+    desc: 'Quality is an integral part of our manufacturing process: 100% inspection of all parts before dispatch, two Vision Measuring Machines and an ISO 9001:2015 quality management system certified by TÜV SÜD.',
     body: (R) => `${hero(R, {
-      sub: true, b: 0.9, img: 'stock/caliper-measurement.webp', alt: 'Digital micrometer measuring the thickness of a metal part', tag: 'Quality policy',
-      h1: 'Committed to consistently deliver products that meet Customer’s expectations, cost and delivery.',
-      strip: [['Certification', 'ISO 9001:2015<br>TÜV SÜD America Inc.'], ['Scope', 'Manufacture of machined metal and plastic components.'], ['Method', 'Monitoring product<br>realisation processes.']],
+      sub: true, b: 0.9, img: 'stock/caliper-measurement.webp', alt: 'Digital micrometer measuring the thickness of a metal part', tag: 'Quality assurance',
+      h1: 'Quality is an integral part of our manufacturing process.',
+      strip: [['Inspection', '100% inspection of all<br>parts before dispatch'], ['Equipment', 'Two Vision Measuring<br>Machines (VMMs)'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD America Inc.']],
     })}
 
     <section class="band x" data-gl="hero" aria-label="Inspection">
       <div class="band__text">
         <span class="tag" data-reveal>Inspection</span>
-        <h2 class="h2" data-reveal>Continuously monitoring product realisation processes.</h2>
-        <p class="small" data-reveal>For continual improvement and effectiveness through implementations. In the 3D view the stage of a vision measuring machine steps from feature to feature of the part.</p>
+        <h2 class="h2" data-reveal>100% inspection of all parts before shipping.</h2>
+        <p class="small" data-reveal>We carry out 100% inspection of all parts before shipping, ensuring components meet applicable customer drawings and specifications. Our quality department is equipped with two Vision Measuring Machines (VMMs) for precision dimensional inspection and verification of manufactured components.</p>
       </div>
-      <p class="band__cap mono">[3D] Vision measuring machine</p>
+      <p class="band__cap mono">3D · Vision measuring machine stepping from feature to feature</p>
     </section>
     <section class="solid" data-gl="rest">
+      <div class="policy x">
+        <div class="policy__main">
+          <span class="tag" data-reveal>Our quality commitments</span>
+          <h2 class="h2" data-reveal>Every part verified against customer drawings and specifications.</h2>
+        </div>
+        <div>
+          <ol class="commits">
+            ${li(['100% inspection of all parts before dispatch.', 'Precision dimensional inspection using two VMM machines.', 'Verification of components against customer drawings and specifications.', 'Monitoring of critical dimensions and manufacturing requirements.'])}
+          </ol>
+        </div>
+      </div>
       <div class="policy x">
         <div class="policy__main">
           <span class="tag" data-reveal>Quality policy</span>
@@ -539,13 +562,13 @@ ${cbox(R)}`,
       </div>
       <div class="intro x" style="border-bottom:0">
         <span class="tag" data-reveal>In the inspection room</span>
-        <h2 class="h2" data-reveal>Total employee involvement to achieve and exceed Quality and commitment levels.</h2>
+        <h2 class="h2" data-reveal>Two Vision Measuring Machines for precision dimensional inspection.</h2>
       </div>
       <div class="figs">
-        ${fig(R, 'facility/quality-inspection.webp', 1253, 668, 'Vision measuring machine inspecting a machined part', '[01]', 'Vision measuring system')}
-        ${fig(R, 'facility/vision-measuring-system.webp', 1600, 557, 'Vision measuring system with illuminated stage', '[02]', 'Optical measurement')}
-        ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting gold plated parts under a microscope', '[03]', 'Microscope inspection of plated parts')}
-        ${fig(R, 'facility/vision-measuring-station.webp', 1600, 557, 'Measurement station with part on the stage and software on screen', '[04]', 'Measurement station')}
+        ${fig(R, 'facility/quality-inspection.webp', 1253, 668, 'Vision measuring machine inspecting a machined part', '01', 'Vision measuring machine')}
+        ${fig(R, 'facility/vision-measuring-system.webp', 1600, 557, 'Vision measuring system with illuminated stage', '02', 'Optical measurement')}
+        ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting gold plated parts under a microscope', '03', 'Microscope inspection of plated parts')}
+        ${fig(R, 'facility/vision-measuring-station.webp', 1600, 557, 'Measurement station with part on the stage and software on screen', '04', 'Measurement station')}
       </div>
     </section>
 ${cbox(R)}`,
@@ -553,30 +576,28 @@ ${cbox(R)}`,
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'contact', path: 'contact-us/', scene: 'globe',
+    id: 'contact', path: 'contact-us/', scene: '',
     title: 'Contact Us - Progressive Industries',
-    desc: 'Contact Progressive Industries: Unit 44-45, SDF-3, MEPZ-SEZ, Tambaram, Chennai - 600 045, Tamil Nadu, India. Phone +91-44-2262 3999. Email info@progindmfg.com. Get a quote.',
+    desc: 'Contact Progressive Industries: Unit 44 & 45, SDF III, Phase II, MEPZ, Tambaram, Chennai, Tamil Nadu – 600045, India. Phone +91 44-2262 3999. Email info@progindmfg.com. Get a quote.',
     body: (R) => `
-    <section class="band x" data-gl="hero" style="margin-top:0;min-height:84svh">
-      <div class="band__text">
+    <section class="solid">
+      <div class="intro x intro--top">
         <span class="tag" data-reveal>Contact us</span>
-        <h1 class="h2" data-reveal>We are always here to serve you!</h1>
-        <p class="small" data-reveal>Precision parts from Chennai, exported to US industries involved in wireless communication, automation, LED lighting.</p>
-        <a class="btn" href="#quote" data-reveal>Get a quote ${arrow}</a>
+        <h1 class="h1" data-reveal>Business enquiries.</h1>
+        <p class="small" data-reveal style="max-width:52ch;font-size:16px">For RFQs, new product development, prototype requirements and production sourcing enquiries. We are always here to serve you!</p>
       </div>
-      <p class="band__cap mono">[3D] Chennai and export routes to the United States</p>
     </section>
-    <section class="solid" data-gl="form" id="quote">
-      <div class="contact x" style="border-top:0">
+    <section class="solid" id="quote">
+      <div class="contact x">
         <div class="contact__info">
           <div>
             <span class="tag" data-reveal>Reach us</span>
             <h2 class="h3" data-reveal>Progressive Industries</h2>
-            <a class="link" data-reveal href="https://www.google.com/maps/search/?api=1&amp;query=MEPZ-SEZ+Tambaram+Chennai+600045" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a>
+            <a class="link" data-reveal href="https://www.google.com/maps/search/?api=1&amp;query=MEPZ+SEZ+Tambaram+Chennai+600045" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a>
           </div>
           <dl class="info" data-reveal>
-            <div><dt class="mono">Address</dt><dd>Unit 44-45, SDF-3,<br>MEPZ-SEZ, Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</dd></div>
-            <div><dt class="mono">Phone no</dt><dd><a href="tel:${TEL}">${PHONE}</a></dd></div>
+            <div><dt class="mono">Address</dt><dd>${ADDRESS}</dd></div>
+            <div><dt class="mono">Phone</dt><dd><a href="tel:${TEL}">${PHONE}</a></dd></div>
             <div><dt class="mono">Email</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
             <div><dt class="mono">Website</dt><dd>www.progressiveindustries.in</dd></div>
           </dl>
@@ -608,7 +629,7 @@ for (const p of pages) {
 
 // 404 page (absolute asset paths, because it can be served from any URL depth)
 const nf = layout({
-  id: '404', path: '', scene: 'field', title: 'Page not found - Progressive Industries', desc: 'The page you are looking for could not be found.',
+  id: '404', path: '', scene: '', title: 'Page not found - Progressive Industries', desc: 'The page you are looking for could not be found.',
   body: () => `
     <section class="nf solid" data-gl="rest">
       <div>

@@ -47,8 +47,8 @@ function buildBalloons(part) {
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); svg.style.position = 'absolute';
   root.append(svg);
   const items = part.callouts.map(([no, label, piece, local]) => {
-    const line = document.createElementNS(NS, 'line'); line.setAttribute('stroke', '#0f0f0f'); line.setAttribute('stroke-width', '1');
-    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '2.5'); dot.setAttribute('fill', '#0f0f0f');
+    const line = document.createElementNS(NS, 'line'); line.setAttribute('stroke', '#022f6e'); line.setAttribute('stroke-width', '1');
+    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '2.5'); dot.setAttribute('fill', '#022f6e');
     svg.append(line, dot);
     const el = document.createElement('div'); el.className = 'balloon'; el.innerHTML = `<b>${no}</b><span>${label}</span>`;
     root.append(el);
