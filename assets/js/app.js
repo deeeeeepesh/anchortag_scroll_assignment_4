@@ -90,13 +90,15 @@ $$('[data-tabs]').forEach((box) => {
 
 /* ---------- Video: load the YouTube player only when asked ---------- */
 $$('[data-video]').forEach((box) => {
-  $('button', box)?.addEventListener('click', () => {
+  $('button', box)?.addEventListener('click', (e) => {
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
     f.title = 'Progressive Industries facility video';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     f.allowFullscreen = true;
-    box.replaceChildren(f);
+    // keep the poster image in place: it gives the box its height, the player sits on top of it
+    e.currentTarget.remove();
+    box.append(f);
   });
 });
 
