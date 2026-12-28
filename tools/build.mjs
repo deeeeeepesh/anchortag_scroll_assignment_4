@@ -196,6 +196,7 @@ ${body(R)}
     </div>
     <div class="foot__bar mono">
       <span>© <span data-year>2026</span> Progressive Industries</span>
+      <span>Designed and executed by <a href="https://deda.systems" target="_blank" rel="noopener">deda.systems</a></span>
       <a href="#main">Back to the top ↑</a>
     </div>
   </footer>

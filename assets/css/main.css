@@ -311,7 +311,7 @@ main::after { content: ""; display: block; height: clamp(70px, 9vw, 150px); back
 .foot a:hover { color: var(--white); text-decoration: underline; }
 .foot__iso { display: flex; gap: 12px; align-items: flex-start; }
 .foot__iso img { width: 46px; background: #fff; border-radius: 50%; }
-.foot__bar { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 11px; color: var(--soft); }
+.foot__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 11px; color: var(--soft); }
 
 /* ---------- Tablet and phone ---------- */
 /* ---------- At a glance, list heads, contact intro ---------- */
