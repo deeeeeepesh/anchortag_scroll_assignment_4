@@ -8,12 +8,12 @@ server-side code: every file in this repository is served as it is.
 
 | URL | File | 3D |
 | --- | --- | --- |
-| `/` | `index.html` | Fly-through of photographs (CSS 3D); the machined assembly opens into an exploded view as the four "about" texts step past (WebGL) |
-| `/about-us/` | `about-us/index.html` | Exploded assembly with callouts |
+| `/` | `index.html` | Fly-through of photographs (CSS 3D); the machined assembly opens into an exploded view as the six prototype-to-production steps go past (WebGL) |
+| `/about-us/` | `about-us/index.html` | None (photographs only) |
 | `/manufacturing/` | `manufacturing/index.html` | Eight pinned process stations driven by the scroll: band saw, CNC milling, drilling, vibratory finishing, press brake, finishing line, plating line, laser marker |
-| `/parts-gallery/` | `parts-gallery/index.html` | Finished parts laid out in rows on the bench |
+| `/parts-gallery/` | `parts-gallery/index.html` | None (product photographs) |
 | `/quality/` | `quality/index.html` | The part on a vision measuring machine |
-| `/contact-us/` | `contact-us/index.html` | Globe: Chennai and export routes to the United States |
+| `/contact-us/` | `contact-us/index.html` | None |
 
 The URLs are the same as on the previous site, so existing links and search results keep working.
 
@@ -86,22 +86,25 @@ legacy/                   the file that was in this repository before the site (
 
 ## Design and performance
 
-- **Look:** white ground, black type, hairline grid with cross marks at the joints, black tag labels and
-  bracketed monospaced captions. Every page except Contact opens on a dark, greyscale photograph.
-  Text is set in Inter (light weight for headings), labels in Space Mono; both are self-hosted.
+- **Look:** monochrome workshop theme: white ground, black type, a hairline grid with cross marks at
+  the joints. Every page except Contact opens on a dark greyscale photograph. Text is set in Inter
+  with Space Mono for the bracketed labels, both self-hosted.
+- **Content:** taken from the company's existing site and the company profile (PDF); where the two
+  overlap, the profile is used as the latest information. The company was started in 1999, so the
+  site says "since 1999" instead of the profile's "22 years".
 - **Photography:** the company's own facility and product photographs, plus free stock photographs
   listed in `CREDITS.md`.
 - **3D where it explains something:** the home page flies through the photographs (plain CSS 3D transforms)
   and then opens the machined assembly part by part; on the manufacturing page each process is a pinned
   section whose machine runs with the scroll (scroll back and it reverses), with option buttons for the
-  finishes and coatings; quality shows a measuring machine, contact a globe.
+  finishes and coatings; quality shows a vision measuring machine. The about, parts gallery and contact
+  pages have no 3D (the scene files `scene-field.js` and `scene-globe.js` are no longer used).
 - **Load time:** there is no loading screen. The home page needs about 430 KB before its load event
   (text, styles, fonts, the hero photograph and small greyscale copies for the fly-through). The 3D library
   (about 170 KB gzipped) is fetched after the page has loaded; each process station is built only when the
   page first reaches it, other images are lazy-loaded WebP, and the renderer stops drawing while a solid
   section covers the canvas.
 - The filter body model, its callouts and the laser-marked text are illustrative, not a customer part.
-- The FAQ on the home page answers only with statements taken from the company's existing site.
 
 ## Behaviour notes
 
