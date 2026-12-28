@@ -163,9 +163,9 @@ function buildMarking() {
   const g = full.getContext('2d');
   g.strokeStyle = g.fillStyle = '#eef1f4'; g.lineWidth = 3; g.textBaseline = 'middle';
   g.strokeRect(34, 34, w - 68, h - 68);
-  g.font = '600 56px "Noto Sans Display", Arial, sans-serif'; g.textAlign = 'left';
+  g.font = '600 56px Inter, Arial, sans-serif'; g.textAlign = 'left';
   g.fillText('PROGRESSIVE INDUSTRIES', 70, 122);
-  g.font = '400 26px "Noto Sans Display", Arial, sans-serif';
+  g.font = '400 26px "Space Mono", monospace';
   g.fillText('PRECISION MACHINED COMPONENTS', 72, 180);
   g.fillText('CHENNAI - INDIA', 72, h - 80);
   g.textAlign = 'right'; g.fillText('ISO 9001:2015', w - 70, h - 80);

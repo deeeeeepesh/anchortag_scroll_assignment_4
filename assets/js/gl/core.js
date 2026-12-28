@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const PAPER = new THREE.Color(0xffffff);
-export const BLUE = new THREE.Color(0x022f6e);       // dark sections
+export const BLUE = new THREE.Color(0x0f0f0f);       // dark sections
 export const INK = new THREE.Color(0x131a23);
 export const WHITE = new THREE.Color(0xeaf1ff);
 export const MACHINE_GREY = 0x9aa2a3;       // RAL 7035-like light grey used on machine enclosures

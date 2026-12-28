@@ -100,7 +100,7 @@ const ABOUT = [
   ['Our positioning', 'Prototype development to production', 'Delivering high-precision CNC machining and engineering solutions, combining advanced manufacturing capabilities and product development expertise to support global OEMs from prototype development to production.'],
 ];
 
-const GLANCE = [['22 years', 'Manufacturing experience'], ['10 engineers', 'NPD team'], ['100%', 'Parts inspected before dispatch'], ['3-axis &amp; 3+1-axis', 'VMC machining capabilities'], ['2 x VMMs', 'Precision dimensional inspection'], ['Prototype to production', 'Flexible supply support']];
+const GLANCE = [['Since 1999', 'Manufacturing experience'], ['10 engineers', 'NPD team'], ['100%', 'Parts inspected before dispatch'], ['3-axis &amp; 3+1-axis', 'VMC machining capabilities'], ['2 x VMMs', 'Precision dimensional inspection'], ['Prototype to production', 'Flexible supply support']];
 const ADDRESS = 'Unit 44 &amp; 45, SDF III, Phase II,<br>MEPZ, Tambaram,<br>Chennai, Tamil Nadu – 600045, India.';
 const li = (items) => items.map((t, i) => `<li data-reveal><i>0${i + 1}</i>${t}</li>`).join('\n            ');
 
@@ -125,7 +125,7 @@ function layout({ id, path, title, desc, scene, body, preload }) {
   <title>${title}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#022f6e">
+  <meta name="theme-color" content="#0f0f0f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="${esc(title)}">
@@ -134,7 +134,7 @@ function layout({ id, path, title, desc, scene, body, preload }) {
   <meta property="og:image" content="${SITE}/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="${R}assets/img/favicon.png">
-  <link rel="preload" href="${R}assets/fonts/noto-sans-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${preload ? `\n  <link rel="preload" href="${R}assets/img/${preload}" as="image" fetchpriority="high">` : ''}
+  <link rel="preload" href="${R}assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>${preload ? `\n  <link rel="preload" href="${R}assets/img/${preload}" as="image" fetchpriority="high">` : ''}
   <link rel="stylesheet" href="${R}assets/css/main.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"${R || './'}assets/vendor/three/build/three.module.min.js","three/addons/":"${R || './'}assets/vendor/three/jsm/"}}</script>
@@ -277,9 +277,9 @@ const pages = [
   {
     id: 'home', path: '', scene: 'home', preload: 'stock/cnc-milling.webp',
     title: 'Progressive Industries - Precision engineering & manufacturing',
-    desc: 'Precision parts manufacturing company with over 22 years of experience, supplying CNC machined components to international customers in wireless communication, automation and LED lighting. Chennai, India.',
+    desc: 'Precision parts manufacturing company, in business since 1999, supplying CNC machined components to international customers in wireless communication, automation and LED lighting. Chennai, India.',
     body: (R) => `${hero(R, {
-      img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: '22 years of manufacturing experience', b: 0.85,
+      img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: 'Since 1999', b: 0.85,
       h1: 'Precision engineering<br>&amp; manufacturing.',
       btns: `<a class="btn btn--light" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}parts-gallery/">Parts gallery ${arrow}</a>`,
       strip: [['Machining', '3-axis &amp; 3+1-axis<br>VMC machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
@@ -291,7 +291,7 @@ const pages = [
           ${flyCards(R)}
         </div>
         <div class="fly__t">
-          <p class="cur" data-step>A precision parts manufacturing company with over 22 years of experience,</p>
+          <p class="cur" data-step>We are into precision parts manufacturing since 1999,</p>
           <p data-step>supplying components to international customers in wireless communication, automation and LED lighting,</p>
           <p data-step>from early-stage prototypes through production quantities.</p>
         </div>
@@ -343,6 +343,7 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
         <div class="duo__main">
           <span class="tag" data-reveal>Parts gallery</span>
           <h2 class="h2" data-reveal>Components made to customer drawings and specifications.</h2>
+          <p class="small" data-reveal>We support customers through the product-realisation journey, helping coordinate the activities required to move from a drawing or prototype to repeatable production supply.</p>
           <a class="btn" href="${R}parts-gallery/" data-reveal>Parts gallery ${arrow}</a>
         </div>
         <div class="duo__side"><div class="rows x">
@@ -373,24 +374,21 @@ ${cbox(R)}`,
   {
     id: 'about', path: 'about-us/', scene: '', preload: 'facility/cnc-machine-shop.webp',
     title: 'About Us - Progressive Industries',
-    desc: 'Progressive Industries is a precision parts manufacturing company with over 22 years of experience, offering an integrated product-realisation service from raw material development to machining, plating, painting, printing and marking.',
+    desc: 'Progressive Industries is a precision parts manufacturing company, in business since 1999, offering an integrated product-realisation service from raw material development to machining, plating, painting, printing and marking.',
     body: (R) => `${hero(R, {
       sub: true, img: 'facility/cnc-machine-shop.webp', alt: 'CNC machining centres on the Progressive Industries shop floor', tag: 'About us',
       h1: 'About Progressive Industries.',
-      strip: [['Experience', 'Over 22 years of<br>manufacturing experience'], ['Markets', 'Wireless communication,<br>automation, LED lighting'], ['Location', 'MEPZ, Tambaram,<br>Chennai, India']],
+      strip: [['Experience', 'Precision parts<br>manufacturing since 1999'], ['Markets', 'Wireless communication,<br>automation, LED lighting'], ['Location', 'MEPZ, Tambaram,<br>Chennai, India']],
     })}
 
     <section class="solid">
       <div class="intro x">
         <span class="tag" data-reveal>Progressive Industries</span>
-        <h2 class="h2" data-reveal>A precision parts manufacturing company with over 22 years of experience, focused on supplying components to international customers, particularly businesses in the United States operating in wireless communication, automation and LED lighting.</h2>
+        <h2 class="h2" data-reveal>A precision parts manufacturing company, in business since 1999, focused on supplying components to international customers, particularly businesses in the United States operating in wireless communication, automation and LED lighting.</h2>
       </div>
       <div class="cells x">
 ${ABOUT.map(([short, title, text], i) => `        <article class="cell" data-reveal><span class="mono">0${i + 1} · ${short}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
       </div>
-      <ol class="flow" aria-label="Integrated product-realisation service">
-        ${['Raw material development', 'Precision machining', 'Post-processing', 'Surface coating', 'Plating', 'Painting', 'Printing', 'Marking'].map((s, i) => `<li><i>0${i + 1}</i>${s}</li>`).join('')}
-      </ol>
 
       <div class="policy x" id="engineering">
         <div class="policy__main">
@@ -431,7 +429,7 @@ ${cbox(R)}`,
       sub: true, b: 0.95, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Manufacturing',
       h1: 'We contract manufacture customer specific parts.',
       btns: `<a class="btn btn--light" href="#raw-material">Follow a part through the shop ${arrow}</a>`,
-      strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Machines', '4 x 3-axis VMCs<br>6 x 3+1-axis VMCs<br>1 x CNC Turning Centre']],
+      strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Materials', 'Precision aluminium<br>and brass components']],
     })}
 
     <section class="solid" data-gl="rest">
@@ -478,9 +476,6 @@ ${PROCS.map((q, j) => `              <li><a href="#${q.id}"${j === i ? ' class="
         </div>
 ${CAPS.map(([k, slug, name, text]) => `        <a class="ctab__row" href="#${slug}"><h3 class="h3">${name}</h3><p class="small">${text}</p><div class="ctab__ico">${ISO[k]}</div></a>`).join('\n')}
       </div>
-      <ol class="flow flow--6" aria-label="Surface finishing and post-production services">
-        ${['Gold plating', 'Silver plating', 'Aluminium anodizing', 'Powder coating', 'Painting', 'Printing &amp; marking'].map((s, i) => `<li><i>0${i + 1}</i>${s}</li>`).join('')}
-      </ol>
     </section>
 ${cbox(R)}`,
   },
@@ -493,7 +488,7 @@ ${cbox(R)}`,
     body: (R) => `${hero(R, {
       sub: true, b: 0.6, img: 'stock/brass-machined-parts.webp', alt: 'Rows of precision machined brass parts', tag: 'Parts gallery',
       h1: 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.',
-      strip: [['Materials', 'Precision aluminium<br>and brass components'], ['Finish', 'Plated, anodized, powder coated,<br>printed and marked'], ['Supply', 'Prototype to<br>production quantities']],
+      strip: [['Families', 'Six part families<br>shown below'], ['Finish', 'Plated, anodized, powder coated,<br>printed and marked'], ['Supply', 'Prototype to<br>production quantities']],
     })}
 
     <section class="solid" data-gl="rest" id="families">
@@ -562,7 +557,7 @@ ${cbox(R)}`,
       </div>
       <div class="intro x" style="border-bottom:0">
         <span class="tag" data-reveal>In the inspection room</span>
-        <h2 class="h2" data-reveal>Two Vision Measuring Machines for precision dimensional inspection.</h2>
+        <h2 class="h2" data-reveal>Vision measuring and microscope inspection.</h2>
       </div>
       <div class="figs">
         ${fig(R, 'facility/quality-inspection.webp', 1253, 668, 'Vision measuring machine inspecting a machined part', '01', 'Vision measuring machine')}

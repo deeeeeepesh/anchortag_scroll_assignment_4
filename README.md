@@ -86,11 +86,12 @@ legacy/                   the file that was in this repository before the site (
 
 ## Design and performance
 
-- **Look:** the brand colours of the company's existing site: navy `#022f6e` and cyan `#01b8dd` on a white
-  ground, with a hairline grid and cross marks at the joints. Every page except Contact opens on a
-  navy-tinted photograph. Text is set in Noto Sans Display (the existing site's typeface), self-hosted.
+- **Look:** monochrome workshop theme: white ground, black type, a hairline grid with cross marks at
+  the joints. Every page except Contact opens on a dark greyscale photograph. Text is set in Inter
+  with Space Mono for the bracketed labels, both self-hosted.
 - **Content:** taken from the company's existing site and the company profile (PDF); where the two
-  overlap, the profile is used as the latest information.
+  overlap, the profile is used as the latest information. The company was started in 1999, so the
+  site says "since 1999" instead of the profile's "22 years".
 - **Photography:** the company's own facility and product photographs, plus free stock photographs
   listed in `CREDITS.md`.
 - **3D where it explains something:** the home page flies through the photographs (plain CSS 3D transforms)
