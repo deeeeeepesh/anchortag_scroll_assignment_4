@@ -10,14 +10,21 @@ Source IDs are listed so each image can be traced or replaced.
 
 | File | Source | Used on |
 | --- | --- | --- |
-| `machine-gears.webp` | Unsplash `photo-1524514587686-e2909d726e9b` | Home hero, fly-through |
-| `sparks-line.webp` | Unsplash `photo-1593106410288-caf65eca7c9d` | Manufacturing hero |
-| `machine-detail.webp` | Unsplash `photo-1537462715879-360eeb61a0ad` | Parts gallery hero |
-| `microscope-bench.webp` | Pexels `3912981` | Quality hero |
-| `cnc-control.webp` | Unsplash `photo-1581092162384-8987c1d64718` | About, fly-through |
-| `cad-screen.webp` | Unsplash `photo-1581092580497-e0d23cbdf1dc` | Fly-through |
-| `engineering-drawings.webp` | Unsplash `photo-1581092160562-40aa08e78837` | Fly-through |
-| `sparks-grinding.webp` | Unsplash `photo-1504917595217-d4dc5ebe6122` | Fly-through |
+| `stock/cnc-milling.webp`, `fly/cnc-end-mill.webp` | Pexels `10406128` | Home hero, fly-through |
+| `fly/cnc-milling-chips.webp` | Pexels `10406129` | Fly-through |
+| `fly/machinist-lathe.webp` | Pexels `5846268` | Fly-through |
+| `fly/lathe-carriage.webp` | Pexels `5846269` | Fly-through |
+| `fly/machine-shop.webp` | Pexels `5846270` | Fly-through |
+| `fly/lathe-chuck.webp` | Pexels `5846277` | Fly-through |
+| `fly/handwheel.webp` | Pexels `5846278` | Fly-through |
+| `fly/drill-press-controls.webp` | Pexels `5846279` | Fly-through |
+| `fly/machine-lever.webp` | Pexels `5846281` | Fly-through |
+| `fly/workshop-drawings.webp` | Pexels `5846262` | Fly-through |
+| `fly/laser-head.webp` | Pexels `7254423` | Fly-through |
+| `stock/sparks-line.webp` | Unsplash `photo-1593106410288-caf65eca7c9d` | Manufacturing hero |
+| `stock/machine-detail.webp` | Unsplash `photo-1537462715879-360eeb61a0ad` | Parts gallery hero |
+| `stock/microscope-bench.webp` | Pexels `3912981` | Quality hero |
+| `stock/cnc-control.webp` | Unsplash `photo-1581092162384-8987c1d64718` | About |
 
 `assets/img/fly/` holds small greyscale copies of company and stock photographs for the home page fly-through.
 The other files in `assets/img/stock/` are spares from earlier versions and are not loaded by any page.

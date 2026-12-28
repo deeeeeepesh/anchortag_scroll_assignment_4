@@ -244,7 +244,7 @@ const partCard = (R, [slug, name, blurb, w, h], i) => {
 };
 
 // photographs for the fly-through; positions are fixed so the layout is the same on every build
-const FLY_IMGS = ['parts/rf-mf-enclosures-covers', 'facility/cnc-machining-centre', 'parts/aluminium-extruded-heat-sinks', 'stock/cnc-control', 'parts/high-precision-electroplated-parts', 'facility/quality-inspection', 'parts/brackets-clamps', 'stock/sparks-grinding', 'parts/powder-coated-enclosures', 'facility/cad-cam-engineering', 'parts/printed-panels', 'stock/machine-gears', 'facility/vision-measuring-system', 'stock/cad-screen', 'facility/microscope-inspection', 'stock/engineering-drawings'];
+const FLY_IMGS = ['stock/cnc-end-mill', 'stock/machinist-lathe', 'parts/rf-mf-enclosures-covers', 'stock/lathe-chuck', 'stock/cnc-milling-chips', 'parts/aluminium-extruded-heat-sinks', 'stock/handwheel', 'stock/machine-shop', 'parts/high-precision-electroplated-parts', 'stock/laser-head', 'stock/lathe-carriage', 'facility/cnc-machining-centre', 'stock/workshop-drawings', 'parts/brackets-clamps', 'stock/machine-lever', 'stock/drill-press-controls'];
 const flyCards = (R) => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const out = [];
@@ -273,11 +273,11 @@ const tlStep = ({ tag, title, text, see, opts, key, no, step }) => `
 
 const pages = [
   {
-    id: 'home', path: '', scene: 'home', preload: 'stock/machine-gears.webp',
+    id: 'home', path: '', scene: 'home', preload: 'stock/cnc-milling.webp',
     title: 'Progressive Industries - Manufacturer of precision machined components and products',
     desc: 'Precision parts manufacturing since 1999, focused on exports to US industries involved in wireless communication, automation and LED lighting. CNC machining, surface treatments, plating and marking from Chennai, India.',
     body: (R) => `${hero(R, {
-      img: 'stock/machine-gears.webp', alt: 'Machined gear drive in low light', tag: 'Since 1999', b: 1.2,
+      img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: 'Since 1999', b: 0.85,
       h1: 'Precision machined<br>components &amp; products.',
       btns: `<a class="btn btn--light" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}parts-gallery/">Parts gallery ${arrow}</a>`,
       strip: [['Certification', 'ISO 9001:2015<br>TÜV SÜD'], ['Capabilities', 'CNC 4 &amp; 5 axes machining<br>Surface coatings &amp; marking'], ['Experience', 'Precision parts<br>manufacturing since 1999.']],
