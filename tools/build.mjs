@@ -5,12 +5,15 @@
 // committed, so hosting needs no build step; re-run this only after editing
 // the shared layout or page content below.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://progressiveindustries.in';
+// version stamp for the stylesheet and script URLs, so browsers never pair new pages with an old cached copy
+const V = createHash('sha1').update(['assets/css/main.css', 'assets/js/app.js', 'assets/js/gl/core.js', 'assets/js/gl/scene-part.js', 'assets/js/gl/scene-process.js', 'assets/js/gl/scene-metrology.js'].map((f) => readFileSync(join(ROOT, f))).join('')).digest('hex').slice(0, 8);
 const EMAIL = 'info@progindmfg.com';
 const PHONE = '+91 44-2262 3999';
 const TEL = '+914422623999';
@@ -63,7 +66,7 @@ const PARTS = [
 // The five capability groups of the company's site, updated from the company profile.
 const CAPS = [
   ['raw', 'raw-material', 'Raw Material', 'Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.'],
-  ['mill', 'machining', 'Machining', '3-axis &amp; 3+1-axis VMC machining, CNC turning, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.'],
+  ['mill', 'machining', 'Machining', 'CNC 4 &amp; 5 Axes Machining, CNC turning, Drilling, Tapping, De-burring, Vibro polishing, Abrasive grinding. Sheet metal processing, profile machining, bending, riveting inserts.'],
   ['treat', 'surface-treatments', 'Surface Treatments', 'Conversion coatings, Powder coating, Painting, Bead Blasting, Hair Brush finish.'],
   ['coat', 'surface-coatings', 'Surface Coatings', 'Gold plating, Silver plating, Tri-metal, Nickel, Aluminium anodizing.'],
   ['mark', 'surface-marking', 'Surface Marking', 'Silk Screen Printing, Laser Marking, Adhesive Marking.'],
@@ -73,7 +76,7 @@ const CAPS = [
 // key = scene state, see = what the 3D shows (the scroll drives it), opts = variants stepped through while scrolling
 const PROCS = [
   { key: 'raw', id: 'raw-material', group: 'Raw Material', short: 'Raw material', title: 'Extrusions &amp; rolled sections', text: 'Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.', see: 'Bar stock from the rack is sawn into blanks.', len: 220 },
-  { key: 'mill', id: 'machining', group: 'Machining', short: 'CNC machining', title: 'Precision CNC machining', text: '3-axis and 3+1-axis Vertical Machining Centres (VMCs) machine precision aluminium and brass components, including parts that require multi-face machining.', see: 'The end mill roughs each cavity pocket in step-downs.', len: 300 },
+  { key: 'mill', id: 'machining', group: 'Machining', short: 'CNC machining', title: 'Precision CNC machining', text: 'CNC 4 &amp; 5 Axes machining centres machine precision aluminium and brass components, including parts that require multi-face machining.', see: 'The end mill roughs each cavity pocket in step-downs.', len: 300 },
   { key: 'drill', id: 'drilling-tapping', group: 'Machining', short: 'Drilling, tapping', title: 'Drilling, tapping', text: 'Drilling and Tapping on the machining centre.', see: 'The cover screw holes are drilled one by one.', len: 240 },
   { key: 'vibro', id: 'de-burring-polishing', group: 'Machining', short: 'De-burring, polishing', title: 'De-burring, vibro polishing, abrasive grinding', text: 'De-burring, Vibro polishing, Abrasive grinding.', see: 'Parts tumble with ceramic media in a vibratory bowl and come out bright.', len: 220 },
   { key: 'bend', id: 'sheet-metal', group: 'Machining', short: 'Sheet metal', title: 'Sheet metal processing', text: 'Sheet metal processing, profile machining, bending, riveting inserts.', see: 'A press brake bends the sheet over the V-die.', len: 220 },
@@ -100,7 +103,7 @@ const ABOUT = [
   ['Our positioning', 'Prototype development to production', 'Delivering high-precision CNC machining and engineering solutions, combining advanced manufacturing capabilities and product development expertise to support global OEMs from prototype development to production.'],
 ];
 
-const GLANCE = [['Since 1999', 'Manufacturing experience'], ['10 engineers', 'NPD team'], ['100%', 'Parts inspected before dispatch'], ['3-axis &amp; 3+1-axis', 'VMC machining capabilities'], ['2 x VMMs', 'Precision dimensional inspection'], ['Prototype to production', 'Flexible supply support']];
+const GLANCE = [['Since 1999', 'Manufacturing experience'], ['10 engineers', 'NPD team'], ['100%', 'Parts inspected before dispatch'], ['4 &amp; 5 axes', 'CNC machining capabilities'], ['2 x VMMs', 'Precision dimensional inspection'], ['Prototype to production', 'Flexible supply support']];
 const ADDRESS = 'Unit 44 &amp; 45, SDF III, Phase II,<br>MEPZ, Tambaram,<br>Chennai, Tamil Nadu – 600045, India.';
 const li = (items) => items.map((t, i) => `<li data-reveal><i>0${i + 1}</i>${t}</li>`).join('\n            ');
 
@@ -135,10 +138,10 @@ function layout({ id, path, title, desc, scene, body, preload }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="${R}assets/img/favicon.png">
   <link rel="preload" href="${R}assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>${preload ? `\n  <link rel="preload" href="${R}assets/img/${preload}" as="image" fetchpriority="high">` : ''}
-  <link rel="stylesheet" href="${R}assets/css/main.css">
+  <link rel="stylesheet" href="${R}assets/css/main.css?v=${V}">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"${R || './'}assets/vendor/three/build/three.module.min.js","three/addons/":"${R || './'}assets/vendor/three/jsm/"}}</script>
-  <script type="module" src="${R}assets/js/app.js"></script>
+  <script type="module" src="${R}assets/js/app.js?v=${V}"></script>
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-page="${id}" data-scene="${scene}" data-root="${R}">
@@ -282,7 +285,7 @@ const pages = [
       img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: 'Since 1999', b: 0.85,
       h1: 'Precision engineering<br>&amp; manufacturing.',
       btns: `<a class="btn btn--light" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}parts-gallery/">Parts gallery ${arrow}</a>`,
-      strip: [['Machining', '3-axis &amp; 3+1-axis<br>VMC machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
+      strip: [['Machining', 'CNC 4 &amp; 5 Axes<br>machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
     })}
 
     <section class="fly solid" data-gl="rest" data-pin aria-label="About Progressive Industries">
@@ -362,7 +365,7 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
         <div>
           <div class="sys__g"><div>${ICON.check}<b>Quality assurance</b></div><ul><li>100% inspection before dispatch</li><li>Two Vision Measuring Machines</li><li>ISO 9001:2015, TÜV SÜD</li></ul></div>
           <div class="sys__g"><div>${ICON.cad}<b>Engineering</b></div><ul><li>NPD team of 10 engineers</li><li>CAD/CAM and CNC programming</li><li>Fixture design</li></ul></div>
-          <div class="sys__g"><div>${ICON.mill}<b>Machining</b></div><ul><li>4 x 3-axis VMCs</li><li>6 x 3+1-axis VMCs</li><li>1 x CNC Turning Centre</li></ul></div>
+          <div class="sys__g"><div>${ICON.mill}<b>Machining</b></div><ul><li>CNC 4 &amp; 5 Axes machining</li><li>CNC Turning Centre</li><li>Drilling, tapping, de-burring</li></ul></div>
           <div class="sys__g"><div>${ICON.coat}<b>Finishing</b></div><ul><li>Gold and silver plating</li><li>Anodizing, powder coating, painting</li><li>Printing &amp; marking</li></ul></div>
         </div>
       </div>
@@ -424,7 +427,7 @@ ${cbox(R)}`,
   {
     id: 'manufacturing', path: 'manufacturing/', scene: 'process', preload: 'stock/cnc-milling-coolant.webp',
     title: 'Manufacturing - Progressive Industries',
-    desc: 'Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. 3-axis and 3+1-axis VMC machining, CNC turning, plating, anodizing, powder coating, printing and marking.',
+    desc: 'Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. CNC 4 and 5 axes machining, CNC turning, plating, anodizing, powder coating, printing and marking.',
     body: (R) => `${hero(R, {
       sub: true, b: 0.95, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Manufacturing',
       h1: 'We contract manufacture customer specific parts.',
@@ -437,12 +440,12 @@ ${cbox(R)}`,
         <div class="policy__main">
           <span class="tag" data-reveal>Manufacturing capabilities</span>
           <h2 class="h2" data-reveal>Precision CNC machining.</h2>
-          <p class="small" data-reveal>Our manufacturing facility is equipped with multiple 3-axis and 3+1-axis Vertical Machining Centres (VMCs). These capabilities support the machining of precision aluminium and brass components, including parts that require multi-face machining and carefully controlled manufacturing processes.</p>
+          <p class="small" data-reveal>Our manufacturing facility is equipped with multiple CNC 4 and 5 axes machining centres. These capabilities support the machining of precision aluminium and brass components, including parts that require multi-face machining and carefully controlled manufacturing processes.</p>
         </div>
         <div>
           <p class="commits__head mono">Machining capabilities</p>
           <ol class="commits">
-            ${li(['4 x 3-axis VMCs for precision milling operations.', '6 x 3+1-axis VMCs for multi-face machining requirements.', '1 x CNC Turning Centre (Lathe) for precision turning operations.', 'Machining support for prototype, development and production quantities.', 'Process planning and fixture design supported by in-house engineering.', 'Manufacturing of components to customer drawings and specifications.'])}
+            ${li(['CNC 4 &amp; 5 Axes machining centres for precision milling and multi-face machining requirements.', '1 x CNC Turning Centre (Lathe) for precision turning operations.', 'Machining support for prototype, development and production quantities.', 'Process planning and fixture design supported by in-house engineering.', 'Manufacturing of components to customer drawings and specifications.'])}
           </ol>
         </div>
       </div>
