@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://progressiveindustries.in';
 // version stamp for the stylesheet and script URLs, so browsers never pair new pages with an old cached copy
-const V = createHash('sha1').update(['assets/css/main.css', 'assets/js/app.js', 'assets/js/gl/core.js', 'assets/js/gl/scene-part.js', 'assets/js/gl/scene-process.js', 'assets/js/gl/scene-metrology.js'].map((f) => readFileSync(join(ROOT, f))).join('')).digest('hex').slice(0, 8);
+const V = createHash('sha1').update(['assets/css/main.css', 'assets/js/app.js', 'assets/js/gl/core.js', 'assets/js/gl/scene-journey.js', 'assets/js/gl/scene-process.js', 'assets/js/gl/scene-metrology.js'].map((f) => readFileSync(join(ROOT, f))).join('')).digest('hex').slice(0, 8);
 const EMAIL = 'info@progindmfg.com';
 const PHONE = '+91 44-2262 3999';
 const TEL = '+914422623999';
