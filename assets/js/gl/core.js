@@ -19,7 +19,7 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 export const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 
 const SCENES = {
-  home: () => import('./scene-part.js'),
+  home: () => import('./scene-journey.js'),
   about: () => import('./scene-part.js'),
   process: () => import('./scene-process.js'),
   field: () => import('./scene-field.js'),
