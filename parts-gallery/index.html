@@ -6,7 +6,7 @@
   <title>Parts Gallery - Progressive Industries</title>
   <meta name="description" content="Parts gallery: brackets and clamps, RF/MF enclosures and covers, aluminium extruded heat sinks, high precision electroplated parts, powder coated enclosures and printed panels.">
   <link rel="canonical" href="https://progressiveindustries.in/parts-gallery/">
-  <meta name="theme-color" content="#dcdcda">
+  <meta name="theme-color" content="#0f0f0f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="Parts Gallery - Progressive Industries">
@@ -15,7 +15,8 @@
   <meta property="og:image" content="https://progressiveindustries.in/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/img/stock/machine-detail.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/main.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js","three/addons/":"../assets/vendor/three/jsm/"}}</script>
@@ -26,26 +27,26 @@
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="gl" aria-hidden="true"></canvas>
 
-  <header class="head">
-    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo.svg" width="100" height="42" alt="Progressive Industries"></a>
+  <header class="head dark">
+    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo.svg" width="104" height="44" alt="Progressive Industries"><img src="../assets/img/logo-light.svg" width="104" height="44" alt="" aria-hidden="true"></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../about-us/"><i>1.0</i>About us</a>
-      <a href="../manufacturing/"><i>2.0</i>Manufacturing</a>
-      <a href="../parts-gallery/" aria-current="page"><i>3.0</i>Parts gallery</a>
-      <a href="../quality/"><i>4.0</i>Quality</a>
+      <a href="../about-us/">About us</a>
+      <a href="../manufacturing/">Manufacturing</a>
+      <a href="../parts-gallery/" aria-current="page">Parts gallery</a>
+      <a href="../quality/">Quality</a>
     </nav>
-    <a class="head__cta" href="../contact-us/">Contact</a>
+    <a class="btn head__cta" href="../contact-us/">Contact us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </header>
 
   <div class="menu" id="menu">
     <ol>
-      <li><a href="../"><i>0.0</i>Home</a></li>
-      <li><a href="../about-us/"><i>1.0</i>About us</a></li>
-      <li><a href="../manufacturing/"><i>2.0</i>Manufacturing</a></li>
-      <li><a href="../parts-gallery/" aria-current="page"><i>3.0</i>Parts gallery</a></li>
-      <li><a href="../quality/"><i>4.0</i>Quality</a></li>
-      <li><a href="../contact-us/"><i>5.0</i>Contact</a></li>
+      <li><a href="../"><i>01</i>Home</a></li>
+      <li><a href="../about-us/"><i>02</i>About us</a></li>
+      <li><a href="../manufacturing/"><i>03</i>Manufacturing</a></li>
+      <li><a href="../parts-gallery/" aria-current="page"><i>04</i>Parts gallery</a></li>
+      <li><a href="../quality/"><i>05</i>Quality</a></li>
+      <li><a href="../contact-us/"><i>06</i>Contact</a></li>
     </ol>
     <div class="menu__foot">
       <a href="mailto:info@progindmfg.com">info@progindmfg.com</a>
@@ -55,142 +56,114 @@
 
   <main id="main">
 
-    <section class="phero" data-gl="hero">
-      <div class="wrap">
-        <ol class="crumbs" data-reveal><li><a href="../">Home</a></li><li aria-current="page">Parts Gallery</li></ol>
-        <h1 class="display" data-reveal>Parts Gallery</h1>
-        <div class="phero__row">
-          <p class="lead" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks</p>
-        </div>
+    <section class="hero hero--sub" data-gl="rest" data-dark>
+      <div class="hero__img"><img src="../assets/img/stock/machine-detail.webp" alt="Close view of machined aluminium components in an assembly" fetchpriority="high"></div>
+      <div class="hero__in">
+        <span class="tag tag--light">Parts gallery</span>
+        <h1 class="h1">Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</h1>
+        
+      </div>
+      <div class="hero__strip x">
+        <div><span class="mono">[Families]</span><p class="mono">Six part families<br>shown below.</p></div>
+        <div><span class="mono">[Finish]</span><p class="mono">Plated, powder coated,<br>printed and marked.</p></div>
+        <div><span class="mono">[Supply]</span><p class="mono">Prototype to<br>production runs.</p></div>
       </div>
     </section>
 
-    <section class="sec solid" data-gl="rest" style="padding-top:40px">
-      <div class="wrap">
-        <div class="parts parts--lg">
-          <article class="part" data-reveal>
-            <a class="part__img" href="../contact-us/?part=Brackets%20%26%20Clamps" aria-label="Brackets &amp; Clamps">
-              <img src="../assets/img/parts/brackets-clamps.webp" width="619" height="424" alt="Brackets &amp; Clamps manufactured by Progressive Industries" loading="lazy">
-            </a>
-            <div class="part__meta">
-              <div>
-                <span class="note">3.1</span>
-                <h3>Brackets &amp; Clamps</h3>
-                <p>Machined and sheet metal brackets, clamps and mounting hardware.</p>
-              </div>
-              <a class="btn btn--sm btn--accent" href="../contact-us/?part=Brackets%20%26%20Clamps">Send Enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-            </div>
-          </article>
-          <article class="part" data-reveal>
-            <a class="part__img" href="../contact-us/?part=RF%2FMF%20Enclosures%20%26%20Covers" aria-label="RF/MF Enclosures &amp; Covers">
-              <img src="../assets/img/parts/rf-mf-enclosures-covers.webp" width="576" height="426" alt="RF/MF Enclosures &amp; Covers manufactured by Progressive Industries" loading="lazy">
-            </a>
-            <div class="part__meta">
-              <div>
-                <span class="note">3.2</span>
-                <h3>RF/MF Enclosures &amp; Covers</h3>
-                <p>Enclosures, housings and covers for RF and microwave assemblies.</p>
-              </div>
-              <a class="btn btn--sm btn--accent" href="../contact-us/?part=RF%2FMF%20Enclosures%20%26%20Covers">Send Enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-            </div>
-          </article>
-          <article class="part" data-reveal>
-            <a class="part__img" href="../contact-us/?part=Aluminium%20Extruded%20Heat%20Sinks" aria-label="Aluminium Extruded Heat Sinks">
-              <img src="../assets/img/parts/aluminium-extruded-heat-sinks.webp" width="620" height="429" alt="Aluminium Extruded Heat Sinks manufactured by Progressive Industries" loading="lazy">
-            </a>
-            <div class="part__meta">
-              <div>
-                <span class="note">3.3</span>
-                <h3>Aluminium Extruded Heat Sinks</h3>
-                <p>Extruded aluminium profiles machined into finished heat sinks.</p>
-              </div>
-              <a class="btn btn--sm btn--accent" href="../contact-us/?part=Aluminium%20Extruded%20Heat%20Sinks">Send Enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-            </div>
-          </article>
-          <article class="part" data-reveal>
-            <a class="part__img" href="../contact-us/?part=High%20Precision%20Electroplated%20Parts" aria-label="High Precision Electroplated Parts">
-              <img src="../assets/img/parts/high-precision-electroplated-parts.webp" width="681" height="426" alt="High Precision Electroplated Parts manufactured by Progressive Industries" loading="lazy">
-            </a>
-            <div class="part__meta">
-              <div>
-                <span class="note">3.4</span>
-                <h3>High Precision Electroplated Parts</h3>
-                <p>Filter bodies and switch bodies with gold, silver, tri-metal and nickel plating.</p>
-              </div>
-              <a class="btn btn--sm btn--accent" href="../contact-us/?part=High%20Precision%20Electroplated%20Parts">Send Enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-            </div>
-          </article>
-          <article class="part" data-reveal>
-            <a class="part__img" href="../contact-us/?part=Powder%20Coated%20Enclosures" aria-label="Powder Coated Enclosures">
-              <img src="../assets/img/parts/powder-coated-enclosures.webp" width="638" height="410" alt="Powder Coated Enclosures manufactured by Progressive Industries" loading="lazy">
-            </a>
-            <div class="part__meta">
-              <div>
-                <span class="note">3.5</span>
-                <h3>Powder Coated Enclosures</h3>
-                <p>Enclosures finished with powder coat painting and printed markings.</p>
-              </div>
-              <a class="btn btn--sm btn--accent" href="../contact-us/?part=Powder%20Coated%20Enclosures">Send Enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-            </div>
-          </article>
-          <article class="part" data-reveal>
-            <a class="part__img" href="../contact-us/?part=Printed%20Panels" aria-label="Printed Panels">
-              <img src="../assets/img/parts/printed-panels.webp" width="574" height="416" alt="Printed Panels manufactured by Progressive Industries" loading="lazy">
-            </a>
-            <div class="part__meta">
-              <div>
-                <span class="note">3.6</span>
-                <h3>Printed Panels</h3>
-                <p>Front panels with silk screen printing, laser marking and adhesive marking.</p>
-              </div>
-              <a class="btn btn--sm btn--accent" href="../contact-us/?part=Printed%20Panels">Send Enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-            </div>
-          </article>
-        </div>
+    <section class="band x" data-gl="hero" aria-label="Parts on the bench">
+      <div class="band__text">
+        <span class="tag" data-reveal>Customer specific parts</span>
+        <h2 class="h2" data-reveal>We contract manufacture customer specific parts.</h2>
+        <p class="small" data-reveal>Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks. Choose a family below to send an enquiry about it.</p>
+        <a class="btn" href="#families" data-reveal>Part families <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      </div>
+      <p class="band__cap mono">[3D] Illustrative parts laid out on the bench</p>
+    </section>
+    <section class="solid" data-gl="rest" id="families">
+      <div class="pgrid x">
+        <article class="part" data-reveal>
+          <div class="part__top mono"><span>[Part family]</span><span>01</span></div>
+          <a class="part__img" href="../contact-us/?part=Brackets%20%26%20Clamps" aria-label="Brackets &amp; Clamps"><img src="../assets/img/parts/brackets-clamps.webp" width="619" height="424" alt="Brackets &amp; Clamps manufactured by Progressive Industries" loading="lazy"></a>
+          <h3>Brackets &amp; Clamps</h3>
+          <p class="small">Machined and sheet metal brackets, clamps and mounting hardware.</p>
+          <a class="btn" href="../contact-us/?part=Brackets%20%26%20Clamps">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        </article>
+        <article class="part" data-reveal>
+          <div class="part__top mono"><span>[Part family]</span><span>02</span></div>
+          <a class="part__img" href="../contact-us/?part=RF%2FMF%20Enclosures%20%26%20Covers" aria-label="RF/MF Enclosures &amp; Covers"><img src="../assets/img/parts/rf-mf-enclosures-covers.webp" width="576" height="426" alt="RF/MF Enclosures &amp; Covers manufactured by Progressive Industries" loading="lazy"></a>
+          <h3>RF/MF Enclosures &amp; Covers</h3>
+          <p class="small">Enclosures, housings and covers for RF and microwave assemblies.</p>
+          <a class="btn" href="../contact-us/?part=RF%2FMF%20Enclosures%20%26%20Covers">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        </article>
+        <article class="part" data-reveal>
+          <div class="part__top mono"><span>[Part family]</span><span>03</span></div>
+          <a class="part__img" href="../contact-us/?part=Aluminium%20Extruded%20Heat%20Sinks" aria-label="Aluminium Extruded Heat Sinks"><img src="../assets/img/parts/aluminium-extruded-heat-sinks.webp" width="620" height="429" alt="Aluminium Extruded Heat Sinks manufactured by Progressive Industries" loading="lazy"></a>
+          <h3>Aluminium Extruded Heat Sinks</h3>
+          <p class="small">Extruded aluminium profiles machined into finished heat sinks.</p>
+          <a class="btn" href="../contact-us/?part=Aluminium%20Extruded%20Heat%20Sinks">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        </article>
+        <article class="part" data-reveal>
+          <div class="part__top mono"><span>[Part family]</span><span>04</span></div>
+          <a class="part__img" href="../contact-us/?part=High%20Precision%20Electroplated%20Parts" aria-label="High Precision Electroplated Parts"><img src="../assets/img/parts/high-precision-electroplated-parts.webp" width="681" height="426" alt="High Precision Electroplated Parts manufactured by Progressive Industries" loading="lazy"></a>
+          <h3>High Precision Electroplated Parts</h3>
+          <p class="small">Filter bodies and switch bodies with gold, silver, tri-metal and nickel plating.</p>
+          <a class="btn" href="../contact-us/?part=High%20Precision%20Electroplated%20Parts">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        </article>
+        <article class="part" data-reveal>
+          <div class="part__top mono"><span>[Part family]</span><span>05</span></div>
+          <a class="part__img" href="../contact-us/?part=Powder%20Coated%20Enclosures" aria-label="Powder Coated Enclosures"><img src="../assets/img/parts/powder-coated-enclosures.webp" width="638" height="410" alt="Powder Coated Enclosures manufactured by Progressive Industries" loading="lazy"></a>
+          <h3>Powder Coated Enclosures</h3>
+          <p class="small">Enclosures finished with powder coat painting and printed markings.</p>
+          <a class="btn" href="../contact-us/?part=Powder%20Coated%20Enclosures">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        </article>
+        <article class="part" data-reveal>
+          <div class="part__top mono"><span>[Part family]</span><span>06</span></div>
+          <a class="part__img" href="../contact-us/?part=Printed%20Panels" aria-label="Printed Panels"><img src="../assets/img/parts/printed-panels.webp" width="574" height="416" alt="Printed Panels manufactured by Progressive Industries" loading="lazy"></a>
+          <h3>Printed Panels</h3>
+          <p class="small">Front panels with silk screen printing, laser marking and adhesive marking.</p>
+          <a class="btn" href="../contact-us/?part=Printed%20Panels">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        </article>
       </div>
     </section>
 
-    <section class="sec cta blue" data-gl="cta">
-      <div class="wrap">
-        <p class="note" data-reveal>Get in Touch</p>
-        <h2 class="display" data-reveal>We are always here to serve you!</h2>
-        <div class="cta__row" data-reveal>
-          <a class="btn btn--accent" href="mailto:info@progindmfg.com">Email Us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-          <a class="btn" href="tel:+914422623999">Call Us: +91-44-2262 3999</a>
-          <a class="btn" href="../contact-us/">Get a Quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    <section class="sec solid" data-gl="rest">
+      <div class="cbox x" data-reveal>
+        <div><p class="h3"><span>Have a part that needs making?</span>We are always here to serve you!</p></div>
+        <div class="cbox__btns">
+          <a class="btn" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <a class="btn btn--ghost" href="mailto:info@progindmfg.com">Email us</a>
+          <a class="btn btn--ghost" href="tel:+914422623999">+91-44-2262 3999</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot__top">
-        <p class="foot__big">Manufacturer of precision machined components and products.</p>
-        <a class="btn btn--accent" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+  <footer class="foot" data-dark>
+    <div class="foot__top">
+      <p class="h2 foot__big">Manufacturer of precision machined components and products.</p>
+      <a class="btn btn--light" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    </div>
+    <div class="foot__grid">
+      <div>
+        <h4>[Reach us]</h4>
+        <p>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
       </div>
-      <div class="foot__grid">
-        <div>
-          <h4>Reach Us</h4>
-          <p>Progressive Industries<br>Unit 44-45, SDF-3, MEPZ-SEZ,<br>Tambaram, Chennai - 600 045.<br>Tamil Nadu, India.</p>
-        </div>
-        <div>
-          <h4>Contact Info</h4>
-          <p>Email: <a href="mailto:info@progindmfg.com">info@progindmfg.com</a><br>Phone No: <a href="tel:+914422623999">+91-44-2262 3999</a><br>Website: www.progressiveindustries.in</p>
-        </div>
-        <div>
-          <h4>Information</h4>
-          <ul class="foot__nav"><li><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../parts-gallery/">Parts gallery</a></li><li><a href="../quality/">Quality</a></li><li><a href="../contact-us/">Contact us</a></li></ul>
-        </div>
-        <div class="foot__iso">
-          <img src="../assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001" loading="lazy">
-          <p>ISO 9001:2015<br>TÜV SÜD</p>
-        </div>
+      <div>
+        <h4>[Contact info]</h4>
+        <p>Email: <a href="mailto:info@progindmfg.com">info@progindmfg.com</a><br>Phone No: <a href="tel:+914422623999">+91-44-2262 3999</a><br>Website: www.progressiveindustries.in</p>
       </div>
-      <div class="foot__bar">
-        <span>© <span data-year>2026</span> Progressive Industries. All rights reserved.</span>
-        <a href="#main">Back to the top ↑</a>
+      <div>
+        <h4>[Information]</h4>
+        <ul><li><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../parts-gallery/">Parts gallery</a></li><li><a href="../quality/">Quality</a></li><li><a href="../contact-us/">Contact us</a></li></ul>
       </div>
+      <div>
+        <h4>[Certification]</h4>
+        <div class="foot__iso"><img src="../assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001" loading="lazy"><p>ISO 9001:2015<br>TÜV SÜD</p></div>
+      </div>
+    </div>
+    <div class="foot__bar mono">
+      <span>© <span data-year>2026</span> Progressive Industries</span>
+      <a href="#main">Back to the top ↑</a>
     </div>
   </footer>
 </body>

@@ -11,17 +11,17 @@ import { buildPart, L, W, H, TOP, CAV_X, CAV_Z, SCREW_X, SCREW_Z, POCKET } from 
 const S = (x, y, s, yaw) => ({ x, y, s, yaw });
 // where the active station sits: always on the right, beside the text panel
 const DESK = {
-  intro: S(2.5, -1.5, 0.62, -0.5),
-  raw:   S(2.6, -1.7, 0.66, -0.55),
-  mill:  S(2.4, -1.9, 0.6, -0.6),
-  drill: S(2.4, -1.9, 0.6, -0.6),
-  vibro: S(2.6, -1.5, 0.95, -0.4),
-  bend:  S(2.5, -1.9, 0.78, -0.42),
-  treat: S(2.4, -1.9, 0.62, -0.4),
-  coat:  S(2.5, -1.7, 0.55, -0.3),
-  mark:  S(2.5, -1.7, 0.7, -0.45),
-  rest:  S(2.5, -1.2, 0.7, -0.5),
-  cta:   S(2.6, -1.2, 0.7, -0.5),
+  intro: S(-2.15, -1.5, 0.67, -0.5),
+  raw:   S(-2.15, -1.7, 0.713, -0.55),
+  mill:  S(-2.15, -1.9, 0.648, -0.6),
+  drill: S(-2.15, -1.9, 0.648, -0.6),
+  vibro: S(-2.15, -1.5, 1.026, -0.4),
+  bend:  S(-2.15, -1.9, 0.842, -0.42),
+  treat: S(-2.15, -1.9, 0.67, 0.5),
+  coat:  S(-2.15, -1.7, 0.594, -0.3),
+  mark:  S(-2.15, -1.7, 0.756, -0.45),
+  rest:  S(-2.15, -1.2, 0.756, -0.5),
+  cta:   S(-2.15, -1.2, 0.756, -0.5),
 };
 const MOB = Object.fromEntries(Object.entries(DESK).map(([k, v]) => [k, { ...v, x: 0, y: 1.0, s: v.s * 0.52 }]));
 
@@ -163,9 +163,9 @@ function buildMarking() {
   const g = full.getContext('2d');
   g.strokeStyle = g.fillStyle = '#eef1f4'; g.lineWidth = 3; g.textBaseline = 'middle';
   g.strokeRect(34, 34, w - 68, h - 68);
-  g.font = '600 56px Geist, Arial, sans-serif'; g.textAlign = 'left';
+  g.font = '600 56px Inter, Arial, sans-serif'; g.textAlign = 'left';
   g.fillText('PROGRESSIVE INDUSTRIES', 70, 122);
-  g.font = '500 26px "Geist Mono", monospace';
+  g.font = '400 26px "Space Mono", monospace';
   g.fillText('PRECISION MACHINED COMPONENTS', 72, 180);
   g.fillText('CHENNAI - INDIA', 72, h - 80);
   g.textAlign = 'right'; g.fillText('ISO 9001:2015', w - 70, h - 80);

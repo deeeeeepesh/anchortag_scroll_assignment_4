@@ -48,8 +48,8 @@ addEventListener('click', (e) => {
 });
 
 /* ---------- Pinned sections: scroll progress drives meters and text steps ---------- */
-const pins = $$('[data-pin]').map((el) => ({ el, steps: $$('[data-step]', el), last: -1 }));
-const rail = $('.rail'); const railLinks = rail ? $$('a', rail) : []; const railTargets = railLinks.map((a) => document.getElementById(a.hash.slice(1)));
+const pins = $$('[data-pin]').map((el) => ({ el, steps: $$('[data-step]', el), marks: $$('[data-mark]', el), last: -1 }));
+const head = $('.head'); const darks = $$('[data-dark]');
 let ticking = false;
 function onScroll() {
   ticking = false;
@@ -61,15 +61,14 @@ function onScroll() {
     if (Math.abs(p - pin.last) < 0.002) continue;
     pin.last = p; pin.el.style.setProperty('--p', p.toFixed(3));
     const n = pin.steps.length;
-    if (n) { const curI = Math.min(n - 1, Math.floor(p * n * 0.999)); pin.steps.forEach((s, i) => { s.classList.toggle('on', p > 0.02 && i <= curI); s.classList.toggle('cur', i === curI); }); }
+    if (n) { const curI = Math.min(n - 1, Math.floor(p * n * 0.999)); pin.steps.forEach((s, i) => s.classList.toggle('cur', i === curI)); pin.marks.forEach((s, i) => s.classList.toggle('cur', i === curI)); }
   }
-  if (rail) {
-    const mid = vh / 2; const st = $('.stages').getBoundingClientRect();
-    rail.classList.toggle('on', st.top < mid && st.bottom > mid);
-    railTargets.forEach((t, i) => { const b = t.getBoundingClientRect(); railLinks[i].classList.toggle('on', b.top <= mid && b.bottom > mid); });
-  }
+  // the header turns white while it lies over a dark section
+  let dark = false;
+  for (const d of darks) { const r = d.getBoundingClientRect(); if (r.top <= 36 && r.bottom > 36) { dark = true; break; } }
+  head.classList.toggle('dark', dark);
 }
-if (pins.length || rail) {
+{
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll); onScroll();
 }

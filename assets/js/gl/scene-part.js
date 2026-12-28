@@ -12,9 +12,9 @@ const T = (x, y, s, e, w, la, bl, sp) => ({ x, y, s, e, w, la, bl, sp });
 const TABLES = {
   home: {
     desk: {
-      hero:  T(0, -2.75, 0.7, 0, 0, 1, 0, 0.2),
-      story: T(0, -1.3, 0.72, 0, 0, 1, 0, 0.03),
-      rest:  T(0, -1.3, 0.72, 1, 0, 1, 0, 0.03),
+      hero:  T(-2.1, -1.3, 0.78, 0, 0, 1, 0, 0.2),
+      story: T(-2.1, -1.3, 0.78, 0, 0, 1, 0, 0.03),
+      rest:  T(-2.1, -1.3, 0.78, 1, 0, 1, 0, 0.03),
       cta:   T(2.6, -0.5, 1.25, 0, 1, 0.9, 1, 0.1),
     },
     mob: {
@@ -47,8 +47,8 @@ function buildBalloons(part) {
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); svg.style.position = 'absolute';
   root.append(svg);
   const items = part.callouts.map(([no, label, piece, local]) => {
-    const line = document.createElementNS(NS, 'line'); line.setAttribute('stroke', '#1c1d1f'); line.setAttribute('stroke-width', '1');
-    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '2.5'); dot.setAttribute('fill', '#1c1d1f');
+    const line = document.createElementNS(NS, 'line'); line.setAttribute('stroke', '#0f0f0f'); line.setAttribute('stroke-width', '1');
+    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '2.5'); dot.setAttribute('fill', '#0f0f0f');
     svg.append(line, dot);
     const el = document.createElement('div'); el.className = 'balloon'; el.innerHTML = `<b>${no}</b><span>${label}</span>`;
     root.append(el);

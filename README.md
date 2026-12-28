@@ -6,10 +6,10 @@ server-side code: every file in this repository is served as it is.
 
 ## Pages
 
-| URL | File | 3D scene |
+| URL | File | 3D |
 | --- | --- | --- |
-| `/` | `index.html` | The finished assembly; scrolling opens it into an exploded view with numbered callouts while the four "about" texts appear around it |
-| `/about-us/` | `about-us/index.html` | Exploded assembly |
+| `/` | `index.html` | Fly-through of photographs (CSS 3D); the machined assembly opens into an exploded view as the four "about" texts step past (WebGL) |
+| `/about-us/` | `about-us/index.html` | Exploded assembly with callouts |
 | `/manufacturing/` | `manufacturing/index.html` | Eight pinned process stations driven by the scroll: band saw, CNC milling, drilling, vibratory finishing, press brake, finishing line, plating line, laser marker |
 | `/parts-gallery/` | `parts-gallery/index.html` | Finished parts laid out in rows on the bench |
 | `/quality/` | `quality/index.html` | The part on a vision measuring machine |
@@ -86,17 +86,22 @@ legacy/                   the file that was in this repository before the site (
 
 ## Design and performance
 
-- **Look:** light grey ground, near-black type and the logo's navy as the one strong colour. A floating
-  navigation bar with numbered sections, hairline boxes, corner brackets, accordion rows and a tile mosaic.
-  Text is set in Geist, labels and section numbers in Geist Mono (both self-hosted).
-- **Processes in 3D:** on the manufacturing page each process is a pinned section. The scroll position drives
-  the work (scroll forward and the tool cuts, scroll back and it reverses); a meter in the panel shows progress
-  and the option buttons (finishes, coatings) jump to the matching point.
-- **Load time:** there is no loading screen. The text, styles and fonts (about 130 KB before the load event)
-  paint first; the 3D library (about 170 KB gzipped) is fetched after the page has loaded and fades in.
-  Each process station is built only when the page first reaches it, images are lazy-loaded WebP, and the
-  renderer stops drawing while a solid section covers the canvas.
+- **Look:** white ground, black type, hairline grid with cross marks at the joints, black tag labels and
+  bracketed monospaced captions. Every page except Contact opens on a dark, greyscale photograph.
+  Text is set in Inter (light weight for headings), labels in Space Mono; both are self-hosted.
+- **Photography:** the company's own facility and product photographs, plus free stock photographs
+  listed in `CREDITS.md`.
+- **3D where it explains something:** the home page flies through the photographs (plain CSS 3D transforms)
+  and then opens the machined assembly part by part; on the manufacturing page each process is a pinned
+  section whose machine runs with the scroll (scroll back and it reverses), with option buttons for the
+  finishes and coatings; quality shows a measuring machine, contact a globe.
+- **Load time:** there is no loading screen. The home page needs about 430 KB before its load event
+  (text, styles, fonts, the hero photograph and small greyscale copies for the fly-through). The 3D library
+  (about 170 KB gzipped) is fetched after the page has loaded; each process station is built only when the
+  page first reaches it, other images are lazy-loaded WebP, and the renderer stops drawing while a solid
+  section covers the canvas.
 - The filter body model, its callouts and the laser-marked text are illustrative, not a customer part.
+- The FAQ on the home page answers only with statements taken from the company's existing site.
 
 ## Behaviour notes
 
