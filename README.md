@@ -86,9 +86,14 @@ legacy/                   the file that was in this repository before the site (
 
 ## Design and performance
 
-- **Look:** monochrome workshop theme: white ground, black type, a hairline grid with cross marks at
-  the joints. Every page except Contact opens on a dark greyscale photograph. Text is set in Inter
-  with Space Mono for the bracketed labels, both self-hosted.
+- **Look:** technical sheet theme: light grey ground, large type, boxed cells with numbered sections
+  and a numbered navigation bar. The navy and cyan of the company logo are the accent colours, with
+  bracketed mono labels and cross marks at the joints of the grid. Text is set in Geist with Geist
+  Mono for the labels, both self-hosted.
+- **Home:** the "From prototype to production" stages are played by clicking the stage names or the
+  arrows (they also advance on their own); the page does not hold the scroll.
+- **Parts we make:** the six part families are tabs. Each shows a turning 3D model drawn in code
+  (`assets/js/parts-viewer.js`) beside the photograph of the real parts.
 - **Content:** taken from the company's existing site and the company profile (PDF); where the two
   overlap, the profile is used as the latest information. The company was started in 1999, so the
   site says "since 1999" instead of the profile's "22 years".

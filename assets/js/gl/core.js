@@ -10,8 +10,8 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const PAPER = new THREE.Color(0xffffff);
-export const BLUE = new THREE.Color(0x0f0f0f);       // dark sections
+export const PAPER = new THREE.Color(0xe2e3e5);
+export const BLUE = new THREE.Color(0x061b3d);       // dark sections
 export const INK = new THREE.Color(0x131a23);
 export const WHITE = new THREE.Color(0xeaf1ff);
 export const MACHINE_GREY = 0x9aa2a3;       // RAL 7035-like light grey used on machine enclosures
@@ -134,7 +134,7 @@ export class Stage {
     const vh = innerHeight; const sy = scrollY;
     this.marks = [...document.querySelectorAll('[data-gl]')].map((el) => {
       const r = el.getBoundingClientRect(); const top = r.top + sy; const half = Math.min(r.height, vh) / 2;
-      return { name: el.dataset.gl, a: top + half, b: top + r.height - half, top, h: r.height };
+      return { name: el.dataset.gl, el, a: top + half, b: top + r.height - half, top, h: r.height };
     });
     // the last section must be fully reached at the end of the page, even when a footer follows it
     const last = this.marks[this.marks.length - 1];
@@ -157,6 +157,7 @@ export class Stage {
   progress(name) {
     const m = this.marks.find((k) => k.name === name);
     if (!m) return 0;
+    if (m.el.dataset.p !== undefined) return parseFloat(m.el.dataset.p) || 0;   // played by click (see the stepper in app.js)
     return Math.min(1, Math.max(0, (scrollY - m.top) / Math.max(1, m.h - innerHeight)));
   }
 
