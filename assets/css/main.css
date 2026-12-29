@@ -137,6 +137,7 @@ main { counter-reset: sec; }
 .duo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin: 0 var(--pad); border: 1px solid var(--line); border-top: 0; }
 .duo__main { padding: clamp(110px, 12vw, 200px) var(--cell) clamp(26px, 3vw, 44px); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 26px; }
 .duo__main .h2 { max-width: 15em; }
+.duo--solo { grid-template-columns: minmax(0, 1fr); } .duo--solo .duo__main { border-right: 0; padding-top: clamp(80px, 9vw, 150px); } .duo--solo .h2 { max-width: 20em; }
 .duo__main .small { max-width: 34em; }
 .duo__side { display: flex; flex-direction: column; justify-content: flex-end; }
 .row { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; min-height: 84px; padding: 14px var(--cell); background: var(--navy); color: var(--white); border-top: 1px solid rgba(255, 255, 255, .22); font-size: clamp(19px, 1.7vw, 26px); letter-spacing: -.025em; line-height: 1.15; transition: background .25s, color .25s; }

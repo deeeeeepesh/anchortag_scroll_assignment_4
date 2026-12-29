@@ -302,27 +302,24 @@ ${GLANCE.map(([v, k]) => `        <div data-reveal><dt>${k}</dt><dd>${v}</dd></d
     </section>
 
     <section class="solid" data-gl="rest" id="manufacturing">
-      <div class="duo x">
+      <div class="duo duo--solo x">
         <div class="duo__main">
           <span class="tag" data-reveal>Manufacturing</span>
           <h2 class="h2" data-reveal>High-precision CNC machining and engineering solutions for global OEMs.</h2>
           <p class="small" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
           <a class="btn" href="${R}manufacturing/" data-reveal>Manufacturing capabilities ${arrow}</a>
         </div>
-        <div class="duo__side"><div class="rows x">
-          ${capRows(R, false)}
-        </div></div>
       </div>
     </section>
 
-    <section class="tl" id="story" data-gl="story" data-pin style="--len:520" aria-label="From prototype to production">
+    <section class="tl" id="story" data-gl="story" data-pin style="--len:520" aria-label="Our process flow">
       <div class="tl__pin">
         <div class="tl__view">
           <ol class="tl__list">
 ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"' : ''}><button type="button" data-jump="${((i + 0.5) / STEPS.length).toFixed(3)}"><i>0${i + 1}</i>${short}</button></li>`).join('\n')}
           </ol>
         </div>
-        <div class="tl__text x">${STEPS.map(([title, text], i) => tlStep({ tag: 'From prototype to production', title, text, no: `0${i + 1}`, step: i })).join('')}
+        <div class="tl__text x">${STEPS.map(([title, text], i) => tlStep({ tag: 'Our process flow', title, text, no: `0${i + 1}`, step: i })).join('')}
           <div class="meter" aria-hidden="true"><i></i></div>
         </div>
       </div>
