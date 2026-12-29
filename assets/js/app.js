@@ -87,6 +87,10 @@ $$('[data-stepper]').forEach((sec) => {
   const show = () => { steps.forEach((s, k) => s.classList.toggle('cur', k === i)); marks.forEach((s, k) => s.classList.toggle('cur', k === i)); };
   const set = (k, byUser) => { i = (k + n) % n; t = 0; if (byUser) auto = false; show(); };
   sec.dataset.p = '0';
+  // the 3D canvas is fixed to the window; carry it along with this block so the model stays in its box
+  const gl = $('#gl');
+  const carry = () => { const r = sec.getBoundingClientRect(); if (gl && r.bottom > -40 && r.top < innerHeight + 40) gl.style.transform = `translate3d(0,${r.top.toFixed(1)}px,0)`; };
+  addEventListener('scroll', carry, { passive: true }); addEventListener('resize', carry); carry();
   sec.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go], [data-prev], [data-next]'); if (!b) return;
     set(b.dataset.go !== undefined ? +b.dataset.go : i + (b.hasAttribute('data-next') ? 1 : -1), true);
@@ -122,8 +126,9 @@ $$('[data-tabs]').forEach((box) => {
     if (count) count.textContent = `${two(cur + 1)} / ${two(tabs.length)}`;
     box.dispatchEvent(new CustomEvent('tabchange', { detail: cur }));
   };
-  // a link such as parts-gallery/#printed-panels opens that tab
+  // a link such as manufacturing/#printed-panels opens that tab
   const want = panes.findIndex((p) => p.id && `#${p.id}` === location.hash); if (want > 0) go(want);
+  if (want >= 0) addEventListener('load', () => setTimeout(() => scrollTo(0, box.getBoundingClientRect().top + scrollY - 96), 60));
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
   $('[data-prev]', box)?.addEventListener('click', () => go(cur - 1));
   $('[data-next]', box)?.addEventListener('click', () => go(cur + 1));

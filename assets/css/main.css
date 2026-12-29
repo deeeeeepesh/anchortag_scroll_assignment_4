@@ -165,8 +165,8 @@ a.row:hover { background: var(--cyan); color: var(--ink); }
 .tl__step { position: absolute; inset: 0; padding: 118px var(--cell) 26px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .45s, visibility .45s; }
 .tl__step.cur { opacity: 1; visibility: visible; }
 .tl__step .h1 { margin: 16px 0 0; font-size: clamp(34px, 4vw, 66px); line-height: 1; }
-.tl__body { margin-top: auto; padding-top: 20px; max-width: 30em; }
-.tl__foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.tl__body { margin-top: 22px; max-width: 30em; }
+.tl__foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .tl__no { font-size: clamp(84px, 10.5vw, 176px); font-weight: 400; line-height: .86; letter-spacing: -.055em; color: var(--navy); }
 .opts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; pointer-events: auto; }
 .opts button { font: 500 12.5px var(--mono); text-transform: uppercase; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); transition: background .2s, color .2s, border-color .2s; }
@@ -244,7 +244,8 @@ a.ctab__row:hover .small { color: #c9d6ea; }
 a.ctab__row:hover .ctab__ico { color: var(--cyan); }
 
 /* ---------- Parts viewer: families as tabs, a turning 3D model, arrows ---------- */
-.pv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); margin: 0 var(--pad); border: 1px solid var(--line); border-top: 0; }
+.pv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); margin: 0 var(--pad); border: 1px solid var(--line); }
+#parts { scroll-margin-top: 96px; }
 .pv__main { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
 .pv__head { padding: clamp(60px, 6vw, 100px) var(--cell) 30px; display: grid; gap: 20px; justify-items: start; border-bottom: 1px solid var(--line); }
 .pv__panes { position: relative; flex: 1; }
@@ -365,8 +366,8 @@ main::after { content: ""; display: block; height: clamp(70px, 9vw, 150px); back
   .sys__main { padding-top: 70px; border-bottom: 1px solid var(--line); }
   .cbox > div:first-child { padding-bottom: 6px; border-right: 0; }
   .contact__info { border-bottom: 1px solid var(--line); }
-  .pv__main { border-bottom: 1px solid var(--line); order: 2; }
-  .pv__stage { order: 1; border-bottom: 1px solid var(--line); }
+  .pv__main { display: contents; }
+  .pv__head { order: 0; } .pv__stage { order: 1; border-bottom: 1px solid var(--line); } .pv__panes { order: 2; }
   .cells { grid-template-columns: 1fr 1fr; }
   .next { grid-template-columns: 1fr auto; } .next .mono { grid-column: 1 / -1; } .next .small { display: none; }
   .ctab__row { grid-template-columns: 1fr 96px; }

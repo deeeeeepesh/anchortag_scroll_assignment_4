@@ -23,7 +23,6 @@ const VIDEO_ID = 'TKwL5NFN7g8';
 const NAV = [
   ['about', 'about-us/', 'About us'],
   ['manufacturing', 'manufacturing/', 'Manufacturing'],
-  ['parts', 'parts-gallery/', 'Parts we make'],
   ['quality', 'quality/', 'Quality'],
 ];
 
@@ -306,7 +305,7 @@ const pages = [
       h1: 'Precision engineering<br>&amp; manufacturing.',
       lead: 'High-precision CNC machining and engineering solutions, from prototype development to production.', cells: false,
       state: 'We are into precision parts manufacturing since 1999, supplying components to international customers in wireless communication, automation and LED lighting, from early-stage prototypes through production quantities.',
-      btns: `<a class="btn" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}parts-gallery/">Parts we make ${arrow}</a>`,
+      btns: `<a class="btn" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}manufacturing/#parts">Parts we make ${arrow}</a>`,
       strip: [['Machining', 'CNC 4 &amp; 5 Axes<br>machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
     })}
 
@@ -350,10 +349,10 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
           <span class="tag" data-reveal>Parts we make</span>
           <h2 class="h2" data-reveal>Components made to customer drawings and specifications.</h2>
           <p class="small" data-reveal>We support customers through the product-realisation journey, helping coordinate the activities required to move from a drawing or prototype to repeatable production supply.</p>
-          <a class="btn" href="${R}parts-gallery/" data-reveal>Parts we make ${arrow}</a>
+          <a class="btn" href="${R}manufacturing/#parts" data-reveal>Parts we make ${arrow}</a>
         </div>
         <div class="duo__side"><div class="rows x">
-          ${PARTS.map(([, name], i) => `<a class="row" href="${R}parts-gallery/#${PARTS[i][0]}">${ICON.part}<span>${name}</span><i>0${i + 1}</i></a>`).join('\n          ')}
+          ${PARTS.map(([, name], i) => `<a class="row" href="${R}manufacturing/#${PARTS[i][0]}">${ICON.part}<span>${name}</span><i>0${i + 1}</i></a>`).join('\n          ')}
         </div></div>
       </div>
     </section>
@@ -461,6 +460,17 @@ ${cbox(R)}`,
       </div>
     </section>
 
+    <section class="solid" data-gl="rest">
+      <div class="ctab x">
+        <div class="ctab__head">
+          <span class="tag" data-reveal>Capabilities</span>
+          <h2 class="h2" data-reveal>Materials, processes and finishes at a glance.</h2>
+          <p class="small" data-reveal>We support a range of post-production finishing requirements to help customers receive components closer to their final application requirements.</p>
+        </div>
+${CAPS.map(([k, slug, name, text]) => `        <a class="ctab__row" href="#${slug}"><h3 class="h3">${name}</h3><p class="small">${text}</p><div class="ctab__ico">${ISO[k]}</div></a>`).join('\n')}
+      </div>
+    </section>
+
     <div class="stages">
 ${PROCS.map((p, i) => `      <section class="tl" id="${p.id}" data-gl="${p.key}" data-pin style="--len:${p.len}">
         <div class="tl__pin">
@@ -476,32 +486,7 @@ ${PROCS.map((q, j) => `              <li><a href="#${q.id}"${j === i ? ' class="
       </section>`).join('\n')}
     </div>
 
-    <section class="solid" data-gl="rest">
-      <div class="ctab x">
-        <div class="ctab__head">
-          <span class="tag" data-reveal>Capabilities</span>
-          <h2 class="h2" data-reveal>Materials, processes and finishes at a glance.</h2>
-          <p class="small" data-reveal>We support a range of post-production finishing requirements to help customers receive components closer to their final application requirements.</p>
-        </div>
-${CAPS.map(([k, slug, name, text]) => `        <a class="ctab__row" href="#${slug}"><h3 class="h3">${name}</h3><p class="small">${text}</p><div class="ctab__ico">${ISO[k]}</div></a>`).join('\n')}
-      </div>
-    </section>
-${next(R, 'parts-gallery/', 'Parts we make', 'The six part families we manufacture.')}
-${cbox(R)}`,
-  },
-
-  /* ------------------------------------------------------------------------ */
-  {
-    id: 'parts', path: 'parts-gallery/', scene: '', preload: 'stock/brass-machined-parts.webp',
-    title: 'Parts We Make - Progressive Industries',
-    desc: 'Parts we make: brackets and clamps, RF/MF enclosures and covers, aluminium extruded heat sinks, high precision electroplated parts, powder coated enclosures and printed panels.',
-    body: (R) => `${hero(R, {
-      sub: true, img: 'stock/brass-machined-parts.webp', alt: 'Rows of precision machined brass parts', tag: 'Parts we make', w: 1920, h: 1280,
-      h1: 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.',
-      strip: [['Families', 'Six part families<br>shown below'], ['Finish', 'Plated, anodized, powder coated,<br>printed and marked'], ['Supply', 'Prototype to<br>production quantities']],
-    })}
-
-    <section class="solid" data-gl="rest" id="families">${partsViewer(R)}
+    <section class="solid" data-gl="rest" id="parts">${partsViewer(R)}
     </section>
 ${next(R, 'quality/', 'Quality', 'How every part is inspected before dispatch.')}
 ${cbox(R)}`,
@@ -649,6 +634,21 @@ const nf = layout({
   .replace('data-root=""', 'data-root="/"')
   .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n');
 writeFileSync(join(ROOT, '404.html'), nf);
+
+// the parts page is now a section of Manufacturing: old links are sent on, keeping the part they named
+writeFileSync(join(ROOT, 'parts-gallery', 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parts We Make - Progressive Industries</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${SITE}/manufacturing/">
+<meta http-equiv="refresh" content="0; url=../manufacturing/#parts">
+<script>location.replace('../manufacturing/' + (location.hash || '#parts'));</script>
+</head>
+<body><p><a href="../manufacturing/#parts">Parts we make</a></p></body>
+</html>
+`);
 console.log('wrote 404.html');
 
 const today = new Date().toISOString().slice(0, 10);

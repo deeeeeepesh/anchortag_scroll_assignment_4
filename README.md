@@ -92,8 +92,9 @@ legacy/                   the file that was in this repository before the site (
   Mono for the labels, both self-hosted.
 - **Home:** the "From prototype to production" stages are played by clicking the stage names or the
   arrows (they also advance on their own); the page does not hold the scroll.
-- **Parts we make:** the six part families are tabs. Each shows a turning 3D model drawn in code
-  (`assets/js/parts-viewer.js`) beside the photograph of the real parts.
+- **Parts we make:** a section of the Manufacturing page, after the eight processes. The six part
+  families are tabs; each shows a turning 3D model drawn in code (`assets/js/parts-viewer.js`)
+  beside the photograph of the real parts. `parts-gallery/` only redirects there.
 - **Content:** taken from the company's existing site and the company profile (PDF); where the two
   overlap, the profile is used as the latest information. The company was started in 1999, so the
   site says "since 1999" instead of the profile's "22 years".

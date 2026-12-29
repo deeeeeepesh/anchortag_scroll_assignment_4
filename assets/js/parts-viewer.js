@@ -135,7 +135,7 @@ export function start(canvas, host) {
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => { if (!drag) return; yaw += (e.clientX - drag.x) * 0.01; pitch = Math.max(-0.25, Math.min(0.55, pitch + (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; idle = 0; });
   const end = () => { drag = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-  host.addEventListener('tabchange', (e) => { cur = e.detail; yaw = -0.6; pitch = 0; idle = 0; });
+  host.addEventListener('tabchange', (e) => { cur = e.detail; yaw = -0.6; pitch = 0; idle = 9; });
   cur = Math.max(0, [...host.querySelectorAll('[data-tab]')].findIndex((t) => t.getAttribute('aria-selected') === 'true')); shown = cur;
 
   const fit = () => { const r = canvas.parentElement.getBoundingClientRect(); const w = Math.max(1, r.width); const h = Math.max(1, r.height); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = w / h < 1 ? 14.5 : 10.5; camera.updateProjectionMatrix(); };
