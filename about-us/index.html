@@ -6,7 +6,7 @@
   <title>About Us - Progressive Industries</title>
   <meta name="description" content="Progressive Industries is a precision parts manufacturing company, in business since 1999, offering an integrated product-realisation service from raw material development to machining, plating, painting, printing and marking.">
   <link rel="canonical" href="https://progressiveindustries.in/about-us/">
-  <meta name="theme-color" content="#0f0f0f">
+  <meta name="theme-color" content="#02306f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Progressive Industries">
   <meta property="og:title" content="About Us - Progressive Industries">
@@ -15,25 +15,24 @@
   <meta property="og:image" content="https://progressiveindustries.in/assets/img/facility/cnc-machine-shop.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/img/facility/cnc-machine-shop.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="../assets/css/main.css?v=469bed42">
+  <link rel="stylesheet" href="../assets/css/main.css?v=e67723c3">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js","three/addons/":"../assets/vendor/three/jsm/"}}</script>
-  <script type="module" src="../assets/js/app.js?v=469bed42"></script>
+  <script type="module" src="../assets/js/app.js?v=e67723c3"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Progressive Industries","url":"https://progressiveindustries.in","logo":"https://progressiveindustries.in/assets/img/logo.svg","email":"info@progindmfg.com","telephone":"+91 44-2262 3999","address":{"@type":"PostalAddress","streetAddress":"Unit 44 & 45, SDF III, Phase II, MEPZ, Tambaram","addressLocality":"Chennai","postalCode":"600045","addressRegion":"Tamil Nadu","addressCountry":"IN"}}</script>
 </head>
 <body data-page="about" data-scene="" data-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="gl" aria-hidden="true"></canvas>
 
-  <header class="head dark">
-    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo.svg" width="104" height="44" alt="Progressive Industries"><img src="../assets/img/logo-light.svg" width="104" height="44" alt="" aria-hidden="true"></a>
+  <header class="head">
+    <a class="logo" href="../" aria-label="Progressive Industries — home"><img src="../assets/img/logo.svg" width="118" height="50" alt="Progressive Industries"></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../about-us/" aria-current="page">About us</a>
-      <a href="../manufacturing/">Manufacturing</a>
-      <a href="../parts-gallery/">Parts gallery</a>
-      <a href="../quality/">Quality</a>
+      <a href="../about-us/" aria-current="page"><i>1.0</i>About us</a>
+      <a href="../manufacturing/"><i>2.0</i>Manufacturing</a>
+      <a href="../quality/"><i>3.0</i>Quality</a>
     </nav>
     <a class="btn head__cta" href="../contact-us/">Contact us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -44,9 +43,8 @@
       <li><a href="../"><i>01</i>Home</a></li>
       <li><a href="../about-us/" aria-current="page"><i>02</i>About us</a></li>
       <li><a href="../manufacturing/"><i>03</i>Manufacturing</a></li>
-      <li><a href="../parts-gallery/"><i>04</i>Parts gallery</a></li>
-      <li><a href="../quality/"><i>05</i>Quality</a></li>
-      <li><a href="../contact-us/"><i>06</i>Contact</a></li>
+      <li><a href="../quality/"><i>04</i>Quality</a></li>
+      <li><a href="../contact-us/"><i>05</i>Contact</a></li>
     </ol>
     <div class="menu__foot">
       <a href="mailto:info@progindmfg.com">info@progindmfg.com</a>
@@ -56,13 +54,19 @@
 
   <main id="main">
 
-    <section class="hero hero--sub" data-gl="rest" data-dark>
-      <div class="hero__img"><img src="../assets/img/facility/cnc-machine-shop.webp" alt="CNC machining centres on the Progressive Industries shop floor" fetchpriority="high"></div>
+    <section class="hero hero--sub solid" data-gl="rest">
+      <div class="hero__frame" aria-hidden="true"></div>
       <div class="hero__in">
-        <span class="tag tag--light">About us</span>
-        <h1 class="h1">About Progressive Industries.</h1>
+        <span class="tag">About us</span>
+        <h1 class="h1 hero__h">About Progressive Industries.</h1>
         
+        
+        <a class="hero__down" href="#start" aria-label="Continue to the page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       </div>
+      <div class="hero__marks mono" aria-hidden="true"><span>Experience</span><span>Markets</span><span>Location</span></div>
+    </section>
+    <section class="solid" data-gl="rest" id="start">
+      <figure class="bleed"><img src="../assets/img/facility/cnc-machine-shop.webp" width="1600" height="900" alt="CNC machining centres on the Progressive Industries shop floor" fetchpriority="high"></figure>
       <div class="hero__strip x">
         <div><span class="mono">Experience</span><p>Precision parts<br>manufacturing since 1999</p></div>
         <div><span class="mono">Markets</span><p>Wireless communication,<br>automation, LED lighting</p></div>
@@ -115,6 +119,10 @@
       </div>
     </section>
 
+    <section class="solid" data-gl="rest">
+      <a class="next x" href="../manufacturing/" data-reveal><span class="mono">Next</span><span class="next__t">Manufacturing</span><span class="small">How the parts are made: eight processes, from raw material to marking.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    </section>
+
     <section class="sec solid" data-gl="rest">
       <div class="cbox x" data-reveal>
         <div><p class="h3"><span>Have a part that needs making?</span>We are always here to serve you!</p></div>
@@ -129,8 +137,8 @@
 
   <footer class="foot" data-dark>
     <div class="foot__top">
-      <p class="h2 foot__big">Precision engineering &amp; manufacturing.</p>
-      <a class="btn btn--light" href="../contact-us/">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <img class="foot__logo" src="../assets/img/logo-light.svg" width="460" height="195" alt="Progressive Industries" loading="lazy">
+      <a class="foot__up" href="#main">↑ Back to the top</a>
     </div>
     <div class="foot__grid">
       <div>
@@ -143,7 +151,7 @@
       </div>
       <div>
         <h4>Information</h4>
-        <ul><li><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../parts-gallery/">Parts gallery</a></li><li><a href="../quality/">Quality</a></li><li><a href="../contact-us/">Contact us</a></li></ul>
+        <ul><li><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../quality/">Quality</a></li><li><a href="../contact-us/">Contact us</a></li></ul>
       </div>
       <div>
         <h4>Certification</h4>
@@ -153,7 +161,7 @@
     <div class="foot__bar mono">
       <span>© <span data-year>2026</span> Progressive Industries</span>
       <span>Designed and executed by <a href="https://deda.systems" target="_blank" rel="noopener">deda.systems</a></span>
-      <a href="#main">Back to the top ↑</a>
+      <a href="../contact-us/">Get a quote →</a>
     </div>
   </footer>
 </body>

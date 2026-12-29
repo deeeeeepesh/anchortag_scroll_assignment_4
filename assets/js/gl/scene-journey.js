@@ -345,7 +345,7 @@ export function create(stage) {
   const ground = stage.addGround(0);
   // a faint grey pool under the set piece, so it sits on something on the white page
   const pool = new THREE.Mesh(new THREE.CircleGeometry(3.4, 64), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: texture(256, 256, (c) => {
-    const gr = c.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(206,212,218,.55)'); gr.addColorStop(0.6, 'rgba(222,226,230,.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256); }).t }));
+    const gr = c.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(176,182,190,.5)'); gr.addColorStop(0.6, 'rgba(200,204,210,.22)'); gr.addColorStop(1, 'rgba(226,227,229,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256); }).t }));
   pool.rotation.x = -Math.PI / 2; pool.position.y = -0.004; rig.add(pool);
   const cur = { x: 0, y: 0, s: 1 }; let first = true;
 

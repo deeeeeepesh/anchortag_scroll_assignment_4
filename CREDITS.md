@@ -29,6 +29,5 @@ The other files in `assets/img/stock/` are spares from earlier versions and are 
 
 ## Software and data
 - three.js r170 — MIT (`assets/vendor/three/LICENSE`)
-- Inter typeface — SIL Open Font License 1.1 (`assets/fonts/Inter-OFL.txt`)
-- Space Mono typeface — SIL Open Font License 1.1 (`assets/fonts/SpaceMono-OFL.txt`)
+- Geist and Geist Mono typefaces — SIL Open Font License 1.1 (`assets/fonts/Geist-OFL.txt`)
 - Globe land mask derived from Natural Earth (public domain) via the `world-atlas` package (ISC)

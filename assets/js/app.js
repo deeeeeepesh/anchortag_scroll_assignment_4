@@ -79,10 +79,56 @@ addEventListener('click', (e) => {
   scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * parseFloat(b.dataset.jump), behavior: reduced ? 'auto' : 'smooth' });
 });
 
+/* ---------- Stepper: a 3D section played stage by stage, by click instead of by scroll ---------- */
+$$('[data-stepper]').forEach((sec) => {
+  const steps = $$('[data-step]', sec); const marks = $$('[data-mark]', sec); const n = steps.length;
+  const PLAY = 5.5; const HOLD = 2.5;            // seconds: the stage's motion, then a pause before the next
+  let i = 0; let t = 0; let seen = false; let last = 0; let auto = !reduced;
+  const show = () => { steps.forEach((s, k) => s.classList.toggle('cur', k === i)); marks.forEach((s, k) => s.classList.toggle('cur', k === i)); };
+  const set = (k, byUser) => { i = (k + n) % n; t = 0; if (byUser) auto = false; show(); };
+  sec.dataset.p = '0';
+  // the 3D canvas is fixed to the window; carry it along with this block so the model stays in its box
+  const gl = $('#gl');
+  const carry = () => { const r = sec.getBoundingClientRect(); if (gl && r.bottom > -40 && r.top < innerHeight + 40) gl.style.transform = `translate3d(0,${r.top.toFixed(1)}px,0)`; };
+  addEventListener('scroll', carry, { passive: true }); addEventListener('resize', carry); carry();
+  sec.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go], [data-prev], [data-next]'); if (!b) return;
+    set(b.dataset.go !== undefined ? +b.dataset.go : i + (b.hasAttribute('data-next') ? 1 : -1), true);
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.35 }).observe(sec);
+  const tick = (now) => {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!seen || document.hidden) return;
+    t += dt;
+    if (auto && t > PLAY + HOLD) set(i + 1, false);
+    const k = Math.min(1, t / PLAY);
+    sec.dataset.p = ((i + 0.02 + k * 0.86) / n).toFixed(4);
+    sec.style.setProperty('--p', ((i + k) / n).toFixed(3));
+  };
+  requestAnimationFrame(tick);
+});
+
+/* ---------- Parts viewer: fetched only on the page that has it ---------- */
+const pv = $('[data-viewer]');
+if (pv) {
+  const startPv = () => import('./parts-viewer.js').then((m) => m.start($('canvas', pv), pv)).catch((err) => { doc.classList.add('no-pv'); console.warn('3D viewer unavailable, showing the photographs only.', err); });
+  if (document.readyState === 'complete') startPv(); else addEventListener('load', startPv, { once: true });
+}
+
 /* ---------- Tabs ---------- */
 $$('[data-tabs]').forEach((box) => {
   const tabs = $$('[data-tab]', box); const panes = $$('[data-pane]', box); let cur = 0;
-  const go = (i) => { cur = (i + tabs.length) % tabs.length; tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === cur))); panes.forEach((p, k) => p.classList.toggle('on', k === cur)); };
+  const count = $('[data-count]', box); const two = (n) => String(n).padStart(2, '0');
+  const go = (i) => {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === cur))); panes.forEach((p, k) => p.classList.toggle('on', k === cur));
+    if (count) count.textContent = `${two(cur + 1)} / ${two(tabs.length)}`;
+    box.dispatchEvent(new CustomEvent('tabchange', { detail: cur }));
+  };
+  // a link such as manufacturing/#printed-panels opens that tab
+  const want = panes.findIndex((p) => p.id && `#${p.id}` === location.hash); if (want > 0) go(want);
+  if (want >= 0) addEventListener('load', () => setTimeout(() => scrollTo(0, box.getBoundingClientRect().top + scrollY - 96), 60));
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
   $('[data-prev]', box)?.addEventListener('click', () => go(cur - 1));
   $('[data-next]', box)?.addEventListener('click', () => go(cur + 1));
