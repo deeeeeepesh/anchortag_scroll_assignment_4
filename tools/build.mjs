@@ -249,34 +249,21 @@ const fig = (R, src, w, h, alt, cap, sub) =>
 const capRows = (R, onPage) => CAPS.map(([k, slug, name], i) =>
   `<a class="row" href="${onPage ? '' : `${R}manufacturing/`}#${slug}">${ICON[k]}<span>${name}</span><i>0${i + 1}</i></a>`).join('\n          ');
 
-const TABS = ['Brackets &amp; Clamps', 'RF/MF Enclosures', 'Heat Sinks', 'Electroplated Parts', 'Powder Coated', 'Printed Panels'];
-// part families as tabs: a turning 3D model on the right, the photograph and description on the left
+// real parts, converted from the customer STEP files: one turning model, material buttons and arrows
 const partsViewer = (R) => `
-      <div class="pv x" data-tabs data-viewer>
+      <div class="pv pv--cad x" data-viewer data-cad="aluminium:9,brass:10" data-models="${R}assets/models/">
         <div class="pv__main">
-          <div class="pv__head">
-            <h2 class="pv__title" data-reveal>Parts<br>we make</h2>
-            <p class="small" data-reveal>Components made to customer drawings and specifications. We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
-          </div>
-          <div class="pv__panes">
-${PARTS.map(([slug, name, blurb, w, h], i) => `            <article class="pv__pane${i ? '' : ' on'}" data-pane id="${slug}">
-              <span class="mono">0${i + 1} / 0${PARTS.length}</span>
-              <h3>${name}</h3>
-              <p class="small">${blurb}</p>
-              <figure><img src="${R}assets/img/parts/${slug}.webp" width="${w}" height="${h}" alt="${name} manufactured by Progressive Industries" loading="lazy"><figcaption class="mono">Photograph: parts from our production</figcaption></figure>
-              <a class="btn" href="${R}contact-us/?part=${encodeURIComponent(name.replace(/&amp;/g, '&'))}">Send enquiry ${arrow}</a>
-            </article>`).join('\n')}
-          </div>
+          <div class="pv__head"><h2 class="pv__title" data-reveal>Parts<br>we make</h2></div>
         </div>
         <div class="pv__stage">
-          <div class="pv__tabs" role="tablist" aria-label="Part families">
-            ${TABS.map((t, i) => `<button type="button" role="tab" data-tab aria-selected="${i === 0}">${t}</button>`).join('')}
+          <div class="pv__tabs" role="group" aria-label="Material">
+            <button type="button" data-mat="aluminium" aria-selected="true">Aluminium</button><button type="button" data-mat="brass" aria-selected="false">Brass</button>
           </div>
           <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas></div>
           <div class="pv__nav">
-            <button type="button" data-prev aria-label="Previous part family">${arrow}</button>
-            <button type="button" data-next aria-label="Next part family">${arrow}</button>
-            <span class="pv__count mono" data-count>01 / 0${PARTS.length}</span>
+            <button type="button" data-prev aria-label="Previous part">${arrow}</button>
+            <button type="button" data-next aria-label="Next part">${arrow}</button>
+            <span class="pv__count mono" data-count>01 / 19</span>
           </div>
         </div>
       </div>`;
@@ -342,22 +329,7 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
     </section>
 
     <section class="solid" data-gl="rest" id="parts">
-      <div class="pv pv--cad x" data-viewer data-cad="aluminium:9,brass:10" data-models="${R}assets/models/">
-        <div class="pv__main">
-          <div class="pv__head"><h2 class="pv__title" data-reveal>Parts<br>we make</h2></div>
-        </div>
-        <div class="pv__stage">
-          <div class="pv__tabs" role="group" aria-label="Material">
-            <button type="button" data-mat="aluminium" aria-selected="true">Aluminium</button><button type="button" data-mat="brass" aria-selected="false">Brass</button>
-          </div>
-          <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas></div>
-          <div class="pv__nav">
-            <button type="button" data-prev aria-label="Previous part">${arrow}</button>
-            <button type="button" data-next aria-label="Next part">${arrow}</button>
-            <span class="pv__count mono" data-count>01 / 19</span>
-          </div>
-        </div>
-      </div>
+${partsViewer(R)}
     </section>
 
     <section class="sec solid" data-gl="rest" id="quality">
@@ -489,7 +461,8 @@ ${PROCS.map((q, j) => `              <li><a href="#${q.id}"${j === i ? ' class="
       </section>`).join('\n')}
     </div>
 
-    <section class="solid" data-gl="rest" id="parts">${partsViewer(R)}
+    <section class="solid" data-gl="rest" id="parts">
+${partsViewer(R)}
     </section>
 ${next(R, 'quality/', 'Quality', 'How every part is inspected before dispatch.')}
 ${cbox(R)}`,
@@ -647,7 +620,7 @@ writeFileSync(join(ROOT, 'parts-gallery', 'index.html'), `<!doctype html>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${SITE}/manufacturing/">
 <meta http-equiv="refresh" content="0; url=../manufacturing/#parts">
-<script>location.replace('../manufacturing/' + (location.hash || '#parts'));</script>
+<script>location.replace('../manufacturing/#parts');</script>
 </head>
 <body><p><a href="../manufacturing/#parts">Parts we make</a></p></body>
 </html>
