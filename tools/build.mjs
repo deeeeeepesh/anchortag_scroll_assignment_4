@@ -22,7 +22,7 @@ const VIDEO_ID = 'TKwL5NFN7g8';
 // [id, path, label]
 const NAV = [
   ['about', 'about-us/', 'About us'],
-  ['manufacturing', 'manufacturing/', 'Manufacturing'],
+  ['manufacturing', 'manufacturing/', 'Manufacturing capabilities'],
   ['quality', 'quality/', 'Quality'],
 ];
 
@@ -249,34 +249,21 @@ const fig = (R, src, w, h, alt, cap, sub) =>
 const capRows = (R, onPage) => CAPS.map(([k, slug, name], i) =>
   `<a class="row" href="${onPage ? '' : `${R}manufacturing/`}#${slug}">${ICON[k]}<span>${name}</span><i>0${i + 1}</i></a>`).join('\n          ');
 
-const TABS = ['Brackets &amp; Clamps', 'RF/MF Enclosures', 'Heat Sinks', 'Electroplated Parts', 'Powder Coated', 'Printed Panels'];
-// part families as tabs: a turning 3D model on the right, the photograph and description on the left
+// real parts, converted from the customer STEP files: one turning model, material buttons and arrows
 const partsViewer = (R) => `
-      <div class="pv x" data-tabs data-viewer>
+      <div class="pv pv--cad x" data-viewer data-cad="aluminium:9,brass:10" data-models="${R}assets/models/">
         <div class="pv__main">
-          <div class="pv__head">
-            <h2 class="pv__title" data-reveal>Parts<br>we make</h2>
-            <p class="small" data-reveal>Components made to customer drawings and specifications. We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
-          </div>
-          <div class="pv__panes">
-${PARTS.map(([slug, name, blurb, w, h], i) => `            <article class="pv__pane${i ? '' : ' on'}" data-pane id="${slug}">
-              <span class="mono">0${i + 1} / 0${PARTS.length}</span>
-              <h3>${name}</h3>
-              <p class="small">${blurb}</p>
-              <figure><img src="${R}assets/img/parts/${slug}.webp" width="${w}" height="${h}" alt="${name} manufactured by Progressive Industries" loading="lazy"><figcaption class="mono">Photograph: parts from our production</figcaption></figure>
-              <a class="btn" href="${R}contact-us/?part=${encodeURIComponent(name.replace(/&amp;/g, '&'))}">Send enquiry ${arrow}</a>
-            </article>`).join('\n')}
-          </div>
+          <div class="pv__head"><h2 class="pv__title" data-reveal>Parts<br>we make</h2></div>
         </div>
         <div class="pv__stage">
-          <div class="pv__tabs" role="tablist" aria-label="Part families">
-            ${TABS.map((t, i) => `<button type="button" role="tab" data-tab aria-selected="${i === 0}">${t}</button>`).join('')}
+          <div class="pv__tabs" role="group" aria-label="Material">
+            <button type="button" data-mat="aluminium" aria-selected="true">Aluminium</button><button type="button" data-mat="brass" aria-selected="false">Brass</button>
           </div>
           <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas></div>
           <div class="pv__nav">
-            <button type="button" data-prev aria-label="Previous part family">${arrow}</button>
-            <button type="button" data-next aria-label="Next part family">${arrow}</button>
-            <span class="pv__count mono" data-count>01 / 0${PARTS.length}</span>
+            <button type="button" data-prev aria-label="Previous part">${arrow}</button>
+            <button type="button" data-next aria-label="Next part">${arrow}</button>
+            <span class="pv__count mono" data-count>01 / 19</span>
           </div>
         </div>
       </div>`;
@@ -304,7 +291,7 @@ const pages = [
       h1: 'Precision engineering<br>&amp; manufacturing.',
       lead: 'High-precision CNC machining and engineering solutions, from prototype development to production.', cells: false,
       state: 'We are into precision parts manufacturing since 1999, supplying components to international customers in wireless communication, automation and LED lighting, from early-stage prototypes through production quantities.',
-      btns: `<a class="btn" href="${R}manufacturing/">Manufacturing ${arrow}</a><a class="btn btn--ghost" href="${R}manufacturing/#parts">Parts we make ${arrow}</a>`,
+      btns: `<a class="btn" href="${R}manufacturing/">Manufacturing capabilities ${arrow}</a><a class="btn btn--ghost" href="${R}manufacturing/#parts">Parts we make ${arrow}</a>`,
       strip: [['Machining', 'CNC 4 &amp; 5 Axes<br>machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
     })}
 
@@ -315,44 +302,31 @@ ${GLANCE.map(([v, k]) => `        <div data-reveal><dt>${k}</dt><dd>${v}</dd></d
     </section>
 
     <section class="solid" data-gl="rest" id="manufacturing">
-      <div class="duo x">
+      <div class="duo duo--solo x">
         <div class="duo__main">
           <span class="tag" data-reveal>Manufacturing</span>
           <h2 class="h2" data-reveal>High-precision CNC machining and engineering solutions for global OEMs.</h2>
           <p class="small" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
-          <a class="btn" href="${R}manufacturing/" data-reveal>Manufacturing ${arrow}</a>
+          <a class="btn" href="${R}manufacturing/" data-reveal>Manufacturing capabilities ${arrow}</a>
         </div>
-        <div class="duo__side"><div class="rows x">
-          ${capRows(R, false)}
-        </div></div>
       </div>
     </section>
 
-    <section class="tl" id="story" data-gl="story" data-pin style="--len:520" aria-label="From prototype to production">
+    <section class="tl" id="story" data-gl="story" data-pin style="--len:520" aria-label="Our process flow">
       <div class="tl__pin">
         <div class="tl__view">
           <ol class="tl__list">
 ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"' : ''}><button type="button" data-jump="${((i + 0.5) / STEPS.length).toFixed(3)}"><i>0${i + 1}</i>${short}</button></li>`).join('\n')}
           </ol>
         </div>
-        <div class="tl__text x">${STEPS.map(([title, text], i) => tlStep({ tag: 'From prototype to production', title, text, no: `0${i + 1}`, step: i })).join('')}
+        <div class="tl__text x">${STEPS.map(([title, text], i) => tlStep({ tag: 'Our process flow', title, text, no: `0${i + 1}`, step: i })).join('')}
           <div class="meter" aria-hidden="true"><i></i></div>
         </div>
       </div>
     </section>
 
     <section class="solid" data-gl="rest" id="parts">
-      <div class="duo x">
-        <div class="duo__main">
-          <span class="tag" data-reveal>Parts we make</span>
-          <h2 class="h2" data-reveal>Components made to customer drawings and specifications.</h2>
-          <p class="small" data-reveal>We support customers through the product-realisation journey, helping coordinate the activities required to move from a drawing or prototype to repeatable production supply.</p>
-          <a class="btn" href="${R}manufacturing/#parts" data-reveal>Parts we make ${arrow}</a>
-        </div>
-        <div class="duo__side"><div class="rows x">
-          ${PARTS.map(([, name], i) => `<a class="row" href="${R}manufacturing/#${PARTS[i][0]}">${ICON.part}<span>${name}</span><i>0${i + 1}</i></a>`).join('\n          ')}
-        </div></div>
-      </div>
+${partsViewer(R)}
     </section>
 
     <section class="sec solid" data-gl="rest" id="quality">
@@ -426,18 +400,18 @@ ${ABOUT.map(([short, title, text], i) => `        <article class="cell" data-rev
         ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting plated parts under a microscope', '04', 'Inspection')}
       </div>
     </section>
-${next(R, 'manufacturing/', 'Manufacturing', 'How the parts are made: eight processes, from raw material to marking.')}
+${next(R, 'manufacturing/', 'Manufacturing capabilities', 'How the parts are made: eight processes, from raw material to marking.')}
 ${cbox(R)}`,
   },
 
   /* ------------------------------------------------------------------------ */
   {
     id: 'manufacturing', path: 'manufacturing/', scene: 'process', preload: 'stock/cnc-milling-coolant.webp',
-    title: 'Manufacturing - Progressive Industries',
+    title: 'Manufacturing Capabilities - Progressive Industries',
     desc: 'Contract manufacturing of customer specific parts: enclosures, housings, filter bodies, switch bodies, brackets, panels and heatsinks. CNC 4 and 5 axes machining, CNC turning, plating, anodizing, powder coating, printing and marking.',
     body: (R) => `${hero(R, {
-      sub: true, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Manufacturing',
-      h1: 'We contract manufacture customer specific parts.',
+      sub: true, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Capabilities',
+      h1: 'Manufacturing capabilities.', lead: 'We contract manufacture customer specific parts.',
       btns: `<a class="btn" href="#raw-material">Our processes ${arrow}</a>`,
       strip: [['Parts', 'Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Materials', 'Precision aluminium<br>and brass components']],
     })}
@@ -445,7 +419,7 @@ ${cbox(R)}`,
     <section class="solid" data-gl="rest">
       <div class="policy x">
         <div class="policy__main">
-          <span class="tag" data-reveal>Manufacturing capabilities</span>
+          <span class="tag" data-reveal>Machining</span>
           <h2 class="h2" data-reveal>Precision CNC machining.</h2>
           <p class="small" data-reveal>Our manufacturing facility is equipped with multiple CNC 4 and 5 axes machining centres. These capabilities support the machining of precision aluminium and brass components, including parts that require multi-face machining and carefully controlled manufacturing processes.</p>
         </div>
@@ -455,17 +429,6 @@ ${cbox(R)}`,
             ${li(['CNC 4 &amp; 5 Axes machining centres for precision milling and multi-face machining requirements.', '1 x CNC Turning Centre (Lathe) for precision turning operations.', 'Machining support for prototype, development and production quantities.', 'Process planning and fixture design supported by in-house engineering.', 'Manufacturing of components to customer drawings and specifications.'])}
           </ol>
         </div>
-      </div>
-    </section>
-
-    <section class="solid" data-gl="rest">
-      <div class="ctab x">
-        <div class="ctab__head">
-          <span class="tag" data-reveal>Capabilities</span>
-          <h2 class="h2" data-reveal>Materials, processes and finishes at a glance.</h2>
-          <p class="small" data-reveal>We support a range of post-production finishing requirements to help customers receive components closer to their final application requirements.</p>
-        </div>
-${CAPS.map(([k, slug, name, text]) => `        <a class="ctab__row" href="#${slug}"><h3 class="h3">${name}</h3><p class="small">${text}</p><div class="ctab__ico">${ISO[k]}</div></a>`).join('\n')}
       </div>
     </section>
 
@@ -484,7 +447,8 @@ ${PROCS.map((q, j) => `              <li><a href="#${q.id}"${j === i ? ' class="
       </section>`).join('\n')}
     </div>
 
-    <section class="solid" data-gl="rest" id="parts">${partsViewer(R)}
+    <section class="solid" data-gl="rest" id="parts">
+${partsViewer(R)}
     </section>
 ${next(R, 'quality/', 'Quality', 'How every part is inspected before dispatch.')}
 ${cbox(R)}`,
@@ -642,7 +606,7 @@ writeFileSync(join(ROOT, 'parts-gallery', 'index.html'), `<!doctype html>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${SITE}/manufacturing/">
 <meta http-equiv="refresh" content="0; url=../manufacturing/#parts">
-<script>location.replace('../manufacturing/' + (location.hash || '#parts'));</script>
+<script>location.replace('../manufacturing/#parts');</script>
 </head>
 <body><p><a href="../manufacturing/#parts">Parts we make</a></p></body>
 </html>
