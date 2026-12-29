@@ -244,29 +244,31 @@ a.ctab__row:hover .small { color: #c9d6ea; }
 a.ctab__row:hover .ctab__ico { color: var(--cyan); }
 
 /* ---------- Parts viewer: families as tabs, a turning 3D model, arrows ---------- */
-.pv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); margin: 0 var(--pad); border: 1px solid var(--line); }
+/* as on the reference: a boxed title cell on the left; the tabs, model and arrows on the right, set lower */
+.pv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; margin: clamp(60px, 8vw, 130px) var(--pad) 0; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
 #parts { scroll-margin-top: 96px; }
-.pv__main { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
-.pv__head { padding: clamp(60px, 6vw, 100px) var(--cell) 30px; display: grid; gap: 20px; justify-items: start; border-bottom: 1px solid var(--line); }
+.pv__main { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+.pv__title { font-size: clamp(46px, 5.6vw, 96px); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
+.pv__head { padding: clamp(34px, 3.4vw, 56px) var(--cell) 34px; display: grid; gap: clamp(30px, 4vw, 70px); justify-items: start; border-bottom: 1px solid var(--line); }
 .pv__panes { position: relative; flex: 1; }
 .pv__pane { display: none; padding: var(--cell); gap: 16px; align-content: start; justify-items: start; }
 .pv__pane.on { display: grid; }
 .pv__pane .mono { color: var(--navy); }
 .pv__pane h3 { font-size: clamp(26px, 2.6vw, 42px); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; }
 .pv__pane figure { width: 100%; background: var(--white); border: 1px solid var(--line); display: grid; place-items: center; }
-.pv__pane figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; padding: 14px; }
+.pv__pane figure img { width: 100%; aspect-ratio: 16 / 7; object-fit: contain; padding: 12px; }
 .pv__pane figcaption { width: 100%; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--grey); font-size: 12px; }
-.pv__stage { display: flex; flex-direction: column; min-width: 0; }
-.pv__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pv__tabs button { min-height: 62px; padding: 10px 12px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-size: 16px; line-height: 1.15; letter-spacing: -.015em; transition: background .25s, color .25s; }
-.pv__tabs button:nth-child(3n+1) { border-left: 0; }
+.pv__stage { display: flex; flex-direction: column; min-width: 0; margin-top: clamp(90px, 13vw, 220px); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pv__tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pv__tabs button { min-height: 58px; padding: 10px 8px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-size: 15px; line-height: 1.15; letter-spacing: -.015em; transition: background .25s, color .25s; }
+.pv__tabs button:first-child { border-left: 0; }
 .pv__tabs button:hover { background: var(--panel); }
 .pv__tabs button[aria-selected="true"] { background: var(--navy); color: var(--white); }
 .pv__view { position: relative; flex: 1; min-height: clamp(360px, 44vw, 660px); }
 .pv__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .pv__view canvas:active { cursor: grabbing; }
 .pv__hint { position: absolute; left: var(--cell); top: var(--cell); color: var(--soft); pointer-events: none; }
-.pv__nav { display: grid; grid-template-columns: 1fr 1fr auto; border-top: 1px solid var(--line); }
+.pv__nav { border-right: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr auto; width: min(100%, 460px); border-top: 1px solid var(--line); }
 .pv__nav button { height: 76px; display: grid; place-items: center; transition: background .25s, color .25s; }
 .pv__nav button + button { border-left: 1px solid var(--line); }
 .pv__nav button:hover { background: var(--navy); color: var(--white); }
@@ -366,8 +368,11 @@ main::after { content: ""; display: block; height: clamp(70px, 9vw, 150px); back
   .sys__main { padding-top: 70px; border-bottom: 1px solid var(--line); }
   .cbox > div:first-child { padding-bottom: 6px; border-right: 0; }
   .contact__info { border-bottom: 1px solid var(--line); }
+  .pv { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .pv__main { display: contents; }
-  .pv__head { order: 0; } .pv__stage { order: 1; border-bottom: 1px solid var(--line); } .pv__panes { order: 2; }
+  .pv__head { order: 0; } .pv__stage { order: 1; margin-top: 0; border-right: 0; border-top: 0; } .pv__panes { order: 2; }
+  .pv__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pv__tabs button:nth-child(4) { border-left: 0; }
+  .pv__nav { width: 100%; border-right: 0; }
   .cells { grid-template-columns: 1fr 1fr; }
   .next { grid-template-columns: 1fr auto; } .next .mono { grid-column: 1 / -1; } .next .small { display: none; }
   .ctab__row { grid-template-columns: 1fr 96px; }
@@ -404,7 +409,7 @@ main::after { content: ""; display: block; height: clamp(70px, 9vw, 150px); back
   .cells, .figs, .form__row { grid-template-columns: 1fr; }
   .pv__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pv__tabs button { border-left: 1px solid var(--line); font-size: 14.5px; min-height: 54px; }
-  .pv__tabs button:nth-child(odd) { border-left: 0; }
+  .pv__tabs button:nth-child(odd) { border-left: 0; } .pv__tabs button:nth-child(4) { border-left: 1px solid var(--line); }
   .pv__nav button { height: 60px; }
   .row { min-height: 68px; grid-template-columns: 26px 1fr auto; }
   .form__head { flex-direction: column; gap: 10px; }

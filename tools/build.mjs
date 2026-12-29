@@ -255,9 +255,8 @@ const partsViewer = (R) => `
       <div class="pv x" data-tabs data-viewer>
         <div class="pv__main">
           <div class="pv__head">
-            <span class="tag" data-reveal>Parts we make</span>
-            <h2 class="h2" data-reveal>Components made to customer drawings and specifications.</h2>
-            <p class="small" data-reveal>We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
+            <h2 class="pv__title" data-reveal>Parts<br>we make</h2>
+            <p class="small" data-reveal>Components made to customer drawings and specifications. We contract manufacture customer specific parts - Enclosures, Housings, Filter Body, Switch Body, Brackets, Panels, Heatsinks.</p>
           </div>
           <div class="pv__panes">
 ${PARTS.map(([slug, name, blurb, w, h], i) => `            <article class="pv__pane${i ? '' : ' on'}" data-pane id="${slug}">
@@ -273,7 +272,7 @@ ${PARTS.map(([slug, name, blurb, w, h], i) => `            <article class="pv__p
           <div class="pv__tabs" role="tablist" aria-label="Part families">
             ${TABS.map((t, i) => `<button type="button" role="tab" data-tab aria-selected="${i === 0}">${t}</button>`).join('')}
           </div>
-          <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas><span class="pv__hint mono">[ Drag to turn ]</span></div>
+          <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas></div>
           <div class="pv__nav">
             <button type="button" data-prev aria-label="Previous part family">${arrow}</button>
             <button type="button" data-next aria-label="Next part family">${arrow}</button>
@@ -329,13 +328,12 @@ ${GLANCE.map(([v, k]) => `        <div data-reveal><dt>${k}</dt><dd>${v}</dd></d
       </div>
     </section>
 
-    <section class="tl tl--tabs" id="story" data-gl="story" data-stepper aria-label="From prototype to production">
+    <section class="tl" id="story" data-gl="story" data-pin style="--len:520" aria-label="From prototype to production">
       <div class="tl__pin">
         <div class="tl__view">
           <ol class="tl__list">
-${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"' : ''}><button type="button" data-go="${i}"><i>0${i + 1}</i>${short}</button></li>`).join('\n')}
+${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"' : ''}><button type="button" data-jump="${((i + 0.5) / STEPS.length).toFixed(3)}"><i>0${i + 1}</i>${short}</button></li>`).join('\n')}
           </ol>
-          <div class="tl__arrows"><button type="button" data-prev aria-label="Previous stage">${arrow}</button><button type="button" data-next aria-label="Next stage">${arrow}</button></div>
         </div>
         <div class="tl__text x">${STEPS.map(([title, text], i) => tlStep({ tag: 'From prototype to production', title, text, no: `0${i + 1}`, step: i })).join('')}
           <div class="meter" aria-hidden="true"><i></i></div>

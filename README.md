@@ -90,8 +90,8 @@ legacy/                   the file that was in this repository before the site (
   and a numbered navigation bar. The navy and cyan of the company logo are the accent colours, with
   bracketed mono labels and cross marks at the joints of the grid. Text is set in Geist with Geist
   Mono for the labels, both self-hosted.
-- **Home:** the "From prototype to production" stages are played by clicking the stage names or the
-  arrows (they also advance on their own); the page does not hold the scroll.
+- **Home:** the "From prototype to production" stages play as the page is scrolled, like the
+  processes on the Manufacturing page; clicking a stage name jumps to it.
 - **Parts we make:** a section of the Manufacturing page, after the eight processes. The six part
   families are tabs; each shows a turning 3D model drawn in code (`assets/js/parts-viewer.js`)
   beside the photograph of the real parts. `parts-gallery/` only redirects there.
