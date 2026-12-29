@@ -103,7 +103,34 @@ function printedPanel() {
 
 const BUILD = [brackets, enclosure, heatSink, plated, powderCoated, printedPanel];
 
+// Real parts: meshes converted from the customer STEP files (assets/models/*.bin).
+// Layout of a file: vertex count, index count, box min and max (32 bytes), then
+// uint16 positions inside the box, int8 normals and uint32 indices.
+const MAT = { aluminium: () => metal(0xd9dde3, 0.36), brass: () => metal(0xc8a24c, 0.3) };
+async function loadPart(url, mat) {
+  const buf = await (await fetch(url)).arrayBuffer(); const dv = new DataView(buf);
+  const nv = dv.getUint32(0, true); const ni = dv.getUint32(4, true);
+  const min = [0, 1, 2].map((k) => dv.getFloat32(8 + k * 4, true)); const max = [0, 1, 2].map((k) => dv.getFloat32(20 + k * 4, true));
+  const pl = nv * 6 + ((nv * 6) % 4); const nl = nv * 3 + ((4 - ((nv * 3) % 4)) % 4);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Uint16Array(buf, 32, nv * 3), 3, true));
+  g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, 32 + pl, nv * 3), 3, true));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, 32 + pl + nl, ni), 1));
+  const size = max.map((v, k) => v - min[k]);
+  const m = new THREE.Mesh(g, MAT[mat]()); m.scale.set(size[0], size[1], size[2]); m.position.set(-size[0] / 2, -size[1] / 2, -size[2] / 2); m.castShadow = true;
+  // lay the part on its largest face, longest side across, then lean it towards the viewer
+  const flat = new THREE.Group(); flat.add(m);
+  const thin = size.indexOf(Math.min(...size));
+  if (thin === 0) flat.rotation.z = Math.PI / 2; else if (thin === 2) flat.rotation.x = -Math.PI / 2;
+  const turn = new THREE.Group(); turn.add(flat);
+  const rest = [0, 1, 2].filter((k) => k !== thin); const longAxis = size[rest[0]] >= size[rest[1]] ? rest[0] : rest[1];
+  if ((thin === 1 && longAxis === 2) || (thin === 0 && longAxis === 2) || (thin === 2 && longAxis === 1)) turn.rotation.y = Math.PI / 2;
+  const lean = new THREE.Group(); lean.add(turn); lean.rotation.x = 0.5;
+  return lean;
+}
+
 export function start(canvas, host) {
+  const cad = host.dataset.cad ? host.dataset.cad.split(',').flatMap((e) => { const [mat, n] = e.split(':'); return Array.from({ length: +n }, (_, i) => ({ mat, url: `${host.dataset.models}${mat}-${String(i + 1).padStart(2, '0')}.bin` })); }) : null;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
@@ -119,16 +146,20 @@ export function start(canvas, host) {
 
   // each family is built the first time it is shown, centred and scaled to the same footprint
   const made = [];
-  const get = (i) => {
-    if (!made[i]) {
-      const inner = BUILD[i](); const wrap = new THREE.Group(); wrap.add(inner);
+  const place = (i, inner) => {
+    {
+      const wrap = new THREE.Group(); wrap.add(inner);
       const b = new THREE.Box3().setFromObject(inner); const size = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3());
       const k = Math.min(4.3 / Math.hypot(size.x, size.z), 2.7 / size.y);
       inner.position.set(-c.x, -b.min.y, -c.z); wrap.scale.setScalar(k); wrap.position.y = FLOOR; wrap.userData.k = k; wrap.visible = false;
       wrap.traverse((o) => { if (o.isMesh && o.castShadow !== false) o.receiveShadow = true; });
       pivot.add(wrap); made[i] = wrap;
     }
-    return made[i];
+  };
+  // a real part is fetched the first time it is wanted; until it arrives there is nothing to show
+  const get = (i) => {
+    if (!made[i]) { if (cad) { made[i] = 'wait'; loadPart(cad[i].url, cad[i].mat).then((o) => place(i, o)).catch(() => { made[i] = null; }); } else place(i, BUILD[i]()); }
+    return made[i] && made[i] !== 'wait' ? made[i] : null;
   };
   let cur = 0; let shown = 0; let fade = 1;
   let yaw = -0.6; let pitch = 0; let drag = null; let idle = 9;
@@ -137,6 +168,14 @@ export function start(canvas, host) {
   const end = () => { drag = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   host.addEventListener('tabchange', (e) => { cur = e.detail; yaw = -0.6; pitch = 0; idle = 9; });
   cur = Math.max(0, [...host.querySelectorAll('[data-tab]')].findIndex((t) => t.getAttribute('aria-selected') === 'true')); shown = cur;
+  if (cad) {
+    // arrows step through every part; the material buttons jump to the first part of that material
+    const mats = [...host.querySelectorAll('[data-mat]')]; const count = host.querySelector('[data-count]'); const two = (n) => String(n).padStart(2, '0');
+    const go = (i) => { cur = (i + cad.length) % cad.length; yaw = -0.6; pitch = 0; idle = 9; mats.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mat === cad[cur].mat))); if (count) count.textContent = `${two(cur + 1)} / ${two(cad.length)}`; get((cur + 1) % cad.length); };
+    mats.forEach((b) => b.addEventListener('click', () => go(cad.findIndex((c) => c.mat === b.dataset.mat))));
+    host.querySelector('[data-prev]')?.addEventListener('click', () => go(cur - 1)); host.querySelector('[data-next]')?.addEventListener('click', () => go(cur + 1));
+    cur = 0; shown = 0; go(0);
+  }
 
   const fit = () => { const r = canvas.parentElement.getBoundingClientRect(); const w = Math.max(1, r.width); const h = Math.max(1, r.height); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = w / h < 1 ? 14.5 : 10.5; camera.updateProjectionMatrix(); };
   new ResizeObserver(fit).observe(canvas.parentElement); fit();
@@ -148,8 +187,8 @@ export function start(canvas, host) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!seen || document.hidden) return;
     // the outgoing model shrinks away, then the new one grows in
-    if (shown !== cur) { fade -= dt * 5; if (fade <= 0) { get(shown).visible = false; shown = cur; fade = 0; } } else fade = Math.min(1, fade + dt * 4);
-    const m = get(shown); m.visible = true; const e = fade * fade * (3 - 2 * fade); m.scale.setScalar(m.userData.k * (0.82 + 0.18 * e));
+    if (shown !== cur) { fade -= dt * 5; if (fade <= 0) { const o = get(shown); if (o) o.visible = false; shown = cur; fade = 0; } } else if (get(shown)) fade = Math.min(1, fade + dt * 4);
+    const m = get(shown); if (!m) { renderer.render(scene, camera); return; } m.visible = true; const e = fade * fade * (3 - 2 * fade); m.scale.setScalar(m.userData.k * (0.82 + 0.18 * e));
     idle += dt; if (!drag && idle > 1.5 && !still) yaw += dt * 0.3;
     pivot.rotation.y = yaw; pivot.rotation.x = pitch;
     renderer.render(scene, camera);

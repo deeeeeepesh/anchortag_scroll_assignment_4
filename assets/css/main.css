@@ -247,6 +247,10 @@ a.ctab__row:hover .ctab__ico { color: var(--cyan); }
 /* as on the reference: a boxed title cell on the left; the tabs, model and arrows on the right, set lower */
 .pv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; margin: clamp(60px, 8vw, 130px) var(--pad) 0; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
 #parts { scroll-margin-top: 96px; }
+.pv--cad { margin-bottom: clamp(60px, 8vw, 130px); }
+.pv--cad .pv__head { border-bottom: 0; padding-bottom: clamp(60px, 9vw, 150px); }
+.pv--cad .pv__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 460px); border-right: 1px solid var(--line); }
+.pv--cad .pv__view { border-top: 1px solid var(--line); margin-top: -1px; }
 .pv__main { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
 .pv__title { font-size: clamp(46px, 5.6vw, 96px); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
 .pv__head { padding: clamp(34px, 3.4vw, 56px) var(--cell) 34px; display: grid; gap: clamp(30px, 4vw, 70px); justify-items: start; border-bottom: 1px solid var(--line); }

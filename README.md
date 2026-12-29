@@ -92,6 +92,9 @@ legacy/                   the file that was in this repository before the site (
   Mono for the labels, both self-hosted.
 - **Home:** the "From prototype to production" stages play as the page is scrolled, like the
   processes on the Manufacturing page; clicking a stage name jumps to it.
+- **Home, parts we make:** nineteen real parts, converted from the customer STEP files into
+  compact meshes (`assets/models/*.bin`), turn one at a time; arrows step through them and two
+  buttons jump to the aluminium or the brass parts. Each mesh is fetched only when it is shown.
 - **Parts we make:** a section of the Manufacturing page, after the eight processes. The six part
   families are tabs; each shows a turning 3D model drawn in code (`assets/js/parts-viewer.js`)
   beside the photograph of the real parts. `parts-gallery/` only redirects there.

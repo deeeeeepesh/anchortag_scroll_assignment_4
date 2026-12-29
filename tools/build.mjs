@@ -342,16 +342,21 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
     </section>
 
     <section class="solid" data-gl="rest" id="parts">
-      <div class="duo x">
-        <div class="duo__main">
-          <span class="tag" data-reveal>Parts we make</span>
-          <h2 class="h2" data-reveal>Components made to customer drawings and specifications.</h2>
-          <p class="small" data-reveal>We support customers through the product-realisation journey, helping coordinate the activities required to move from a drawing or prototype to repeatable production supply.</p>
-          <a class="btn" href="${R}manufacturing/#parts" data-reveal>Parts we make ${arrow}</a>
+      <div class="pv pv--cad x" data-viewer data-cad="aluminium:9,brass:10" data-models="${R}assets/models/">
+        <div class="pv__main">
+          <div class="pv__head"><h2 class="pv__title" data-reveal>Parts<br>we make</h2></div>
         </div>
-        <div class="duo__side"><div class="rows x">
-          ${PARTS.map(([, name], i) => `<a class="row" href="${R}manufacturing/#${PARTS[i][0]}">${ICON.part}<span>${name}</span><i>0${i + 1}</i></a>`).join('\n          ')}
-        </div></div>
+        <div class="pv__stage">
+          <div class="pv__tabs" role="group" aria-label="Material">
+            <button type="button" data-mat="aluminium" aria-selected="true">Aluminium</button><button type="button" data-mat="brass" aria-selected="false">Brass</button>
+          </div>
+          <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas></div>
+          <div class="pv__nav">
+            <button type="button" data-prev aria-label="Previous part">${arrow}</button>
+            <button type="button" data-next aria-label="Next part">${arrow}</button>
+            <span class="pv__count mono" data-count>01 / 19</span>
+          </div>
+        </div>
       </div>
     </section>
 
