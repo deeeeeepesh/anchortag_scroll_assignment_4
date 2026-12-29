@@ -197,7 +197,8 @@ html:not(.js) .tl__step { position: static; opacity: 1; visibility: visible; }
 .next:hover { background: var(--navy); color: var(--white); }
 .next:hover .mono, .next:hover .small { color: #c9d6ea; }
 .next:hover svg { transform: translateX(8px); }
-.next + * , section:has(.next) + .sec { padding-top: 8px; }
+section:has(.next) + .sec { padding-top: clamp(26px, 3.4vw, 56px); }
+section:has(.pv--cad) + section .next { margin-top: 0; }
 .sec { padding: clamp(70px, 9vw, 150px) 0 0; }
 .cbox { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin: 0 var(--pad); background: var(--navy); color: var(--white); }
 .cbox::before, .cbox::after { color: var(--cyan); }
