@@ -10,6 +10,11 @@ Source IDs are listed so each image can be traced or replaced.
 
 | File | Source | Used on |
 | --- | --- | --- |
+| `industries/aerospace.webp` | Pexels `19101570` | Industries we serve |
+| `industries/defence.webp` | Pexels `11186403` | Industries we serve |
+| `industries/telecommunications.webp` | Pexels `36178997` | Industries we serve |
+| `industries/medical-equipment.webp` | Pexels `13176358` | Industries we serve |
+| `industries/pharmaceutical.webp` | Pexels `37650270` | Industries we serve |
 | `stock/cnc-milling.webp`, `fly/cnc-end-mill.webp` | Pexels `10406128` | Home hero, fly-through |
 | `fly/cnc-milling-chips.webp` | Pexels `10406129` | Fly-through |
 | `stock/cnc-milling-coolant.webp`, `fly/cnc-milling-coolant.webp` | Pexels `8956445` | Manufacturing hero, fly-through |

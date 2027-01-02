@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { damp, smooth, metal, paint, box, cyl, mesh, particles, MACHINE_GREY } from './core.js';
 
-const POS = { desk: { x: -2.1, y: -1.75, s: 1.0 }, mob: { x: 0, y: 0.62, s: 0.5 } };
+const POS = { desk: { x: -2.1, y: -1.75, s: 1.0 }, mob: { x: 0, y: 1.2, s: 0.44 } };
 const N = 6;
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const seg = (q, a, b) => clamp01((q - a) / (b - a));   // 0..1 while q runs from a to b
