@@ -163,16 +163,20 @@ export function start(canvas, host) {
     return made[i] && made[i] !== 'wait' ? made[i] : null;
   };
   let cur = 0; let shown = 0; let fade = 1;
-  let yaw = -0.6; let pitch = 0; let drag = null; let idle = 9;
+  let drag = null; let idle = 9;
+  // free rotation: drags turn the part about the screen axes, so it can be viewed from every side
+  const AX = new THREE.Vector3(1, 0, 0); const AY = new THREE.Vector3(0, 1, 0); const qd = new THREE.Quaternion();
+  const turn = (axis, a) => { qd.setFromAxisAngle(axis, a); pivot.quaternion.premultiply(qd); };
+  const home = () => { pivot.quaternion.setFromAxisAngle(AY, -0.6); }; home();
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; yaw += (e.clientX - drag.x) * 0.01; pitch = Math.max(-0.25, Math.min(0.55, pitch + (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; idle = 0; });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; turn(AY, (e.clientX - drag.x) * 0.01); turn(AX, (e.clientY - drag.y) * 0.01); drag = { x: e.clientX, y: e.clientY }; idle = 0; });
   const end = () => { drag = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-  host.addEventListener('tabchange', (e) => { cur = e.detail; yaw = -0.6; pitch = 0; idle = 9; });
+  host.addEventListener('tabchange', (e) => { cur = e.detail; home(); idle = 9; });
   cur = Math.max(0, [...host.querySelectorAll('[data-tab]')].findIndex((t) => t.getAttribute('aria-selected') === 'true')); shown = cur;
   if (cad) {
     // arrows step through every part; the category buttons jump to the first part of that category
     const mats = [...host.querySelectorAll('[data-grp]')]; const count = host.querySelector('[data-count]'); const two = (n) => String(n).padStart(2, '0');
-    const go = (i) => { cur = (i + cad.length) % cad.length; yaw = -0.6; pitch = 0; idle = 9; mats.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.grp === cad[cur].grp))); if (count) count.textContent = `${two(cur + 1)} / ${two(cad.length)}`; get((cur + 1) % cad.length); };
+    const go = (i) => { cur = (i + cad.length) % cad.length; home(); idle = 9; mats.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.grp === cad[cur].grp))); if (count) count.textContent = `${two(cur + 1)} / ${two(cad.length)}`; get((cur + 1) % cad.length); };
     mats.forEach((b) => b.addEventListener('click', () => go(cad.findIndex((c) => c.grp === b.dataset.grp))));
     host.querySelector('[data-prev]')?.addEventListener('click', () => go(cur - 1)); host.querySelector('[data-next]')?.addEventListener('click', () => go(cur + 1));
     cur = 0; shown = 0; go(0);
@@ -190,8 +194,7 @@ export function start(canvas, host) {
     // the outgoing model shrinks away, then the new one grows in
     if (shown !== cur) { fade -= dt * 5; if (fade <= 0) { const o = get(shown); if (o) o.visible = false; shown = cur; fade = 0; } } else if (get(shown)) fade = Math.min(1, fade + dt * 4);
     const m = get(shown); if (!m) { renderer.render(scene, camera); return; } m.visible = true; const e = fade * fade * (3 - 2 * fade); m.scale.setScalar(m.userData.k * (0.82 + 0.18 * e));
-    idle += dt; if (!drag && idle > 1.5 && !still) yaw += dt * 0.3;
-    pivot.rotation.y = yaw; pivot.rotation.x = pitch;
+    idle += dt; if (!drag && idle > 1.5 && !still) turn(AY, dt * 0.3);
     renderer.render(scene, camera);
   };
   requestAnimationFrame(frame);

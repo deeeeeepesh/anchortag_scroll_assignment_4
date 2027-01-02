@@ -234,6 +234,15 @@ section:has(.pv--cad) + section .next { margin-top: 0; }
 .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--pad); }
 .figs figure { position: relative; background: var(--panel); border: 1px solid var(--line); }
 .figs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.indbar { overflow: hidden; margin: 0 var(--pad); border: 1px solid var(--line); border-top: 0; background: var(--panel); }
+.indbar__track { display: flex; width: max-content; animation: indbar 48s linear infinite; }
+.indbar:hover .indbar__track { animation-play-state: paused; }
+.indbar figure { flex: none; width: clamp(210px, 21vw, 330px); border-right: 1px solid var(--line); }
+.indbar img { width: 100%; height: clamp(120px, 12vw, 190px); object-fit: cover; }
+.indbar figcaption { display: flex; gap: 14px; padding: 12px 14px; font-size: 12.5px; white-space: nowrap; }
+.indbar figcaption span:first-child { color: var(--cyan); }
+@keyframes indbar { to { transform: translateX(-50%); } }
+.pv__hint { position: absolute; right: 16px; bottom: 14px; font-size: 11px; color: var(--soft); pointer-events: none; }
 .figs--ind { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .figs--ind figure:first-child { grid-column: span 2; }
 .figs--ind img { aspect-ratio: auto; height: clamp(190px, 21vw, 340px); }
@@ -455,6 +464,7 @@ main::after { content: ""; display: block; height: clamp(70px, 9vw, 150px); back
   .sys__g svg { margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .indbar { overflow-x: auto; } .indbar__track { animation: none; }
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

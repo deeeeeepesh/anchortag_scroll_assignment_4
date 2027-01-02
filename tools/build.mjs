@@ -107,6 +107,12 @@ const industries = (R) => `      <div class="figs figs--ind">
 ${INDUSTRIES.map(([slug, name, w, h, alt], i) => `        <figure data-reveal><img src="${R}assets/img/industries/${slug}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy"><figcaption class="mono"><span>0${i + 1}</span><span>${name}</span></figcaption></figure>`).join('\n')}
       </div>`;
 
+// Home page: the same industries as one strip that slides by itself (the set is repeated once so the loop has no seam)
+const indBanner = (R) => {
+  const set = (hide) => INDUSTRIES.map(([slug, name, w, h, alt], i) => `<figure${hide ? ' aria-hidden="true"' : ''}><img src="${R}assets/img/industries/${slug}.webp" width="${w}" height="${h}" alt="${hide ? '' : alt}" loading="lazy"><figcaption class="mono"><span>0${i + 1}</span><span>${name}</span></figcaption></figure>`).join('');
+  return `      <div class="indbar x"><div class="indbar__track">${set(false)}${set(true)}</div></div>`;
+};
+
 const ENG = [
   ['Design &amp; Drawing Evaluation', 'Reviewing 2D drawings, 3D models, material specifications and dimensional tolerances to assess manufacturing feasibility and identify potential challenges.'],
   ['Manufacturing Process Engineering', 'Developing machining strategies, process sequences, tool selection and manufacturing plans for complex precision components.'],
@@ -283,7 +289,7 @@ const partsViewer = (R) => `
           <div class="pv__tabs" role="group" aria-label="Part category">
             <button type="button" data-grp="enclosures" aria-selected="true">Enclosures</button><button type="button" data-grp="panels" aria-selected="false">Panels</button><button type="button" data-grp="heat-sinks" aria-selected="false">Heat sinks</button><button type="button" data-grp="complex" aria-selected="false">Complex parts</button>
           </div>
-          <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas></div>
+          <div class="pv__view"><canvas data-pv aria-hidden="true"></canvas><span class="pv__hint mono" aria-hidden="true">Drag to rotate</span></div>
           <div class="pv__nav">
             <button type="button" data-prev aria-label="Previous part">${arrow}</button>
             <button type="button" data-next aria-label="Next part">${arrow}</button>
@@ -359,7 +365,7 @@ ${partsViewer(R)}
         <span class="tag" data-reveal>Industries</span>
         <h2 class="h2" data-reveal>Industries we serve.</h2>
       </div>
-${industries(R)}
+${indBanner(R)}
     </section>
 ${cbox(R)}`,
   },
