@@ -33,9 +33,10 @@ server {
         try_files $uri =404;
     }
 
-    # Site CSS/JS: short cache so edits show up quickly.
+    # Site CSS/JS and part models: always revalidated, so an update is seen at once
+    # (unchanged files answer 304 and are not downloaded again).
     location /assets/ {
-        add_header Cache-Control "public, max-age=3600, must-revalidate";
+        add_header Cache-Control "no-cache";
         add_header X-Content-Type-Options "nosniff" always;
         try_files $uri =404;
     }

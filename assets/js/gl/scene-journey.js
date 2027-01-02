@@ -348,7 +348,7 @@ export function create(stage) {
     const gr = c.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(176,182,190,.5)'); gr.addColorStop(0.6, 'rgba(200,204,210,.22)'); gr.addColorStop(1, 'rgba(226,227,229,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256); }).t }));
   pool.rotation.x = -Math.PI / 2; pool.position.y = -0.004; rig.add(pool);
   const cur = { x: 0, y: 0, s: 1 }; let first = true;
-  const PLAY = 7; const HOLD = 2; let shown = -1;
+  const PLAY = 7; const HOLD = 2; let shown = -1; let last = 0;
 
   return {
     update(st, dt, t) {
@@ -362,6 +362,8 @@ export function create(stage) {
 
       const f = st.progress('story') * N * 0.999;
       // scrolling only chooses the stage; each stage then plays by itself and replays after a short hold
+      // wall-clock time: the page slows its own clock when the system asks for reduced motion, which made the stages look stopped
+      const now = performance.now(); const real = Math.min(0.1, (now - (last || now)) / 1000); last = now;
       const idx = Math.min(N - 1, Math.floor(f));
       if (idx !== shown) { stages[idx].clock = 0; shown = idx; }
       stages.forEach((s, i) => {
@@ -370,7 +372,7 @@ export function create(stage) {
         s.g.visible = w > 0.004;
         if (!s.g.visible) return;
         s.g.scale.setScalar((s.k || 1) * (0.6 + 0.4 * w)); s.g.position.y = -(1 - w) * 3.0; s.g.rotation.y = (1 - w) * (i < idx ? 0.9 : -0.9);
-        if (i === idx) s.clock = (s.clock || 0) + dt;
+        if (i === idx) s.clock = (s.clock || 0) + real;
         s.update(Math.min(1, ((s.clock || 0) % (PLAY + HOLD)) / PLAY), t, dt);
       });
 
