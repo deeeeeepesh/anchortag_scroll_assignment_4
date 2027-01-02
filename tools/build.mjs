@@ -342,25 +342,13 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
 ${partsViewer(R)}
     </section>
 
-    <section class="sec solid" data-gl="rest" id="about">
+    <section class="sec solid" data-gl="rest" id="facility">
       <figure class="bleed video" data-video="${VIDEO_ID}">
         <img src="${R}assets/img/facility/cad-cam-engineering.webp" width="1600" height="557" alt="Engineer programming a part in CAD/CAM software" loading="lazy">
         <button class="video__btn" type="button" aria-label="Play the Progressive Industries facility video">
           <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.500z"/></svg>Play facility video</span>
         </button>
       </figure>
-      <div class="policy x">
-        <div class="policy__main">
-          <span class="tag" data-reveal>About us</span>
-          <h2 class="h2" data-reveal>Precision parts manufacturing since 1999.</h2>
-          <a class="btn" href="${R}about-us/" data-reveal>About us ${arrow}</a>
-        </div>
-        <div>
-          <ol class="commits">
-            ${li(['Over 25 years of manufacturing experience.', 'In-house NPD team of 10 engineers.', 'Advanced CNC machining infrastructure.', 'Expertise in complex precision components.', 'Integrated finishing and inspection capabilities.'])}
-          </ol>
-        </div>
-      </div>
       <div class="intro x" style="border-bottom:0" id="industries">
         <span class="tag" data-reveal>Industries</span>
         <h2 class="h2" data-reveal>Industries we serve.</h2>

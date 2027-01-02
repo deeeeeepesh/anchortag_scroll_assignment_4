@@ -237,8 +237,8 @@ section:has(.pv--cad) + section .next { margin-top: 0; }
 .indbar { overflow: hidden; margin: 0 var(--pad); border: 1px solid var(--line); border-top: 0; background: var(--panel); }
 .indbar__track { display: flex; width: max-content; animation: indbar 48s linear infinite; }
 .indbar:hover .indbar__track { animation-play-state: paused; }
-.indbar figure { flex: none; width: clamp(210px, 21vw, 330px); border-right: 1px solid var(--line); }
-.indbar img { width: 100%; height: clamp(120px, 12vw, 190px); object-fit: cover; }
+.indbar figure { flex: none; min-width: clamp(210px, 21vw, 330px); border-right: 1px solid var(--line); }
+.indbar img { width: 0; min-width: 100%; height: clamp(120px, 12vw, 190px); object-fit: cover; }
 .indbar figcaption { display: flex; gap: 14px; padding: 12px 14px; font-size: 12.5px; white-space: nowrap; }
 .indbar figcaption span:first-child { color: var(--cyan); }
 @keyframes indbar { to { transform: translateX(-50%); } }
