@@ -94,14 +94,6 @@ const STEPS = [
   ['Production supply', 'Production supply &amp; continuous improvement', 'We support customers with reliable production supply, ensuring consistent quality and repeatability across manufacturing batches. Our engineering and production teams work together to maintain established manufacturing processes, meet production quantity requirements and support ongoing customer demands. Beyond production, we continuously explore opportunities for value engineering, process optimisation and cost reduction through design improvements, material alternatives and machining efficiencies. Our focus is on building long-term manufacturing partnerships by delivering dependable quality, competitive solutions and consistent supply to meet evolving customer requirements.'],
 ];
 
-// Home page: the four statements under the opening photograph.
-const PILLARS = [
-  ['Manufacturing', 'Precision Engineering &amp; Manufacturing', 'Manufacturing complex components demands engineering expertise, advanced machining capabilities and uncompromising attention to detail. At Progressive Industries, we combine modern CNC machining technology with in-house engineering capabilities to manufacture intricate geometries and high-precision components for the aerospace, defence and telecommunications sectors, ensuring accuracy, consistency and reliable quality.'],
-  ['Industries', 'Engineering for critical industries', 'We specialise in the manufacture of complex, high-precision components for demanding applications across the aerospace, defence and telecommunications sectors. Combining advanced CNC machining capabilities with strong in-house engineering expertise, we deliver components that meet stringent dimensional, quality and performance requirements. From intricate geometries to critical precision-machined parts, we support customers from prototype development through production with a focus on accuracy, reliability and consistent quality.'],
-  ['Engineering', 'Engineering &amp; New Product Development', 'Our 10-member in-house NPD team transforms customer designs into manufacturing-ready components through drawing evaluation, manufacturing feasibility studies, process planning, CAD/CAM programming and custom fixture development. Combining strong technical expertise with prototype machining and process validation, we focus on improving manufacturability, machining efficiency, dimensional accuracy and cost-effectiveness. With four engineers holding international master\'s degrees from the UK, USA and Canada, our team works closely with manufacturing and quality departments to deliver practical, reliable solutions from initial design through production readiness.'],
-  ['Quality', 'Quality Assurance &amp; Precision Inspection', 'Maintaining consistent quality requires rigorous inspection processes, reliable measurement systems and attention to every detail. At Progressive Industries, our dedicated quality team uses multiple Vision Measuring Machines (VMMs), precision gauges and high-magnification cameras to verify component dimensions and visual characteristics. With 100% inspection before dispatch, we ensure that every component meets customer drawings, dimensional tolerances and specified quality requirements.'],
-];
-
 const INDUSTRIES = [
   ['aerospace', 'Aerospace', 1600, 1205, 'Fan blades of an aircraft jet engine'],
   ['defence', 'Defence', 1600, 1067, 'Military jet aircraft on a runway'],
@@ -317,21 +309,15 @@ const pages = [
   {
     id: 'home', path: '', scene: 'home', preload: 'stock/cnc-milling.webp',
     title: 'Progressive Industries - Precision engineering & manufacturing',
-    desc: 'Precision parts manufacturing company, in business since 1999, supplying CNC machined components to international customers in wireless communication, automation and LED lighting. Chennai, India.',
+    desc: 'Progressive Industries manufactures complex, high-precision CNC machined components for the aerospace, defence and telecommunications sectors, from prototype development through production. In business since 1999. Chennai, India.',
     body: (R) => `${hero(R, {
       img: 'stock/cnc-milling.webp', alt: 'End mill cutting an aluminium block on a CNC machining centre', tag: 'Since 1999', w: 1920, h: 1280,
       h1: 'Precision engineering<br>&amp; manufacturing.',
       lead: 'High-precision CNC machining and engineering solutions, from prototype development to production.', cells: false,
-      state: 'We are into precision parts manufacturing since 1999, supplying components to international customers in wireless communication, automation and LED lighting, from early-stage prototypes through production quantities.',
+      state: 'We combine modern CNC machining technology with in-house engineering capabilities to manufacture intricate geometries and high-precision components for the aerospace, defence and telecommunications sectors, ensuring accuracy, consistency and reliable quality.',
       btns: `<a class="btn" href="${R}manufacturing/">Manufacturing capabilities ${arrow}</a><a class="btn btn--ghost" href="${R}manufacturing/#parts">Parts we make ${arrow}</a>`,
       strip: [['Machining', 'CNC machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
     })}
-
-    <section class="solid" data-gl="rest" id="manufacturing" aria-label="What we do">
-      <div class="cells cells--2 x">
-${PILLARS.map(([short, title, text], i) => `        <article class="cell" data-reveal><span class="mono">0${i + 1} · ${short}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
-      </div>
-    </section>
 
     <section class="tl" id="story" data-gl="story" data-pin style="--len:620" aria-label="Our process flow">
       <div class="tl__pin">
@@ -370,9 +356,8 @@ ${partsViewer(R)}
         </div>
       </div>
       <div class="intro x" style="border-bottom:0" id="industries">
-        <span class="tag" data-reveal>Industries we serve</span>
-        <h2 class="h2" data-reveal>Components for aerospace, defence, telecommunications and other demanding sectors.</h2>
-        <a class="btn" href="${R}industries/" data-reveal>Industries we serve ${arrow}</a>
+        <span class="tag" data-reveal>Industries</span>
+        <h2 class="h2" data-reveal>Industries we serve.</h2>
       </div>
 ${industries(R)}
     </section>
@@ -387,13 +372,13 @@ ${cbox(R)}`,
     body: (R) => `${hero(R, {
       sub: true, img: 'facility/cnc-machine-shop.webp', alt: 'CNC machining centres on the Progressive Industries shop floor', tag: 'About us',
       h1: 'About Progressive Industries.',
-      strip: [['Experience', 'Precision parts<br>manufacturing since 1999'], ['Markets', 'Wireless communication,<br>automation, LED lighting'], ['Location', 'MEPZ, Tambaram,<br>Chennai, India']],
+      strip: [['Experience', 'Precision parts<br>manufacturing since 1999'], ['Industries', 'Aerospace, defence,<br>telecommunications'], ['Location', 'MEPZ, Tambaram,<br>Chennai, India']],
     })}
 
     <section class="solid">
       <div class="intro x">
         <span class="tag" data-reveal>Progressive Industries</span>
-        <h2 class="h2" data-reveal>A precision parts manufacturing company, in business since 1999, focused on supplying components to international customers, particularly businesses in the United States operating in wireless communication, automation and LED lighting.</h2>
+        <h2 class="h2" data-reveal>A precision parts manufacturing company, in business since 1999, supplying complex, high-precision components to customers in the aerospace, defence and telecommunications sectors.</h2>
       </div>
       <div class="cells x">
 ${ABOUT.map(([short, title, text], i) => `        <article class="cell" data-reveal><span class="mono">0${i + 1} · ${short}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
@@ -403,6 +388,7 @@ ${ABOUT.map(([short, title, text], i) => `        <article class="cell" data-rev
         <span class="tag" data-reveal>Engineering &amp; new product development</span>
         <h2 class="h2" data-reveal>Engineering Expertise. Manufacturing Excellence.</h2>
         <p class="small" data-reveal style="max-width:70ch">At Progressive Industries, engineering is at the core of everything we manufacture. Our in-house New Product Development (NPD) team of 10 engineers works closely with customers to transform complex designs into practical manufacturing solutions. Combining CAD/CAM capabilities, process engineering and fixture development, we support the complete product development journey, from initial drawing evaluation and manufacturing feasibility to prototype validation and production readiness.</p>
+        <p class="small" data-reveal style="max-width:70ch">With four engineers holding international master's degrees from the UK, USA and Canada, our team works closely with manufacturing and quality departments to deliver practical, reliable solutions from initial design through production readiness.</p>
       </div>
       <div class="eng x">
         <p class="eng__head mono">Our engineering capabilities</p>
