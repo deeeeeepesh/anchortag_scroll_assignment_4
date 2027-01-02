@@ -14,6 +14,7 @@ COPY about-us       /usr/share/nginx/html/about-us
 COPY manufacturing  /usr/share/nginx/html/manufacturing
 COPY parts-gallery  /usr/share/nginx/html/parts-gallery
 COPY quality        /usr/share/nginx/html/quality
+COPY industries     /usr/share/nginx/html/industries
 COPY contact-us     /usr/share/nginx/html/contact-us
 COPY assets         /usr/share/nginx/html/assets
 

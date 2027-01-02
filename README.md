@@ -67,7 +67,7 @@ generated `.html` file directly, but the next run of the generator will overwrit
 ## Structure
 
 ```
-index.html, about-us/, manufacturing/, parts-gallery/, quality/, contact-us/, 404.html
+index.html, about-us/, manufacturing/, industries/, parts-gallery/, quality/, contact-us/, 404.html
 assets/
   css/main.css            all styles
   js/app.js               interface: reveals, menu, pinned-section progress, tabs, video, form
