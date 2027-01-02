@@ -122,13 +122,6 @@ const ENG = [
   ['Value Engineering &amp; Optimisation', 'Identifying opportunities to improve manufacturability, simplify machining operations, explore alternatives and optimise production costs.'],
 ];
 
-// Company profile: about texts (about page).
-const ABOUT = [
-  ['Technical foundation', 'Process engineering, fixture design and CAD/CAM', 'Promoted by a technical entrepreneur with machine-building experience, the company has developed strong in-house capabilities in process engineering, fixture design and CAD/CAM-supported manufacturing. This technical foundation enables us to understand component requirements, develop practical manufacturing processes and support customers from early-stage prototypes through production quantities.'],
-  ['Integrated service', 'Integrated product-realisation service', 'We offer an integrated product-realisation service covering raw material development, precision machining, post-processing, surface coating, plating, painting, printing and marking. Our approach is centred on quality, cost effectiveness and dependable customer support.'],
-  ['Design support', 'Optimized designs and processes', 'We work closely with customers to optimize component designs and manufacturing processes, improving manufacturability, production efficiency and cost effectiveness while maintaining required quality and specifications.'],
-  ['Our positioning', 'Prototype development to production', 'Delivering high-precision CNC machining and engineering solutions, combining advanced manufacturing capabilities and product development expertise to support global OEMs from prototype development to production.'],
-];
 
 const ADDRESS = 'Unit 44 &amp; 45, SDF III, Phase II,<br>MEPZ, Tambaram,<br>Chennai, Tamil Nadu – 600045, India.';
 const li = (items) => items.map((t, i) => `<li data-reveal><i>0${i + 1}</i>${t}</li>`).join('\n            ');
@@ -373,12 +366,18 @@ ${cbox(R)}`,
     })}
 
     <section class="solid">
-      <div class="intro x">
-        <span class="tag" data-reveal>Progressive Industries</span>
-        <h2 class="h2" data-reveal>A precision parts manufacturing company, in business since 1999, supplying complex, high-precision components to customers in the aerospace, defence and telecommunications sectors.</h2>
-      </div>
-      <div class="cells x">
-${ABOUT.map(([short, title, text], i) => `        <article class="cell" data-reveal><span class="mono">0${i + 1} · ${short}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
+      <div class="policy x">
+        <div class="policy__main">
+          <span class="tag" data-reveal>Progressive Industries</span>
+          <h2 class="h2" data-reveal>A precision parts manufacturing company, in business since 1999.</h2>
+          <p class="small" data-reveal>Promoted by a technical entrepreneur with machine-building experience, we supply complex, high-precision components to global OEMs in the aerospace, defence and telecommunications sectors, from early-stage prototypes through production quantities.</p>
+          <p class="small" data-reveal>We offer an integrated product-realisation service covering raw material development, precision machining, post-processing, surface coating, plating, painting, printing and marking. Our approach is centred on quality, cost effectiveness and dependable customer support.</p>
+        </div>
+        <div>
+          <ol class="commits">
+            ${li(['Over 25 years of manufacturing experience.', 'In-house NPD team of 10 engineers.', 'Advanced CNC machining infrastructure.', 'Expertise in complex precision components.', 'Integrated finishing and inspection capabilities.'])}
+          </ol>
+        </div>
       </div>
 
       <div class="intro x" id="engineering">
@@ -418,10 +417,6 @@ ${ENG.map(([title, text], i) => `        <article data-reveal><span class="eng__
             <li data-reveal><i>02</i>Continuously monitoring product realisation processes for continual improvement and effectiveness through implementations.</li>
             <li data-reveal><i>03</i>Bring and facilitate total employee involvement to achieve and exceed Quality and commitment levels.</li>
           </ol>
-          <div class="badge" data-reveal>
-            <img src="${R}assets/img/tuv-sud-iso-9001.png" width="84" height="80" alt="TÜV SÜD ISO 9001 mark" loading="lazy">
-            <div><b>ISO 9001:2015</b><span class="small">Manufacture of machined metal and plastic components. TÜV SÜD America Inc.</span></div>
-          </div>
         </div>
       </div>
       <div class="cert x">
