@@ -130,7 +130,8 @@ async function loadPart(url, mat) {
 }
 
 export function start(canvas, host) {
-  const cad = host.dataset.cad ? host.dataset.cad.split(',').flatMap((e) => { const [mat, n] = e.split(':'); return Array.from({ length: +n }, (_, i) => ({ mat, url: `${host.dataset.models}${mat}-${String(i + 1).padStart(2, '0')}.bin` })); }) : null;
+  // data-cad: "group:file file ...;group:..." - a file name starts with its material; @heat-sink is the model drawn in code
+  const cad = host.dataset.cad ? host.dataset.cad.split(';').flatMap((e) => { const [grp, list] = e.split(':'); return list.split(' ').map((f) => (f[0] === '@' ? { grp, build: heatSink } : { grp, mat: f.split('-')[0], url: `${host.dataset.models}${f}.bin` })); }) : null;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
@@ -158,7 +159,7 @@ export function start(canvas, host) {
   };
   // a real part is fetched the first time it is wanted; until it arrives there is nothing to show
   const get = (i) => {
-    if (!made[i]) { if (cad) { made[i] = 'wait'; loadPart(cad[i].url, cad[i].mat).then((o) => place(i, o)).catch(() => { made[i] = null; }); } else place(i, BUILD[i]()); }
+    if (!made[i]) { if (cad && cad[i].build) place(i, cad[i].build()); else if (cad) { made[i] = 'wait'; loadPart(cad[i].url, cad[i].mat).then((o) => place(i, o)).catch(() => { made[i] = null; }); } else place(i, BUILD[i]()); }
     return made[i] && made[i] !== 'wait' ? made[i] : null;
   };
   let cur = 0; let shown = 0; let fade = 1;
@@ -169,10 +170,10 @@ export function start(canvas, host) {
   host.addEventListener('tabchange', (e) => { cur = e.detail; yaw = -0.6; pitch = 0; idle = 9; });
   cur = Math.max(0, [...host.querySelectorAll('[data-tab]')].findIndex((t) => t.getAttribute('aria-selected') === 'true')); shown = cur;
   if (cad) {
-    // arrows step through every part; the material buttons jump to the first part of that material
-    const mats = [...host.querySelectorAll('[data-mat]')]; const count = host.querySelector('[data-count]'); const two = (n) => String(n).padStart(2, '0');
-    const go = (i) => { cur = (i + cad.length) % cad.length; yaw = -0.6; pitch = 0; idle = 9; mats.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mat === cad[cur].mat))); if (count) count.textContent = `${two(cur + 1)} / ${two(cad.length)}`; get((cur + 1) % cad.length); };
-    mats.forEach((b) => b.addEventListener('click', () => go(cad.findIndex((c) => c.mat === b.dataset.mat))));
+    // arrows step through every part; the category buttons jump to the first part of that category
+    const mats = [...host.querySelectorAll('[data-grp]')]; const count = host.querySelector('[data-count]'); const two = (n) => String(n).padStart(2, '0');
+    const go = (i) => { cur = (i + cad.length) % cad.length; yaw = -0.6; pitch = 0; idle = 9; mats.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.grp === cad[cur].grp))); if (count) count.textContent = `${two(cur + 1)} / ${two(cad.length)}`; get((cur + 1) % cad.length); };
+    mats.forEach((b) => b.addEventListener('click', () => go(cad.findIndex((c) => c.grp === b.dataset.grp))));
     host.querySelector('[data-prev]')?.addEventListener('click', () => go(cur - 1)); host.querySelector('[data-next]')?.addEventListener('click', () => go(cur + 1));
     cur = 0; shown = 0; go(0);
   }

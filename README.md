@@ -92,11 +92,15 @@ legacy/                   the file that was in this repository before the site (
   Mono for the labels, both self-hosted.
 - **Home:** the "From prototype to production" stages play as the page is scrolled, like the
   processes on the Manufacturing page; clicking a stage name jumps to it.
-- **Parts we make** (home page, and after the eight processes on the Manufacturing page):
-  nineteen real parts, converted from the customer STEP files into compact meshes
-  (`assets/models/*.bin`), turn one at a time; arrows step through them and two buttons jump to
-  the aluminium or the brass parts. Each mesh is fetched only when it is shown.
-  `parts-gallery/` only redirects to the Manufacturing section.
+- **Parts we make** (home page, and after the eight processes on the Manufacturing capabilities
+  page): real parts, converted from the customer STEP files into compact meshes
+  (`assets/models/*.bin`), turn one at a time under four categories: enclosures, panels, heat
+  sinks and complex parts. Which file belongs to which category is the `data-cad` list in
+  `partsViewer` in `tools/build.mjs`. The heat sink is drawn in code until a STEP file with
+  geometry is supplied. `parts-gallery/` only redirects to the Manufacturing section.
+- **Industries we serve** replaces the Quality page (`industries/`). The quality policy and the
+  ISO certificate are on About; inspection equipment is on Manufacturing capabilities.
+  `quality/` only redirects to About.
 - **Content:** taken from the company's existing site and the company profile (PDF); where the two
   overlap, the profile is used as the latest information. The company was started in 1999, so the
   site says "since 1999" instead of the profile's "22 years".
