@@ -338,6 +338,14 @@ ${STEPS.map(([short], i) => `            <li data-mark${i === 0 ? ' class="cur"'
       </div>
     </section>
 
+    <section class="solid" data-gl="rest">
+      <div class="intro x" style="border-bottom:0" id="industries">
+        <span class="tag" data-reveal>Industries</span>
+        <h2 class="h2" data-reveal>Industries we serve.</h2>
+      </div>
+${indBanner(R)}
+    </section>
+
     <section class="solid" data-gl="rest" id="parts">
 ${partsViewer(R)}
     </section>
@@ -349,11 +357,6 @@ ${partsViewer(R)}
           <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.500z"/></svg>Play facility video</span>
         </button>
       </figure>
-      <div class="intro x" style="border-bottom:0" id="industries">
-        <span class="tag" data-reveal>Industries</span>
-        <h2 class="h2" data-reveal>Industries we serve.</h2>
-      </div>
-${indBanner(R)}
     </section>
 ${cbox(R)}`,
   },
