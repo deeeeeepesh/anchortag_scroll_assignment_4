@@ -113,6 +113,13 @@ const indBanner = (R) => {
   return `      <div class="indbar x"><div class="indbar__track">${set(false)}${set(true)}</div></div>`;
 };
 
+// Manufacturing capabilities: the eight processes as one sliding strip of photographs
+const PROC_IMG = { raw: ['raw-material', 'Bars, tubes and sections of metal stock on a rack'], mill: ['cnc-machining', 'End mill cutting an aluminium block'], drill: ['drilling-tapping', 'Drill cutting into metal under coolant'], vibro: ['grinding-polishing', 'Abrasive grinding of a metal part'], bend: ['sheet-metal', 'Operator forming sheet metal parts on a press'], treat: ['powder-coating', 'Powder coating being sprayed in a booth'], coat: ['plating', 'Plated precision parts'], mark: ['laser-marking', 'Laser marking a metal sheet'] };
+const procBanner = (R) => {
+  const set = (hide) => PROCS.map((p, i) => `<figure${hide ? ' aria-hidden="true"' : ''}><img src="${R}assets/img/process/${PROC_IMG[p.key][0]}.webp" width="600" height="400" alt="${hide ? '' : PROC_IMG[p.key][1]}" loading="lazy"><figcaption class="mono"><span>0${i + 1}</span><span>${p.short}</span></figcaption><p class="small">${p.text}</p></figure>`).join('');
+  return `      <div class="indbar indbar--proc x"><div class="indbar__track">${set(false)}${set(true)}</div></div>`;
+};
+
 const ENG = [
   ['Design &amp; Drawing Evaluation', 'Reviewing 2D drawings, 3D models, material specifications and dimensional tolerances to assess manufacturing feasibility and identify potential challenges.'],
   ['Manufacturing Process Engineering', 'Developing machining strategies, process sequences, tool selection and manufacturing plans for complex precision components.'],
@@ -380,28 +387,25 @@ ${cbox(R)}`,
         </div>
       </div>
 
+      <div class="figs" style="padding-top:8px">
+        ${fig(R, 'facility/cnc-machining-centre.webp', 1400, 1050, 'CNC machining centre used at Progressive Industries', '01', 'CNC machining centre')}
+        ${fig(R, 'facility/cad-cam-engineering.webp', 1600, 557, 'Engineer programming a part in CAD/CAM software', '02', 'CAD/CAM')}
+        ${fig(R, 'stock/cnc-control.webp', 1920, 1280, 'Tool path on the touch screen of a CNC control', '03', 'CNC programming')}
+        ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting plated parts under a microscope', '04', 'Inspection')}
+      </div>
+
       <div class="intro x" id="engineering">
         <span class="tag" data-reveal>Engineering &amp; new product development</span>
         <h2 class="h2" data-reveal>Engineering Expertise. Manufacturing Excellence.</h2>
         <p class="small" data-reveal style="max-width:70ch">At Progressive Industries, engineering is at the core of everything we manufacture. Our in-house New Product Development (NPD) team of 10 engineers works closely with customers to transform complex designs into practical manufacturing solutions. Combining CAD/CAM capabilities, process engineering and fixture development, we support the complete product development journey, from initial drawing evaluation and manufacturing feasibility to prototype validation and production readiness.</p>
         <p class="small" data-reveal style="max-width:70ch">With four engineers holding international master's degrees from the UK, USA and Canada, our team works closely with manufacturing and quality departments to deliver practical, reliable solutions from initial design through production readiness.</p>
+        <p class="small" data-reveal style="max-width:70ch">Engineers, technicians and skilled manufacturing personnel work towards consistent delivery, operational discipline and sustained customer relationships. Our operations are supported by two MBA-qualified employees, one of whom has also completed his MBA in the UK, complementing the technical team with management and business operations capabilities.</p>
       </div>
       <div class="eng x">
         <p class="eng__head mono">Our engineering capabilities</p>
 ${ENG.map(([title, text], i) => `        <article data-reveal><span class="eng__no">0${i + 1}</span><h3>${title}</h3><p class="small">${text}</p></article>`).join('\n')}
       </div>
 
-      <div class="intro x" style="border-bottom:0">
-        <span class="tag" data-reveal>Operations and management support</span>
-        <h2 class="h2" data-reveal>Engineers, technicians and skilled manufacturing personnel working towards consistent delivery, operational discipline and sustained customer relationships.</h2>
-        <p class="small" data-reveal style="max-width:62ch">Our operations are supported by two MBA-qualified employees, one of whom has also completed his MBA in the UK, complementing the technical team with management and business operations capabilities.</p>
-      </div>
-      <div class="figs">
-        ${fig(R, 'facility/cnc-machining-centre.webp', 1400, 1050, 'CNC machining centre used at Progressive Industries', '01', 'CNC machining centre')}
-        ${fig(R, 'facility/cad-cam-engineering.webp', 1600, 557, 'Engineer programming a part in CAD/CAM software', '02', 'CAD/CAM')}
-        ${fig(R, 'stock/cnc-control.webp', 1920, 1280, 'Tool path on the touch screen of a CNC control', '03', 'CNC programming')}
-        ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting plated parts under a microscope', '04', 'Inspection')}
-      </div>
     </section>
 
     <section class="solid" id="quality">
@@ -434,13 +438,13 @@ ${cbox(R)}`,
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 'manufacturing', path: 'manufacturing/', scene: 'process', preload: 'stock/cnc-milling-coolant.webp',
+    id: 'manufacturing', path: 'manufacturing/', scene: '', preload: 'stock/cnc-milling-coolant.webp',
     title: 'Manufacturing Capabilities - Progressive Industries',
     desc: 'Contract manufacturing of customer specific parts: enclosures, panels, heat sinks and complex components. 3-axis and 3+1-axis CNC machining centres, CNC turning, vision measuring inspection, plating, anodising, powder coating, printing and marking.',
     body: (R) => `${hero(R, {
       sub: true, img: 'stock/cnc-milling-coolant.webp', alt: 'CNC milling cutter machining a part under coolant', tag: 'Capabilities',
       h1: 'Manufacturing capabilities.', lead: 'We contract manufacture customer specific parts.',
-      btns: `<a class="btn" href="#raw-material">Our processes ${arrow}</a>`,
+      btns: `<a class="btn" href="#processes">Our processes ${arrow}</a>`,
       strip: [['Parts', 'Enclosures, panels, heat sinks and complex parts'], ['Supply', 'To support development and supply, prototype to production runs.'], ['Materials', 'Precision aluminium<br>and brass components']],
     })}
 
@@ -463,6 +467,26 @@ ${cbox(R)}`,
         ${fig(R, 'facility/cnc-machining-centre.webp', 1400, 1050, 'CNC machining centre used at Progressive Industries', '02', 'CNC machining centre')}
       </div>
 
+
+      <div class="intro x" style="border-bottom:0" id="processes">
+        <span class="tag" data-reveal>Our processes</span>
+        <h2 class="h2" data-reveal>From raw material to marking.</h2>
+      </div>
+${procBanner(R)}
+      <div class="policy x" id="finishing" style="border-top:1px solid var(--line);margin-top:clamp(50px, 6vw, 100px)">
+        <div class="policy__main">
+          <span class="tag" data-reveal>Finishing &amp; assembly</span>
+          <h2 class="h2" data-reveal>Finishing capabilities, assembly and finalisation.</h2>
+          <p class="small" data-reveal>We provide a range of surface treatment and finishing solutions to meet functional, protective and aesthetic requirements. We coordinate these specialised finishing processes as part of our integrated manufacturing and supply chain, ensuring components meet the specified finishing requirements.</p>
+          <p class="small" data-reveal id="assembly">Beyond individual component manufacturing, we support customer-specific assembly and finalisation requirements. This enables us to supply finished components and assemblies in accordance with customer drawings, specifications and delivery requirements.</p>
+        </div>
+        <div>
+          <ol class="commits">
+            ${li(['Gold Plating', 'Silver Plating', 'Aluminium Anodising', 'Powder Coating', 'Industrial Painting', 'Printing &amp; Marking'])}
+          </ol>
+        </div>
+      </div>
+
       <div class="intro x" style="border-bottom:0" id="inspection">
         <span class="tag" data-reveal>Quality &amp; measurement equipment</span>
         <h2 class="h2" data-reveal>100% inspection before dispatch.</h2>
@@ -474,42 +498,7 @@ ${cbox(R)}`,
         ${fig(R, 'facility/microscope-inspection.webp', 1600, 557, 'Technician inspecting gold plated parts under a microscope', '03', 'Visual inspection of plated parts')}
         ${fig(R, 'facility/vision-measuring-station.webp', 1600, 557, 'Measurement station with part on the stage and software on screen', '04', 'Measurement station')}
       </div>
-
-      <div class="policy x" id="finishing" style="border-top:1px solid var(--line);margin-top:clamp(50px, 6vw, 100px)">
-        <div class="policy__main">
-          <span class="tag" data-reveal>Finishing capabilities</span>
-          <h2 class="h2" data-reveal>Surface treatment and finishing.</h2>
-          <p class="small" data-reveal>We provide a range of surface treatment and finishing solutions to meet functional, protective and aesthetic requirements. We coordinate these specialised finishing processes as part of our integrated manufacturing and supply chain, ensuring components meet the specified finishing requirements.</p>
-        </div>
-        <div>
-          <ol class="commits">
-            ${li(['Gold Plating', 'Silver Plating', 'Aluminium Anodising', 'Powder Coating', 'Industrial Painting', 'Printing &amp; Marking'])}
-          </ol>
-        </div>
-      </div>
-      <div class="policy x" id="assembly">
-        <div class="policy__main">
-          <span class="tag" data-reveal>Assembly &amp; finalisation</span>
-          <h2 class="h2" data-reveal>Finished components and assemblies.</h2>
-        </div>
-        <div class="policy__note"><p class="small" data-reveal>Beyond individual component manufacturing, we support customer-specific assembly and finalisation requirements. This enables us to supply finished components and assemblies in accordance with customer drawings, specifications and delivery requirements.</p></div>
-      </div>
     </section>
-
-    <div class="stages">
-${PROCS.map((p, i) => `      <section class="tl" id="${p.id}" data-gl="${p.key}" data-pin style="--len:${p.len}">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-${PROCS.map((q, j) => `              <li><a href="#${q.id}"${j === i ? ' class="on" aria-current="step"' : ''}><i>0${j + 1}</i>${q.short}</a></li>`).join('\n')}
-            </ol>
-          </div>
-          <div class="tl__text x">${tlStep({ tag: p.group, title: p.title, text: p.text, see: p.see, opts: p.opts, key: p.key, no: `0${i + 1}` })}
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>`).join('\n')}
-    </div>
 
     <section class="solid" data-gl="rest" id="parts">
 ${partsViewer(R)}

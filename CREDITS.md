@@ -10,6 +10,11 @@ Source IDs are listed so each image can be traced or replaced.
 
 | File | Source | Used on |
 | --- | --- | --- |
+| `process/raw-material.webp` | Pexels `14838208` | Manufacturing processes strip |
+| `process/sheet-metal.webp` | Pexels `39839892` | Manufacturing processes strip |
+| `process/powder-coating.webp` | Pexels `36184235` | Manufacturing processes strip |
+| `process/laser-marking.webp` | Pexels `7254419` | Manufacturing processes strip |
+| `process/drilling-tapping.webp` | Pexels `8956313` | Manufacturing processes strip |
 | `industries/aerospace.webp` | Pexels `19101570` | Industries we serve |
 | `industries/defence.webp` | Pexels `11186403` | Industries we serve |
 | `industries/telecommunications.webp` | Pexels `36178997` | Industries we serve |
