@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { damp, smooth, metal, paint, box, cyl, mesh, particles, MACHINE_GREY } from './core.js';
 
-const POS = { desk: { x: -2.1, y: -1.75, s: 1.0 }, mob: { x: 0, y: 1.2, s: 0.44 } };
+const POS = { desk: { x: -2.1, y: -1.75, s: 1.0 }, mob: { x: 0, y: 1.5, s: 0.4 } };
 const N = 6;
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const seg = (q, a, b) => clamp01((q - a) / (b - a));   // 0..1 while q runs from a to b
@@ -348,6 +348,7 @@ export function create(stage) {
     const gr = c.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(176,182,190,.5)'); gr.addColorStop(0.6, 'rgba(200,204,210,.22)'); gr.addColorStop(1, 'rgba(226,227,229,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256); }).t }));
   pool.rotation.x = -Math.PI / 2; pool.position.y = -0.004; rig.add(pool);
   const cur = { x: 0, y: 0, s: 1 }; let first = true;
+  const PLAY = 7; const HOLD = 2; let shown = -1;
 
   return {
     update(st, dt, t) {
@@ -360,14 +361,17 @@ export function create(stage) {
       spin.rotation.y = -0.5 + Math.sin(t * 0.25) * 0.06 + st.pointer.x * 0.25;
 
       const f = st.progress('story') * N * 0.999;
+      // scrolling only chooses the stage; each stage then plays by itself and replays after a short hold
+      const idx = Math.min(N - 1, Math.floor(f));
+      if (idx !== shown) { stages[idx].clock = 0; shown = idx; }
       stages.forEach((s, i) => {
-        const d = f - i;
-        // each set piece rises in at the start of its stage and sinks away at the end
-        const w = (i === 0 ? 1 : smooth(d / 0.14)) * (i === N - 1 ? 1 : 1 - smooth((d - 0.9) / 0.1));
-        s.g.visible = w > 0.002;
+        s.w = damp(s.w || 0, i === idx ? 1 : 0, 7, dt);
+        const w = s.w;
+        s.g.visible = w > 0.004;
         if (!s.g.visible) return;
-        s.g.scale.setScalar((s.k || 1) * (0.6 + 0.4 * w)); s.g.position.y = -(1 - w) * 3.0; s.g.rotation.y = (1 - w) * (d < 0.5 ? -0.9 : 0.9);
-        s.update(seg(d, 0.14, 0.9), t, dt);
+        s.g.scale.setScalar((s.k || 1) * (0.6 + 0.4 * w)); s.g.position.y = -(1 - w) * 3.0; s.g.rotation.y = (1 - w) * (i < idx ? 0.9 : -0.9);
+        if (i === idx) s.clock = (s.clock || 0) + dt;
+        s.update(Math.min(1, ((s.clock || 0) % (PLAY + HOLD)) / PLAY), t, dt);
       });
 
       st.camera.position.set(st.pointer.x * 0.25, 4.3 + st.pointer.y * 0.2, 10.3);

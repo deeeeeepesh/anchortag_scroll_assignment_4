@@ -318,7 +318,7 @@ const pages = [
       strip: [['Machining', 'CNC machining'], ['Inspection', '100% of parts inspected<br>before dispatch'], ['Certification', 'ISO 9001:2015<br>TÜV SÜD']],
     })}
 
-    <section class="tl" id="story" data-gl="story" data-pin style="--len:620" aria-label="Our process flow">
+    <section class="tl" id="story" data-gl="story" data-pin style="--len:420" aria-label="Our process flow">
       <div class="tl__pin">
         <div class="tl__view">
           <ol class="tl__list">
