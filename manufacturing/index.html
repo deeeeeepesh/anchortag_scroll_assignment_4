@@ -17,13 +17,13 @@
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/img/stock/cnc-milling-coolant.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="../assets/css/main.css?v=af9d4922">
+  <link rel="stylesheet" href="../assets/css/main.css?v=55f3546b">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js","three/addons/":"../assets/vendor/three/jsm/"}}</script>
-  <script type="module" src="../assets/js/app.js?v=af9d4922"></script>
+  <script type="module" src="../assets/js/app.js?v=55f3546b"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Progressive Industries","url":"https://progressiveindustries.in","logo":"https://progressiveindustries.in/assets/img/logo.svg","email":"info@progindmfg.com","telephone":"+91 44-2262 3999","address":{"@type":"PostalAddress","streetAddress":"Unit 44 & 45, SDF III, Phase II, MEPZ, Tambaram","addressLocality":"Chennai","postalCode":"600045","addressRegion":"Tamil Nadu","addressCountry":"IN"}}</script>
 </head>
-<body data-page="manufacturing" data-scene="process" data-root="../">
+<body data-page="manufacturing" data-scene="" data-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -60,7 +60,7 @@
         <span class="tag">Capabilities</span>
         <h1 class="h1 hero__h">Manufacturing capabilities.</h1>
         <p class="hero__lead">We contract manufacture customer specific parts.</p>
-        <div class="hero__btns"><a class="btn" href="#raw-material">Our processes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+        <div class="hero__btns"><a class="btn" href="#processes">Our processes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
         <a class="hero__down" href="#start" aria-label="Continue to the page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       </div>
       <div class="hero__marks mono" aria-hidden="true"><span>Parts</span><span>Supply</span><span>Materials</span></div>
@@ -95,23 +95,18 @@
         <figure data-reveal><img src="../assets/img/facility/cnc-machining-centre.webp" width="1400" height="1050" alt="CNC machining centre used at Progressive Industries" loading="lazy"><figcaption class="mono"><span>02</span><span>CNC machining centre</span></figcaption></figure>
       </div>
 
-      <div class="intro x" style="border-bottom:0" id="inspection">
-        <span class="tag" data-reveal>Quality &amp; measurement equipment</span>
-        <h2 class="h2" data-reveal>100% inspection before dispatch.</h2>
-        <p class="small" data-reveal style="max-width:70ch">Quality is maintained throughout our manufacturing process through dedicated dimensional and visual inspection. Our inspection facilities include multiple Vision Measuring Machines (VMMs), precision measuring gauges and high-magnification cameras with up to 100× zoom for detailed visual verification. Supported by a dedicated visual inspection team, we carry out 100% inspection before dispatch to ensure components conform to customer drawings, dimensional tolerances and specified quality requirements.</p>
-      </div>
-      <div class="figs">
-        <figure data-reveal><img src="../assets/img/facility/quality-inspection.webp" width="1253" height="668" alt="Vision measuring machine inspecting a machined part" loading="lazy"><figcaption class="mono"><span>01</span><span>Vision measuring machine</span></figcaption></figure>
-        <figure data-reveal><img src="../assets/img/facility/vision-measuring-system.webp" width="1600" height="557" alt="Vision measuring system with illuminated stage" loading="lazy"><figcaption class="mono"><span>02</span><span>Optical measurement</span></figcaption></figure>
-        <figure data-reveal><img src="../assets/img/facility/microscope-inspection.webp" width="1600" height="557" alt="Technician inspecting gold plated parts under a microscope" loading="lazy"><figcaption class="mono"><span>03</span><span>Visual inspection of plated parts</span></figcaption></figure>
-        <figure data-reveal><img src="../assets/img/facility/vision-measuring-station.webp" width="1600" height="557" alt="Measurement station with part on the stage and software on screen" loading="lazy"><figcaption class="mono"><span>04</span><span>Measurement station</span></figcaption></figure>
-      </div>
 
+      <div class="intro x" style="border-bottom:0" id="processes">
+        <span class="tag" data-reveal>Our processes</span>
+        <h2 class="h2" data-reveal>From raw material to marking.</h2>
+      </div>
+      <div class="indbar indbar--proc x"><div class="indbar__track"><figure><img src="../assets/img/process/raw-material.webp" width="600" height="400" alt="Bars, tubes and sections of metal stock on a rack" loading="lazy"><figcaption class="mono"><span>01</span><span>Raw material</span></figcaption><p class="small">Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p></figure><figure><img src="../assets/img/process/cnc-machining.webp" width="600" height="400" alt="End mill cutting an aluminium block" loading="lazy"><figcaption class="mono"><span>02</span><span>CNC machining</span></figcaption><p class="small">3-axis and 3+1-axis vertical machining centres machine precision aluminium and brass components, including parts that require multi-face machining.</p></figure><figure><img src="../assets/img/process/drilling-tapping.webp" width="600" height="400" alt="Drill cutting into metal under coolant" loading="lazy"><figcaption class="mono"><span>03</span><span>Drilling, tapping</span></figcaption><p class="small">Drilling and Tapping on the machining centre.</p></figure><figure><img src="../assets/img/process/grinding-polishing.webp" width="600" height="400" alt="Abrasive grinding of a metal part" loading="lazy"><figcaption class="mono"><span>04</span><span>De-burring, polishing</span></figcaption><p class="small">De-burring, Vibro polishing, Abrasive grinding.</p></figure><figure><img src="../assets/img/process/sheet-metal.webp" width="600" height="400" alt="Operator forming sheet metal parts on a press" loading="lazy"><figcaption class="mono"><span>05</span><span>Sheet metal</span></figcaption><p class="small">Sheet metal processing, profile machining, bending, riveting inserts.</p></figure><figure><img src="../assets/img/process/powder-coating.webp" width="600" height="400" alt="Powder coating being sprayed in a booth" loading="lazy"><figcaption class="mono"><span>06</span><span>Surface treatments</span></figcaption><p class="small">Conversion coatings, Powder coating, Painting, Bead Blasting, Hair Brush finish.</p></figure><figure><img src="../assets/img/process/plating.webp" width="600" height="400" alt="Plated precision parts" loading="lazy"><figcaption class="mono"><span>07</span><span>Surface coatings</span></figcaption><p class="small">Gold plating, Silver plating, Tri-metal, Nickel, Aluminium anodizing.</p></figure><figure><img src="../assets/img/process/laser-marking.webp" width="600" height="400" alt="Laser marking a metal sheet" loading="lazy"><figcaption class="mono"><span>08</span><span>Surface marking</span></figcaption><p class="small">Printing &amp; marking: Silk Screen Printing, Laser Marking, Adhesive Marking.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/raw-material.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>01</span><span>Raw material</span></figcaption><p class="small">Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/cnc-machining.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>02</span><span>CNC machining</span></figcaption><p class="small">3-axis and 3+1-axis vertical machining centres machine precision aluminium and brass components, including parts that require multi-face machining.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/drilling-tapping.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>03</span><span>Drilling, tapping</span></figcaption><p class="small">Drilling and Tapping on the machining centre.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/grinding-polishing.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>04</span><span>De-burring, polishing</span></figcaption><p class="small">De-burring, Vibro polishing, Abrasive grinding.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/sheet-metal.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>05</span><span>Sheet metal</span></figcaption><p class="small">Sheet metal processing, profile machining, bending, riveting inserts.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/powder-coating.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>06</span><span>Surface treatments</span></figcaption><p class="small">Conversion coatings, Powder coating, Painting, Bead Blasting, Hair Brush finish.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/plating.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>07</span><span>Surface coatings</span></figcaption><p class="small">Gold plating, Silver plating, Tri-metal, Nickel, Aluminium anodizing.</p></figure><figure aria-hidden="true"><img src="../assets/img/process/laser-marking.webp" width="600" height="400" alt="" loading="lazy"><figcaption class="mono"><span>08</span><span>Surface marking</span></figcaption><p class="small">Printing &amp; marking: Silk Screen Printing, Laser Marking, Adhesive Marking.</p></figure></div></div>
       <div class="policy x" id="finishing" style="border-top:1px solid var(--line);margin-top:clamp(50px, 6vw, 100px)">
         <div class="policy__main">
-          <span class="tag" data-reveal>Finishing capabilities</span>
-          <h2 class="h2" data-reveal>Surface treatment and finishing.</h2>
+          <span class="tag" data-reveal>Finishing &amp; assembly</span>
+          <h2 class="h2" data-reveal>Finishing capabilities, assembly and finalisation.</h2>
           <p class="small" data-reveal>We provide a range of surface treatment and finishing solutions to meet functional, protective and aesthetic requirements. We coordinate these specialised finishing processes as part of our integrated manufacturing and supply chain, ensuring components meet the specified finishing requirements.</p>
+          <p class="small" data-reveal id="assembly">Beyond individual component manufacturing, we support customer-specific assembly and finalisation requirements. This enables us to supply finished components and assemblies in accordance with customer drawings, specifications and delivery requirements.</p>
         </div>
         <div>
           <ol class="commits">
@@ -124,241 +119,19 @@
           </ol>
         </div>
       </div>
-      <div class="policy x" id="assembly">
-        <div class="policy__main">
-          <span class="tag" data-reveal>Assembly &amp; finalisation</span>
-          <h2 class="h2" data-reveal>Finished components and assemblies.</h2>
-        </div>
-        <div class="policy__note"><p class="small" data-reveal>Beyond individual component manufacturing, we support customer-specific assembly and finalisation requirements. This enables us to supply finished components and assemblies in accordance with customer drawings, specifications and delivery requirements.</p></div>
+
+      <div class="intro x" style="border-bottom:0" id="inspection">
+        <span class="tag" data-reveal>Quality &amp; measurement equipment</span>
+        <h2 class="h2" data-reveal>100% inspection before dispatch.</h2>
+        <p class="small" data-reveal style="max-width:70ch">Quality is maintained throughout our manufacturing process through dedicated dimensional and visual inspection. Our inspection facilities include multiple Vision Measuring Machines (VMMs), precision measuring gauges and high-magnification cameras with up to 100× zoom for detailed visual verification. Supported by a dedicated visual inspection team, we carry out 100% inspection before dispatch to ensure components conform to customer drawings, dimensional tolerances and specified quality requirements.</p>
+      </div>
+      <div class="figs">
+        <figure data-reveal><img src="../assets/img/facility/quality-inspection.webp" width="1253" height="668" alt="Vision measuring machine inspecting a machined part" loading="lazy"><figcaption class="mono"><span>01</span><span>Vision measuring machine</span></figcaption></figure>
+        <figure data-reveal><img src="../assets/img/facility/vision-measuring-system.webp" width="1600" height="557" alt="Vision measuring system with illuminated stage" loading="lazy"><figcaption class="mono"><span>02</span><span>Optical measurement</span></figcaption></figure>
+        <figure data-reveal><img src="../assets/img/facility/microscope-inspection.webp" width="1600" height="557" alt="Technician inspecting gold plated parts under a microscope" loading="lazy"><figcaption class="mono"><span>03</span><span>Visual inspection of plated parts</span></figcaption></figure>
+        <figure data-reveal><img src="../assets/img/facility/vision-measuring-station.webp" width="1600" height="557" alt="Measurement station with part on the stage and software on screen" loading="lazy"><figcaption class="mono"><span>04</span><span>Measurement station</span></figcaption></figure>
       </div>
     </section>
-
-    <div class="stages">
-      <section class="tl" id="raw-material" data-gl="raw" data-pin style="--len:220">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material" class="on" aria-current="step"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Raw Material</span>
-            <h2 class="h1">Extrusions &amp; rolled sections</h2>
-            <div class="tl__body">
-              <p class="small">Extrusions &amp; Rolled sections in Brass, Aluminum, Copper.</p>
-              
-            </div>
-            <div class="tl__foot"><span class="tl__no">01</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="machining" data-gl="mill" data-pin style="--len:300">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining" class="on" aria-current="step"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Machining</span>
-            <h2 class="h1">Precision CNC machining</h2>
-            <div class="tl__body">
-              <p class="small">3-axis and 3+1-axis vertical machining centres machine precision aluminium and brass components, including parts that require multi-face machining.</p>
-              
-            </div>
-            <div class="tl__foot"><span class="tl__no">02</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="drilling-tapping" data-gl="drill" data-pin style="--len:240">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping" class="on" aria-current="step"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Machining</span>
-            <h2 class="h1">Drilling, tapping</h2>
-            <div class="tl__body">
-              <p class="small">Drilling and Tapping on the machining centre.</p>
-              
-            </div>
-            <div class="tl__foot"><span class="tl__no">03</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="de-burring-polishing" data-gl="vibro" data-pin style="--len:220">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing" class="on" aria-current="step"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Machining</span>
-            <h2 class="h1">De-burring, vibro polishing, abrasive grinding</h2>
-            <div class="tl__body">
-              <p class="small">De-burring, Vibro polishing, Abrasive grinding.</p>
-              
-            </div>
-            <div class="tl__foot"><span class="tl__no">04</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="sheet-metal" data-gl="bend" data-pin style="--len:220">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal" class="on" aria-current="step"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Machining</span>
-            <h2 class="h1">Sheet metal processing</h2>
-            <div class="tl__body">
-              <p class="small">Sheet metal processing, profile machining, bending, riveting inserts.</p>
-              
-            </div>
-            <div class="tl__foot"><span class="tl__no">05</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="surface-treatments" data-gl="treat" data-pin style="--len:300">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments" class="on" aria-current="step"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Surface Treatments</span>
-            <h2 class="h1">Surface treatments</h2>
-            <div class="tl__body">
-              <p class="small">Conversion coatings, Powder coating, Painting, Bead Blasting, Hair Brush finish.</p>
-              <div class="opts" role="group" aria-label="Surface Treatments options"><button type="button" data-opt="treat" data-jump="0.188">Conversion coatings</button><button type="button" data-opt="treat" data-jump="0.438">Powder coating</button><button type="button" data-opt="treat" data-jump="0.688">Bead Blasting</button><button type="button" data-opt="treat" data-jump="0.938">Hair Brush finish</button></div>
-            </div>
-            <div class="tl__foot"><span class="tl__no">06</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="surface-coatings" data-gl="coat" data-pin style="--len:340">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings" class="on" aria-current="step"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Surface Coatings</span>
-            <h2 class="h1">Surface coatings</h2>
-            <div class="tl__body">
-              <p class="small">Gold plating, Silver plating, Tri-metal, Nickel, Aluminium anodizing.</p>
-              <div class="opts" role="group" aria-label="Surface Coatings options"><button type="button" data-opt="coat" data-jump="0.150">Gold</button><button type="button" data-opt="coat" data-jump="0.350">Silver</button><button type="button" data-opt="coat" data-jump="0.550">Tri-metal</button><button type="button" data-opt="coat" data-jump="0.750">Nickel</button><button type="button" data-opt="coat" data-jump="0.950">Anodizing</button></div>
-            </div>
-            <div class="tl__foot"><span class="tl__no">07</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="tl" id="surface-marking" data-gl="mark" data-pin style="--len:240">
-        <div class="tl__pin">
-          <div class="tl__view">
-            <ol class="tl__list">
-              <li><a href="#raw-material"><i>01</i>Raw material</a></li>
-              <li><a href="#machining"><i>02</i>CNC machining</a></li>
-              <li><a href="#drilling-tapping"><i>03</i>Drilling, tapping</a></li>
-              <li><a href="#de-burring-polishing"><i>04</i>De-burring, polishing</a></li>
-              <li><a href="#sheet-metal"><i>05</i>Sheet metal</a></li>
-              <li><a href="#surface-treatments"><i>06</i>Surface treatments</a></li>
-              <li><a href="#surface-coatings"><i>07</i>Surface coatings</a></li>
-              <li><a href="#surface-marking" class="on" aria-current="step"><i>08</i>Surface marking</a></li>
-            </ol>
-          </div>
-          <div class="tl__text x">
-          <article class="tl__step cur">
-            <span class="tag" style="align-self:flex-start">Surface Marking</span>
-            <h2 class="h1">Surface marking</h2>
-            <div class="tl__body">
-              <p class="small">Printing &amp; marking: Silk Screen Printing, Laser Marking, Adhesive Marking.</p>
-              
-            </div>
-            <div class="tl__foot"><span class="tl__no">08</span></div>
-          </article>
-            <div class="meter" aria-hidden="true"><i></i></div>
-          </div>
-        </div>
-      </section>
-    </div>
 
     <section class="solid" data-gl="rest" id="parts">
 
